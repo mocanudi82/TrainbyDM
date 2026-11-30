@@ -4338,10 +4338,11 @@ applyInj=function(){_ai51();const a=injSel();if(!a.length)return;
  ['ski','ski8','strength','athletic'].forEach(id=>{const p=PROGS[id];if(!p||!p.sessions)return;const nw=p.weeks.length;
   p.sessions.forEach((s,si)=>{try{const it=s.items;if(!it||!it.length)return;const st=it.findIndex(x=>x.t==='sec'&&/^WARM-UP \+ REHAB/.test(x.text));if(st<0)return;let en=st+1;while(en<it.length&&it[en].t!=='sec')en++;
    const per=a.length===1?5:a.length===2?3:2;const picked=[];
-   a.forEach(k=>{namesFor(k,si).slice(0,per).forEach(n=>{const e=INJD[k].ex.find(x=>x[0]===n)||Object.values(INJD).map(z=>z.ex.find(x=>x[0]===n)).find(Boolean);if(e&&!picked.some(y=>y.e[0]===n))picked.push({k,e})})});
+   const bs=x=>String(x).split(' — ')[0].toLowerCase().split(/\s+/).slice(0,2).join(' ');const oth=new Set(it.filter((x,ix)=>x.t==='ex'&&(ix<st||ix>=en)).map(x=>bs(x.name)));
+   a.forEach(k=>{let cnt=0;namesFor(k,si).forEach(n=>{if(cnt>=per)return;const e=INJD[k].ex.find(x=>x[0]===n)||Object.values(INJD).map(z=>z.ex.find(x=>x[0]===n)).find(Boolean);if(!e||oth.has(bs(n))||picked.some(y=>y.e[0]===n||bs(y.e[0])===bs(n)))return;picked.push({k,e});cnt++})});
    const names=picked.map(y=>y.e[0]);
-   const wx=new RegExp(a.map(k=>(WX[k]||/$^/).source).concat(['jump|hop']).join('|'),'i');const nb=names.map(n=>n.split(' — ')[0].toLowerCase());
-   let warm=it.slice(st+1,en).filter(x=>x.t==='ex'&&!/^RH-/.test(x.id||'')&&!wx.test(x.name||'')&&!nb.includes(String(x.name).split(' — ')[0].toLowerCase())).slice(0,3);
+   const wx=new RegExp(a.map(k=>(WX[k]||/$^/).source).concat(['jump|hop']).join('|'),'i');const nb=names.map(n=>bs(n));
+   let warm=it.slice(st+1,en).filter(x=>x.t==='ex'&&!/^RH-/.test(x.id||'')&&!wx.test(x.name||'')&&!nb.includes(bs(x.name))).slice(0,3);
    const rehab=picked.map((y,n)=>injEx(p,s,y,n+1,nw));
    // combination: program warm-up exercise, rehab exercise, warm-up, rehab ... then the remaining rehab
    const mk=w=>{const m=[];const n=Math.max(w.length,rehab.length);for(let q=0;q<n;q++){if(w[q])m.push(w[q]);if(rehab[q])m.push(rehab[q])}
@@ -5497,9 +5498,9 @@ html:root:root:root:root body #calPanel .m77q button{height:42px;border-radius:1
 html:root:root:root:root body #calPanel .mdw{margin:0 0 12px!important}
 html:root:root:root:root body #calPanel .mdw .btn{height:40px;font-size:13px!important;letter-spacing:.6px}
 /*v77 stacked card lines a little further right*/
-html:root:root:root:root:root body #main .blk:not(.bblk)::before{transform:translate(10px,10px)!important}
-html:root:root:root:root:root body #main .blk:not(.bblk)::after{transform:translate(20px,20px)!important;box-shadow:10px 10px 0 -2.5px color-mix(in srgb,var(--f3,#4fbbbc) 12%,#fff),10px 10px 0 0 var(--f3,#4fbbbc)!important}
-html:root:root:root:root:root body #main .blk:not(.bblk){margin-right:34px!important}
+html:root:root:root:root:root body #main .blk:not(.bblk)::before{transform:translate(14px,14px)!important}
+html:root:root:root:root:root body #main .blk:not(.bblk)::after{transform:translate(28px,28px)!important;box-shadow:12px 12px 0 -2.5px color-mix(in srgb,var(--f3,#4fbbbc) 12%,#fff),12px 12px 0 0 var(--f3,#4fbbbc)!important}
+html:root:root:root:root:root body #main .blk:not(.bblk){margin-right:46px!important}
 html:root:root:root:root body #main .blk:not(.bblk)>.sec{transition:none!important}
 /*v77 how text*/
 html:root:root:root:root body .ex .note,html:root:root:root:root body .ex .note *{font-size:16.5px!important;line-height:1.5!important}
@@ -5533,6 +5534,25 @@ html:root:root:root:root body #inj77 .i77r span{flex:1;min-width:0}
 html:root:root:root:root body #inj77 .i77r b{display:block;font-size:16.5px;font-weight:600;line-height:1.2}
 html:root:root:root:root body #inj77 .i77r small{display:block;font-size:12.5px;opacity:.7;margin-top:1px}
 html:root:root:root:root body #inj77 .i77r em{font-style:normal;font-size:22px;opacity:.5}
+
+html:root:root:root:root body #inj77 .i77r{display:flex;align-items:center;gap:10px;padding:0 6px 0 10px;overflow:hidden}
+html:root:root:root:root body #inj77 .i77r .i77t{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--sg-line,#b9d4d4);background:transparent;display:flex;align-items:center;justify-content:center;padding:0;margin:0}
+html:root:root:root:root body #inj77 .i77r .i77t svg{opacity:0}
+html:root:root:root:root body #inj77 .i77r.on .i77t{background:#e30613;border-color:#e30613}
+html:root:root:root:root body #inj77 .i77r.on .i77t svg{opacity:1}
+html:root:root:root:root body #inj77 .i77r .i77o{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 6px 10px 0;margin:0;border:0;background:transparent;color:inherit;font:inherit}
+html:root:root:root:root body #inj77 .i77r .i77o i{width:12px;height:34px;border-radius:6px;background:var(--c);flex:none}
+html:root:root:root:root body #inj77 .i77r .i77o span{flex:1;min-width:0}
+html:root:root:root:root body #inj77 .i77r .i77o b{display:block;font-size:16.5px;font-weight:600;line-height:1.2}
+html:root:root:root:root body #inj77 .i77r .i77o small{display:block;font-size:12.5px;opacity:.7;margin-top:1px}
+html:root:root:root:root body #inj77 .i77r .i77o em{font-style:normal;font-size:22px;opacity:.5}
+
+html:root:root:root:root body #inj77 .i77r{gap:8px;padding:0 4px 0 12px}
+html:root:root:root:root body #inj77 .i77r .i77t{width:22px;height:22px;border:1.5px solid color-mix(in srgb,currentColor 28%,transparent);color:#d62828;background:transparent!important;transition:background .15s,border-color .15s}
+html:root:root:root:root body #inj77 .i77r .i77t svg{opacity:0}
+html:root:root:root:root body #inj77 .i77r.on .i77t{background:color-mix(in srgb,#d62828 14%,transparent)!important;border-color:#d62828}
+html:root:root:root:root body #inj77 .i77r.on .i77t svg{opacity:1}
+html:root:root:root:root body #inj77 .i77r.on{border-color:color-mix(in srgb,#d62828 45%,var(--sg-line,#d4e6e6))}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -5659,6 +5679,10 @@ const regProg=(P,color,short)=>{PROGS[P.id]=P;if(!PORDER.includes(P.id)){const i
 /* ---- PushJerk: one session per day, copied from pushjerk.com (loads in kg: 45/35 lb bar = 20 kg, 95 lb = 40 kg, 225 lb = 100 kg, 53 lb KB = 24 kg) ---- */
 const BAR='kg on the bar (bar included)',KGB='kg one kettlebell',HI='3 rounds · ',W=(t,m)=>['sec',t+' ('+m+' min)'];
 const PJ=[
+ ['1130','Mon 30 Nov','mon-nov-30-2026','Strength cycle week 3 of 6: squat, shoulder press, deadlift, pull-ups, GHD back extension',[
+  W('Warm-up','10'),['Run','1×400','m',null,'Conditioning'],['Jumping Jack','2×10','reps',null,'Mobility'],['PVC Pass-Through','2×10','reps',null,'Mobility'],['PVC Overhead Squat','2×10','reps',null,'Mobility'],['Downward / Upward Dog','2×30','s each',null,'Mobility'],['Pigeon Pose','2×30','s/side',null,'Mobility'],
+  W('Strength · week 3 of 6','45'),['Back Squat','5×5','at 90% of the new 5RM, '+BAR,'find','Strength','Rest 1–2 min between sets.','back squat'],['Shoulder Press','5×5','at 90% of the new 5RM, '+BAR,'find','Strength','Rest 1–2 min.','barbell shoulder press'],['Deadlift','1×5','at 90% of 5RM, '+BAR,'find','Strength','One heavy set of five.','deadlift'],['Strict Pull-Up','3×5','reps','BW','Strength','','strict pull up'],['GHD Back Extension','5×10','reps','BW','Strength','Rest 1–2 min. Hip hinge on the bench or a back extension bench.','GHD back extension'],
+  W('Cool-down','6'),['Legs Up the Wall','3×60','s',null,'Mobility'],['Figure-4 Stretch on the Wall','3×30','s/side',null,'Mobility'],['Reclining Butterfly','3×30','s',null,'Mobility'],['Shoulder Extension, hands clasped','3×30','s',null,'Mobility']]],
  ['0128','Sat 28 Nov','sat-nov-28-2026','Back squat and bench 5RM test, shoulder press, 40-30-20-10 conditioning',[
   W('Warm-up · run-through','5'),['High Knees','3×10 m','3 rounds · with the next three',null,'Mobility'],['Butt Kicks','3×10 m','3 rounds',null,'Mobility'],['Side Shuffle','3×10 m','each way, 3 rounds',null,'Mobility'],['Air Squat','3×10','reps, 3 rounds','BW','Mobility'],
   W('Warm-up · yoga flow','5'),['Downward-Facing Dog','3×30','s',null,'Mobility'],['Upward-Facing Dog','3×30','s',null,'Mobility'],['Spiderman Lunge','3×30','s/side',null,'Mobility'],
@@ -5796,8 +5820,8 @@ const _inj77=injPick;injPick=function(a,si){const sel=rhSel();if(!sel.length)ret
   const pick=nms.slice(0,2).concat(rest.length?[rest[(si+(sel.length>1?0:0))%rest.length]]:[]);
   pick.forEach(nm=>{if(seen[nm])return;seen[nm]=1;const e=fnd(nm);if(e)out.push({k,e})})});return out};
 const GROUPS77=[['Knee',['rhpt','rhval','rhpfp','rhcmp','rhitb']],['Shoulder',['rhsh']],['Lower back',['rhbk']],['Ankle & Achilles',['rhan']],['Hip',['rhhip','rhlh','rhhf','rhfai']],['Wrist & forearm',['rhwr']],['Elbow',['rhel']],['Groin & adductor',['rhgr']],['Hamstring',['rhhm']],['Neck & upper trap',['rhnk']]];
-const row77=(id,lab)=>{const P=PROGS[id];if(!P)return '';const nm=lab||P.name.replace(/^(Knee|Hip) · /,'');return `<button type="button" class="i77r" data-go="${id}" style="--c:${PCOL[id]||'#c94a6b'}"><i></i><span><b>${esc(nm)}</b><small>${esc(P.tag.replace(/^rehab · /,''))}</small></span><em>›</em></button>`};
-function injBody77(){const a=rhSel();return '<div class="i77l">Add to every session</div><div class="ichips">'+Object.keys(RHK77).map(k=>`<button class="ichip${a.includes(k)?' on':''}" data-inj77="${k}">${esc(rhNm(k))}</button>`).join('')+'</div><div class="i77l">Rehab sessions</div>'+GROUPS77.map(g=>g[1].length===1?`<div class="i77g">${row77(g[1][0],g[0])}</div>`:`<div class="i77g"><div class="i77gt">${g[0]}</div>${g[1].map(id=>row77(id)).join('')}</div>`).join('')}
+const row77=(id,lab)=>{const P=PROGS[id];if(!P)return '';const nm=lab||P.name.replace(/^(Knee|Hip) · /,'');const on=rhSel().includes(id);return `<div class="i77r${on?' on':''}" style="--c:${PCOL[id]||'#c94a6b'}"><button type="button" class="i77t" data-inj77="${id}" aria-pressed="${on}" aria-label="Add ${esc(nm)} to every session"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="i77o" data-go="${id}"><i></i><span><b>${esc(nm)}</b><small>${esc(P.tag.replace(/^rehab · /,''))}</small></span><em>›</em></button></div>`};
+function injBody77(){const a=rhSel();return '<div class="i77l">Rehab sessions</div>'+GROUPS77.map(g=>g[1].length===1?`<div class="i77g">${row77(g[1][0],g[0])}</div>`:`<div class="i77g"><div class="i77gt">${g[0]}</div>${g[1].map(id=>row77(id)).join('')}</div>`).join('')}
 function openInj77(){let o=document.getElementById('inj77');if(o)o.remove();o=document.createElement('div');o.id='inj77';
  const paint=()=>{o.innerHTML='<div class="i77top"><button type="button" class="i77bk" aria-label="Back">‹</button><h2>Injuries &amp; Rehab</h2></div><div class="i77body">'+injBody77()+'</div>';
   o.querySelector('.i77bk').onclick=()=>{o.remove();try{renderHome()}catch(e){}};
@@ -5924,20 +5948,35 @@ function merge(list){const P=PROGS.pushjerk;if(!P||!list.length)return false;let
   let i=P.sessions.findIndex(z=>{const m=/(\d{1,2}) (\w{3})$/.exec(z.tab);if(!m)return false;const d=new Date(ss.ts);const zd=new Date(d.getFullYear(),MON[m[2].toLowerCase()],+m[1],12);return +zd<ss.ts});if(i<0)i=P.sessions.length;
   const mk=()=>({id:ss.id,tab:ss.tab,pre:ss.pre,heading:ss.heading,meta:ss.meta,opt:false,items:JSON.parse(JSON.stringify(ss.items))});
   P.sessions.splice(i,0,mk());if(P.__o)P.__o.splice(i,0,mk().items)});
- if(changed){try{applyInj()}catch(e){}try{PLANC=null;LIBC=null}catch(e){}P.tag='daily · updates itself from pushjerk.com'}return changed}
+ if(changed){try{applyInj()}catch(e){}try{PLANC=null;LIBC=null}catch(e){}}return changed}
 function refresh(){try{if(CUR===null)renderHome();else if(CUR==='pushjerk'){renderAll()}}catch(e){}}
 try{const c=JSON.parse(localStorage.getItem(KEY)||'[]');if(c.length)merge(c)}catch(e){}
-async function getJSON(url){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
-async function sync(force){try{const last=+localStorage.getItem(KT)||0;if(!force&&Date.now()-last<3*3600e3)return;if(navigator.onLine===false)return;
-  let posts=null;const tries=[REST,'https://api.allorigins.win/raw?url='+encodeURIComponent(REST),'https://corsproxy.io/?url='+encodeURIComponent(REST)];
-  for(const u of tries){try{const j=await getJSON(u);if(Array.isArray(j)&&j.length){posts=j;break}}catch(e){}}
-  if(!posts){console.warn('pushjerk sync: unreachable');return}
+const FEED='https://pushjerk.com/feed/',KS='trn.pj77s';
+const SRC=[REST,FEED,'https://api.allorigins.win/raw?url='+encodeURIComponent(REST),'https://api.allorigins.win/raw?url='+encodeURIComponent(FEED),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(REST),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(FEED),'https://corsproxy.io/?url='+encodeURIComponent(REST),'https://thingproxy.freeboard.io/fetch/'+REST];
+function parseAny(txt){txt=String(txt||'').trim();if(!txt)return null;
+ if(txt[0]==='['||txt[0]==='{'){try{let j=JSON.parse(txt);if(j&&j.contents){return parseAny(j.contents)}return Array.isArray(j)?j:null}catch(e){return null}}
+ if(txt[0]==='<'){const d=new DOMParser().parseFromString(txt,'text/xml');const it=[...d.getElementsByTagName('item')];if(!it.length)return null;
+  return it.map(x=>{const g=n=>{const e=x.getElementsByTagName(n)[0];return e?e.textContent:''};const ce=x.getElementsByTagNameNS('*','encoded')[0];return {link:g('link'),date:g('pubDate'),title:{rendered:g('title')},content:{rendered:ce?ce.textContent:g('description')}}})}
+ return null}
+async function getText(url){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(t)}}
+const stat=o=>{try{localStorage.setItem(KS,JSON.stringify(Object.assign({t:Date.now()},o)))}catch(e){}setTag()};
+function setTag(){const P=PROGS.pushjerk;if(!P)return;let st={};try{st=JSON.parse(localStorage.getItem(KS)||'{}')}catch(e){}
+ const hm=st.t?new Date(st.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'';
+ P.tag=st.ok?('synced '+hm+(st.latest?' · latest '+st.latest:'')):st.t?('could not reach pushjerk.com at '+hm+''):'daily · updates itself from pushjerk.com'}
+let busy=false;
+async function sync(force){if(busy)return;try{const last=+localStorage.getItem(KT)||0;if(!force&&Date.now()-last<3*3600e3)return;if(navigator.onLine===false){stat({ok:false});return}
+  busy=true;let posts=null,errs=[];
+  for(const u of SRC){try{const j=parseAny(await getText(u));if(Array.isArray(j)&&j.length){posts=j;break}errs.push('empty')}catch(e){errs.push(String(e.message||e))}}
+  if(!posts){console.warn('pushjerk sync: unreachable',errs);stat({ok:false,err:errs.slice(-1)[0]});refresh();return}
   localStorage.setItem(KT,String(Date.now()));
-  const ss=posts.map(toSession).filter(Boolean);if(!ss.length)return;
+  const ss=posts.map(toSession).filter(Boolean);if(!ss.length){stat({ok:false,err:'could not read the posts'});return}
   let old=[];try{old=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
   const by={};old.concat(ss).forEach(s=>by[s.tab]=s);const all=Object.values(by).sort((a,b)=>b.ts-a.ts).slice(0,30);
   try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}
-  if(merge(all))refresh()}catch(e){console.warn('pushjerk sync',e)}}
+  stat({ok:true,latest:all[0]&&all[0].tab,n:ss.length});
+  if(merge(all)||true)refresh()}catch(e){console.warn('pushjerk sync',e);stat({ok:false,err:String(e.message||e)})}finally{busy=false}}
+setTag();
+const _op=window.openProg;if(typeof openProg==='function'){const o=openProg;openProg=function(id){const r=o.apply(this,arguments);if(id==='pushjerk')sync(true);return r}}
 window.__pjSync=sync;window.__pjParse=toSession;
 setTimeout(()=>sync(false),1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 }catch(e){console.error('v77F',e)}
