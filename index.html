@@ -3378,12 +3378,12 @@ function trimBase(p,si,items,cap){let it=items.slice();let cur=estSess(p,si,it);
 function applyInj(){const a=injSel();
   Object.keys(PROGS).forEach(id=>{const p=PROGS[id];if(!p||!p.sessions)return;
     if(p.__o===undefined){p.__o=p.sessions.map(s=>s.items);p.__k=p.knee;if(!window.__NOTRIM&&['strength','athletic','conditioning','nogym'].includes(id))p.__o=p.sessions.map((s,i)=>trimBase(p,i,p.__o[i]))}
-    if(id==='protocol'||id==='rehab'||id==='custom')return;
+    if(id==='protocol'||id==='rehab'||id==='custom'||/^rh/.test(id))return;
     const nw=p.weeks.length;
     if(id==='mobility'){p.sessions.forEach((s,si)=>{const items=p.__o[si];if(!items)return;
       if(!a.length||si!==0){s.items=items;return}
-      const cand=[];const lists=a.map(k=>({k,n:INJP[k].d.concat(INJP[k].r.slice(0,2).flat())}));
-      for(let j=0;j<8;j++)lists.forEach(l=>{if(l.n[j]){const nm=l.n[j];if(cand.some(y=>y.e[0]===nm))return;const e=INJD[l.k].ex.find(x=>x[0]===nm)||Object.values(INJD).map(z=>z.ex.find(x=>x[0]===nm)).find(Boolean);if(e)cand.push({k:l.k,e,dl:j<2})}});
+      const cand=[];const lists=a.map(k=>({k,n:(window.__rhMob&&window.__rhMob(k))||INJP[k].d.concat(INJP[k].r.slice(0,2).flat())}));
+      for(let j=0;j<8;j++)lists.forEach(l=>{if(l.n[j]){const nm=l.n[j];if(cand.some(y=>y.e[0]===nm))return;const e=INJD[l.k].ex.find(x=>x[0]===nm)||Object.values(INJD).map(z=>z.ex.find(x=>x[0]===nm)).find(Boolean);if(e)cand.push({k:l.k,e,dl:j<(a.length>3?1:2)})}});
       const d=[];let tot=0;const dummy=Object.assign({},p);cand.forEach(c=>{const x=injEx(p,s,c,d.length+1,nw);let m=0;try{m=withProg('mobility',()=>exMin(x,0)*1.1/60)}catch(e){}if(c.dl||tot+m<=11){d.push(c);tot+=m}});
       s.items=items.concat([{t:'sec',text:'REHAB · '+a.map(k=>k==='knee'?'KNEE + FOOT ARCH':INJS(k).toUpperCase()).join(' + ')+' ('+Math.max(1,Math.round(tot))+' min)'}],d.map((x,i)=>injEx(p,s,x,i+1,nw)))});return}
     p.knee=a.length>0;
@@ -4097,7 +4097,7 @@ applyInj=function(){_ai40();const a=injSel();
   const add=['Copenhagen Adduction — long lever','Single-Leg Balance — perturbed'].map(cl).filter(Boolean);
   if(add.length&&!s3.items.some(x=>/-d3$/.test(x.id||'')))s3.items=s3.items.concat([{t:'sec',text:'ADDUCTORS + BALANCE — second weekly dose (~6 min)'}],add)});
  if(!a.length)return;
- Object.keys(PROGS).forEach(id=>{const p=PROGS[id];if(!p||!p.sessions||['protocol','mobility','cardio','rehab','custom'].includes(id))return;const nw=p.weeks.length;
+ Object.keys(PROGS).forEach(id=>{const p=PROGS[id];if(!p||!p.sessions||['protocol','mobility','cardio','rehab','custom'].includes(id)||/^rh/.test(id))return;const nw=p.weeks.length;
   p.sessions.forEach((s,si)=>{if(!s.items||!s.items.length)return;
    const rx=new RegExp(a.map(k=>INJL[k].source).join('|'),'i');
    // lower volume: -1 set (min 2) on the loading exercises of the middle blocks
@@ -4337,9 +4337,9 @@ const _ai51=applyInj;
 applyInj=function(){_ai51();const a=injSel();if(!a.length)return;
  ['ski','ski8','strength','athletic'].forEach(id=>{const p=PROGS[id];if(!p||!p.sessions)return;const nw=p.weeks.length;
   p.sessions.forEach((s,si)=>{try{const it=s.items;if(!it||!it.length)return;const st=it.findIndex(x=>x.t==='sec'&&/^WARM-UP \+ REHAB/.test(x.text));if(st<0)return;let en=st+1;while(en<it.length&&it[en].t!=='sec')en++;
-   const per=a.length===1?5:a.length===2?3:2;const picked=[];
+   const aa=a.length>3?[0,1,2].map(j=>a[(si*3+j)%a.length]):a;const per=aa.length===1?5:aa.length===2?3:2;const picked=[];
    const bs=x=>String(x).split(' — ')[0].toLowerCase().split(/\s+/).slice(0,2).join(' ');const oth=new Set(it.filter((x,ix)=>x.t==='ex'&&(ix<st||ix>=en)).map(x=>bs(x.name)));
-   a.forEach(k=>{let cnt=0;namesFor(k,si).forEach(n=>{if(cnt>=per)return;const e=INJD[k].ex.find(x=>x[0]===n)||Object.values(INJD).map(z=>z.ex.find(x=>x[0]===n)).find(Boolean);if(!e||oth.has(bs(n))||picked.some(y=>y.e[0]===n||bs(y.e[0])===bs(n)))return;picked.push({k,e});cnt++})});
+   aa.forEach(k=>{let cnt=0;namesFor(k,si).forEach(n=>{if(cnt>=per)return;const e=INJD[k].ex.find(x=>x[0]===n)||Object.values(INJD).map(z=>z.ex.find(x=>x[0]===n)).find(Boolean);if(!e||oth.has(bs(n))||picked.some(y=>y.e[0]===n||bs(y.e[0])===bs(n)))return;picked.push({k,e});cnt++})});
    const names=picked.map(y=>y.e[0]);
    const wx=new RegExp(a.map(k=>(WX[k]||/$^/).source).concat(['jump|hop']).join('|'),'i');const nb=names.map(n=>bs(n));
    let warm=it.slice(st+1,en).filter(x=>x.t==='ex'&&!/^RH-/.test(x.id||'')&&!wx.test(x.name||'')&&!nb.includes(bs(x.name))).slice(0,3);
@@ -5498,9 +5498,9 @@ html:root:root:root:root body #calPanel .m77q button{height:42px;border-radius:1
 html:root:root:root:root body #calPanel .mdw{margin:0 0 12px!important}
 html:root:root:root:root body #calPanel .mdw .btn{height:40px;font-size:13px!important;letter-spacing:.6px}
 /*v77 stacked card lines a little further right*/
-html:root:root:root:root:root body #main .blk:not(.bblk)::before{transform:translate(14px,14px)!important}
-html:root:root:root:root:root body #main .blk:not(.bblk)::after{transform:translate(28px,28px)!important;box-shadow:12px 12px 0 -2.5px color-mix(in srgb,var(--f3,#4fbbbc) 12%,#fff),12px 12px 0 0 var(--f3,#4fbbbc)!important}
-html:root:root:root:root:root body #main .blk:not(.bblk){margin-right:46px!important}
+html:root:root:root:root:root body #main .blk:not(.bblk)::before{transform:translate(7px,7px)!important}
+html:root:root:root:root:root body #main .blk:not(.bblk)::after{transform:translate(14px,14px)!important;box-shadow:7px 7px 0 -2.5px color-mix(in srgb,var(--f3,#4fbbbc) 12%,#fff),7px 7px 0 0 var(--f3,#4fbbbc)!important}
+html:root:root:root:root:root body #main .blk:not(.bblk){margin-right:11px!important;margin-left:0!important}
 html:root:root:root:root body #main .blk:not(.bblk)>.sec{transition:none!important}
 /*v77 how text*/
 html:root:root:root:root body .ex .note,html:root:root:root:root body .ex .note *{font-size:16.5px!important;line-height:1.5!important}
@@ -5553,6 +5553,19 @@ html:root:root:root:root body #inj77 .i77r .i77t svg{opacity:0}
 html:root:root:root:root body #inj77 .i77r.on .i77t{background:color-mix(in srgb,#d62828 14%,transparent)!important;border-color:#d62828}
 html:root:root:root:root body #inj77 .i77r.on .i77t svg{opacity:1}
 html:root:root:root:root body #inj77 .i77r.on{border-color:color-mix(in srgb,#d62828 45%,var(--sg-line,#d4e6e6))}
+html:root:root:root:root body[data-cur^="rh"] #main .prbar{display:none!important}
+html:root:root:root:root body[data-cur^="rh"] #main .hero{display:none!important}
+html:root:root:root:root body[data-cur^="rh"] #tabs{display:none!important}
+html:root:root:root:root body #pt78{margin:10px 0 14px;padding:12px 14px}
+html:root:root:root:root body #pt78 .pt78t{font-family:var(--fh);font-size:13px;letter-spacing:1.3px;text-transform:uppercase;color:var(--sg-mut,#5b7c7e);margin:2px 0 8px}
+html:root:root:root:root body #pt78 .pt78s{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+html:root:root:root:root body #pt78 .pt78s button{padding:7px 13px;border-radius:999px;border:1.5px solid var(--sg-line,#cfe3e3);background:transparent;color:inherit;font-family:var(--fh);font-size:15px}
+html:root:root:root:root body #pt78 .pt78s button.on{background:#c94a6b;border-color:#c94a6b;color:#fff}
+html:root:root:root:root body #pt78 .pt78p{display:flex;gap:18px}
+html:root:root:root:root body #pt78 .pt78p label{display:flex;align-items:center;gap:8px;font-size:14px}
+html:root:root:root:root body #pt78 select{font:inherit;padding:5px 8px;border-radius:10px;border:1.5px solid var(--sg-line,#cfe3e3);background:transparent;color:inherit}
+html:root:root:root:root body #pt78 .pt78v{margin-top:9px;font-size:14px;font-weight:600}
+html:root:root:root:root body .a77c.rehab77 i{background:#e30613}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -5739,9 +5752,9 @@ regProg({id:'custom',name:'Custom Workouts',short:'CUS',tag:'blank sessions · y
 try{
 const RP=[
  ['rhpt','Knee · Patellar Tendon','PT','#c94a6b','knee','Phase 0: keep training but change one thing at a time (drop a session or lower the heavy loads), never rest the tendon fully. Phase 1 isometrics, 2–3 times a day, until pain drops by the 3rd or 4th hold. Phase 2, heavy slow resistance every other day, starts when daily pain is 3/10 or lower: 4×15, then 4×12, 4×10, 4×8, 4×6, a stage every 2–3 weeks. Test with the decline squat, repeat 24 h later: same or lower pain, add weight; higher, reduce. Phase 3, jumping only every 3rd day, once the decline squat is pain-free. Olympic lifts return last with 48–72 h between sessions. Pain under 3/10, never worse the next morning. Avoid pushing through pain, injections, ice and anti-inflammatories.',[
-  ['1 · Isometrics (10 min)',['Spanish Squat — isometric hold','Wall Sit — isometric hold','Knee Extension Isometric — seated hold']],
-  ['2 · Heavy slow (15 min)',['Box Squat — slow 3-1-3','Bulgarian Split Squat — slow 3-1-3','Single-Leg Decline Squat — pain test']],
-  ['3 · Jumping (8 min)',['Box Landings — mini squat','Entry Jumps — small double-leg','Banded Pogo Jumps — forefoot']]]],
+  ['Isometrics (10 min)',['Spanish Squat — isometric hold','Wall Sit — isometric hold','Knee Extension Isometric — seated hold']],
+  ['Heavy slow resistance (15 min)',['Box Squat — slow 3-1-3','Bulgarian Split Squat — slow 3-1-3','Single-Leg Decline Squat — pain test']],
+  ['Jumping (8 min)',['Box Landings — mini squat','Entry Jumps — small double-leg','Banded Pogo Jumps — forefoot']]]],
  ['rhval','Knee · Valgus (knee cave)','VAL','#d1607a','knee','Keep the knee over the 2nd toe: foot and ankle first, then hip control, then single-leg work.',[
   ['Foot & ankle (6 min)',['Short Foot — arch doming','Knee-to-Wall Ankle Mobilisation','Banded Ankle Mobilisation']],
   ['Hip & tibial control (10 min)',['Isometric Hip Abduction — ball on wall','Lateral Band Walk','Banded Tibial Rotation','Couch Stretch']],
@@ -5757,22 +5770,22 @@ const RP=[
   ['Walking',['Brisk Walk — daily']]]],
  ['rhan','Ankle & Achilles','ANK','#c9904a','ankle','',null],
  ['rhhip','Hip','HIP','#a8506a','hip','',null],
- ['rhcmp','Knee · Compression (under kneecap)','CMP','#c0526f','kcomp','Pain around or under the kneecap, worse as the load rises. Mini squats to 30°, then 60°, then deeper as symptoms fall. Avoid deep squats early, seated knee extensions and explosive work (running, box jumps). Barbell returns only when full depth is pain-free.',[
+ ['rhcmp','Knee · Compression','CMP','#c0526f','kcomp','Pain around or under the kneecap, worse as the load rises. Mini squats to 30°, then 60°, then deeper as symptoms fall. Avoid deep squats early, seated knee extensions and explosive work (running, box jumps). Barbell returns only when full depth is pain-free.',[
   ['Soft tissue (3 min)',['Lacrosse Ball — outer quad release']],
   ['Shallow strength (10 min)',['Mini Squat — to 30°','Squat to Box — 60°, narrow stance','Single-Leg Bridge — 10 s hold']],
   ['Touch-down progression (8 min)',['Touch-Down Single-Leg Squat — 4 in box','Touch-Down Single-Leg Squat — 10 in box']]]],
- ['rhitb','Knee · IT Band (outer knee)','ITB','#b84a66','itb','Pain on the side of the knee, above the bony bump, kneecap not tender. Roll the outer thigh but never the painful spot on the outer knee. Then glute strength.',[
+ ['rhitb','Knee · IT Band','ITB','#b84a66','itb','Pain on the side of the knee, above the bony bump, kneecap not tender. Roll the outer thigh but never the painful spot on the outer knee. Then glute strength.',[
   ['Soft tissue (3 min)',['Lateral Thigh Foam Roll']],
   ['Glute strength (12 min)',['Side-Lying Leg Lift','Clamshell — band','Lateral Band Walk']],
   ['Single-leg control (8 min)',['Touch-Down Single-Leg Squat — 4 in box','Single-Leg RDL — dumbbell']]]],
- ['rhlh','Hip · Lateral Pain (gluteal tendon)','LAT','#a84a66','lathip','Slow-onset dull ache over the outside of the hip. Isometrics first, then band work. Avoid pulling the thigh across the body, crossing the legs, hanging on one hip and sleeping on the painful side.',[
+ ['rhlh','Hip · Lateral Pain','LAT','#a84a66','lathip','Slow-onset dull ache over the outside of the hip. Isometrics first, then band work. Avoid pulling the thigh across the body, crossing the legs, hanging on one hip and sleeping on the painful side.',[
   ['Isometrics (8 min)',['Band Wall Sit — knees out','Single-Leg Lateral Wall Press','Squat Stance Hold — belt on knees']],
   ['Strength (8 min)',['Lateral Band Walk','Side-Lying Leg Lift']],
   ['Movement (5 min)',['Squat — knees out against band']]]],
- ['rhhf','Hip · Hip Flexor (front of hip)','HFX','#a04a76','hipflex','Front-of-hip pain (iliopsoas). Nothing here should create or worsen pain.',[
+ ['rhhf','Hip · Hip Flexor','HFX','#a04a76','hipflex','Front-of-hip pain (iliopsoas). Nothing here should create or worsen pain.',[
   ['Mobility (6 min)',['Half-Kneeling Hip Flexor Stretch','Prone Leg Lift — knee bent','Ball Release — inside front hip bone']],
   ['Core and hip strength (12 min)',['Bracing Practice — 10 s holds','Isometric Hip Flexion — band','Marching Resisted Bridge','Side Plank Clamshell']]]],
- ['rhfai','Hip · Impingement (pinch in deep squat)','FAI','#984a80','hipimp','Pinch at the front of the hip in a deep squat. Mobility and glute work, only in a pain-free range.',[
+ ['rhfai','Hip · Impingement','FAI','#984a80','hipimp','Pinch at the front of the hip in a deep squat. Mobility and glute work, only in a pain-free range.',[
   ['Mobility (8 min)',['Hip Airplane — assisted','Kettlebell Weight Shift — hip','Band Hip Joint Mobilisation']],
   ['Strength (8 min)',['Glute Bridge — 5 s squeeze','Hip Hinge Squat — pain-free depth']]]],
  ['rhwr','Wrist & Forearm','WRI','#b05a8a','wrist','Wrist and forearm for the front rack, jerk and grip: extensors and flexors, rotation, then carries. Pain under 3/10.',[
@@ -5835,36 +5848,43 @@ function injCard77(){const m=document.getElementById('main');if(!m||CUR!==null)r
  b.onclick=openInj77;pro.before(b)}
 const _rh77=renderHome;renderHome=function(){const r=_rh77.apply(this,arguments);try{injCard77()}catch(e){console.error('injCard77',e)}return r};
 try{if(CUR===null)injCard77()}catch(e){}
+window.__rhSel=rhSel;window.__rhNm=rhNm;
+window.__rhMob=k=>{const sel=rhSel().filter(id=>RHK77[id]===k);if(!sel.length)return null;const out=[];sel.forEach(id=>{const n=PROGS[id].sessions[0].items.filter(x=>x.t==='ex').map(x=>x.name);n.forEach((nm,i)=>{if(i<2||/stretch|mobil|airplane|release|floss|rock|switch|slide|distraction|glide|prayer|angel|shift|frog/i.test(nm)){if(!out.includes(nm))out.push(nm)}})});return out}
 }catch(e){console.error('v77C',e)}
+try{const setCur=()=>{try{document.body.dataset.cur=(typeof CUR!=='undefined'&&CUR)||''}catch(e){}};setCur();const mm=document.getElementById('main');if(mm)new MutationObserver(setCur).observe(mm,{childList:true});document.addEventListener('click',()=>setTimeout(setCur,0),true)}catch(e){}
+
 /* ===== v77 D: calendar day sheet — option picker, move done workouts, collapsed "other sessions" ===== */
 try{
 const nice77=x=>new Date(x+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-const SHORTN={ski:'Ski 5 wk',ski8:'Ski 7 wk',strength:'Heavy Strength',athletic:'Power & Stability',cardio:'Cardio & VO₂',conditioning:'Conditioning',mobility:'Mobility',nogym:'Travel',semi:'Half Marathon',pushjerk:'Push Jerk',rhpt:'Patellar tendon',rhval:'Knee valgus',rhpfp:'Patellofemoral',rhsh:'Shoulder rehab',rhbk:'Back rehab',rhan:'Ankle rehab',rhhip:'Hip rehab',custom:'Blank'};
+const SHORTN={ski:'Ski 5 wk',ski8:'Ski 7 wk',strength:'Heavy Strength',athletic:'Power & Stability',cardio:'Cardio & VO₂',conditioning:'Conditioning',mobility:'Mobility',nogym:'Travel',semi:'Half Marathon',pushjerk:'Push Jerk',rhpt:'Patellar tendon',rhval:'Knee valgus',rhpfp:'Patellofemoral',rhsh:'Shoulder rehab',rhbk:'Back rehab',rhan:'Ankle rehab',rhhip:'Hip rehab',rhcmp:'Knee compression',rhitb:'Knee IT band',rhlh:'Hip lateral pain',rhhf:'Hip flexor',rhfai:'Hip impingement',rhwr:'Wrist rehab',rhel:'Elbow rehab',rhgr:'Groin rehab',rhhm:'Hamstring rehab',rhnk:'Neck rehab',custom:'Blank'};
 const isCustomFree=(sid)=>withProg('custom',()=>{const k='0|'+sid;return !(S.hist&&S.hist[k])&&!(S.extra&&S.extra[k]&&S.extra[k].length)&&!(S.sdate&&S.sdate[k])&&!(S.days&&Object.values(S.days).some(L=>L&&L[k]))});
 const freeCustom=()=>{const s=PROGS.custom.sessions.find(z=>isCustomFree(z.id));return s?s.id:null};
 function picker77(P,d,old){
-  const ids=PORDER.filter(id=>id!=='protocol'&&id!=='custom'&&PROGS[id]);
+  const ids=PORDER.filter(id=>id!=='protocol'&&id!=='custom'&&!id.startsWith('rh')&&PROGS[id]);
   const box=document.createElement('div');box.className='add77';
   const st={p:null,wi:0,sid:null};
   const pi=planItems()[d]||[];
   const render=()=>{
-    const Pr=st.p&&st.p!=='__blank'?PROGS[st.p]:null;
-    let h='<div class="a77h">Add a workout</div><div class="a77p">'+ids.map(id=>`<button type="button" class="a77c${st.p===id?' on':''}" data-p="${id}" style="--c:${DC(id)}"><i></i>${esc(SHORTN[id]||PROGS[id].short||PROGS[id].name)}</button>`).join('')+`<button type="button" class="a77c blank${st.p==='__blank'?' on':''}" data-p="__blank"><i></i>Blank workout</button></div>`;
-    if(st.p==='__blank'){h+='<div class="a77n">An empty session for this day. You add the exercises.</div>'}
+    const Pr=st.p&&st.p!=='__blank'&&st.p!=='__rehab'?PROGS[st.p]:null;
+    let h='<div class="a77h">Add a workout</div><div class="a77p">'+ids.map(id=>`<button type="button" class="a77c${st.p===id?' on':''}" data-p="${id}" style="--c:${DC(id)}"><i></i>${esc(SHORTN[id]||PROGS[id].short||PROGS[id].name)}</button>`).join('')+`<button type="button" class="a77c rehab77${st.p==='__rehab'?' on':''}" data-p="__rehab" style="--c:#e30613"><i></i>Rehab day</button><button type="button" class="a77c blank${st.p==='__blank'?' on':''}" data-p="__blank"><i></i>Blank workout</button></div>`;
+    const rs=(window.__rhSel?window.__rhSel():[]);
+    if(st.p==='__rehab'){h+='<div class="a77n">'+(rs.length?'Your ticked rehab sessions: '+rs.map(i=>esc(window.__rhNm(i))).join(', ')+'.':'No rehab session ticked yet. Tick one in Injuries &amp; Rehab.')+'</div>'}
+    else if(st.p==='__blank'){h+='<div class="a77n">An empty session for this day. You add the exercises.</div>'}
     else if(Pr){
       if(!Pr.single){const w=Pr.weeks[st.wi]||Pr.weeks[0];h+=`<div class="a77w"><button type="button" data-wk="-1" ${st.wi<=0?'disabled':''}>‹</button><span>${esc(w.label+(w.phase?' · '+w.phase:''))}</span><button type="button" data-wk="1" ${st.wi>=Pr.weeks.length-1?'disabled':''}>›</button></div>`}
       h+='<div class="a77s">'+Pr.sessions.map(z=>{const nm=Pr.single?(z.tab||z.id):((z.pre||('Day '+z.id.replace(/\D/g,'')+' · '))+z.heading);const sub=Pr.single?(z.heading&&z.heading!==nm?z.heading:''):'';
         return `<button type="button" class="a77r${st.sid===z.id?' on':''}" data-s="${esc(z.id)}"><i></i><span><b>${esc(nm)}</b>${sub?'<small>'+esc(sub)+'</small>':''}</span></button>`}).join('')+'</div>'}
-    const ok=st.p==='__blank'||(Pr&&st.sid);
-    h+=`<div class="a77a"><button type="button" class="btn" id="a77go" ${ok?'':'disabled'}>${st.p==='__blank'?'Open blank workout':'Add to this day'}</button>`+(d<=localToday()&&st.p!=='__blank'?`<button type="button" class="btn alt" id="a77done" ${ok?'':'disabled'}>Mark done</button>`:'')+'</div>';
+    const ok=st.p==='__blank'||(st.p==='__rehab'&&rs.length>0)||(Pr&&st.sid);
+    h+=`<div class="a77a"><button type="button" class="btn" id="a77go" ${ok?'':'disabled'}>${st.p==='__blank'?'Open blank workout':st.p==='__rehab'?'Add rehab':'Add to this day'}</button>`+(d<=localToday()&&st.p!=='__blank'?`<button type="button" class="btn alt" id="a77done" ${ok?'':'disabled'}>Mark done</button>`:'')+'</div>';
     box.innerHTML=h;
     box.querySelectorAll('.a77c').forEach(b=>b.onclick=()=>{st.p=b.dataset.p;st.sid=null;st.wi=0;
-      if(st.p!=='__blank'){const Pr2=PROGS[st.p];try{const mon=monOf(d),w=(PLANC&&PLANC.weeks||[]).find(x=>x.mon===mon);if(w&&!Pr2.single){const hit=weekSess(w).find(a=>a[1]===st.p);if(hit){st.wi=hit[3];st.sid=hit[2]}}}catch(e){}
+      if(st.p!=='__blank'){if(st.p==='__rehab'){render();return}const Pr2=PROGS[st.p];try{const mon=monOf(d),w=(PLANC&&PLANC.weeks||[]).find(x=>x.mon===mon);if(w&&!Pr2.single){const hit=weekSess(w).find(a=>a[1]===st.p);if(hit){st.wi=hit[3];st.sid=hit[2]}}}catch(e){}
         if(!st.sid&&Pr2.sessions.length===1)st.sid=Pr2.sessions[0].id}
       render()});
     box.querySelectorAll('.a77r').forEach(b=>b.onclick=()=>{st.sid=b.dataset.s;render()});
     box.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{st.wi=Math.max(0,Math.min(Pr.weeks.length-1,st.wi+ +b.dataset.wk));render()});
     const apply=(btn)=>{const lp=document.getElementById('lgP'),lw=document.getElementById('lgW'),ls=document.getElementById('lgS');if(!lp)return;
+      if(st.p==='__rehab'){(window.__rhSel?window.__rhSel():[]).forEach(id=>{lp.value=id;lp.onchange&&lp.onchange();lw.value='0';ls.value=PROGS[id].sessions[0].id;document.getElementById(btn).click()});return}
       let p=st.p,sid=st.sid,wi=st.wi;if(p==='__blank'){p='custom';wi=0;sid=freeCustom();if(!sid){return}}
       lp.value=p;lp.onchange&&lp.onchange();lw.value=String(wi);ls.value=sid;document.getElementById(btn).click()};
     const go=box.querySelector('#a77go');if(go)go.onclick=()=>apply('lgGo');
@@ -5980,6 +6000,26 @@ const _op=window.openProg;if(typeof openProg==='function'){const o=openProg;open
 window.__pjSync=sync;window.__pjParse=toSession;
 setTimeout(()=>sync(false),1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});
 }catch(e){console.error('v77F',e)}
+/* ===== v78 G: patellar tendon stage + decline-squat pain test ===== */
+try{
+const KS='trn.pt78';const STG=[15,12,10,8,6];
+const ld=()=>{try{return Object.assign({st:0,log:[]},JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){return {st:0,log:[]}}};
+const sv=o=>{try{localStorage.setItem(KS,JSON.stringify(o))}catch(e){}};
+const applyStage=()=>{const P=PROGS.rhpt;if(!P)return;const o=ld();const r=STG[Math.max(0,Math.min(4,o.st))];P.sessions.forEach(s=>s.items.forEach(x=>{if(x.t==='ex'&&/^(Box Squat|Bulgarian Split Squat) — slow/.test(x.name)){x.w.forEach(w=>{w.s='4×'+r})}}));if(P.__o)P.__o.forEach(its=>its.forEach(x=>{if(x.t==='ex'&&/^(Box Squat|Bulgarian Split Squat) — slow/.test(x.name)){x.w.forEach(w=>{w.s='4×'+r})}}))};
+applyStage();
+const todayS=()=>new Date().toISOString().slice(0,10);
+function verdict(o){const l=o.log[o.log.length-1];if(!l||l.a==null)return l?'Enter the pain 24 h later':'';return l.a<=l.b?'Same or lower: add weight next session':'Higher: reduce the load'}
+function card(){const o=ld();const l=o.log[o.log.length-1]||{};
+ const sel=(id,v)=>`<select id="${id}">${['–'].concat([...Array(11).keys()]).map(n=>`<option value="${n}"${String(v)===String(n)?' selected':''}>${n}</option>`).join('')}</select>`;
+ const d=document.createElement('div');d.id='pt78';d.className='card';
+ d.innerHTML=`<div class="pt78t">Heavy slow resistance</div><div class="pt78s">${STG.map((r,i)=>`<button type="button" data-st="${i}" class="${o.st===i?'on':''}">4×${r}</button>`).join('')}</div>
+ <div class="pt78t">Decline squat pain (0–10)</div><div class="pt78p"><label>Before${sel('pt78b',l.b==null?'':l.b)}</label><label>After 24 h${sel('pt78a',l.a==null?'':l.a)}</label></div><div class="pt78v">${esc(verdict(o))}</div>`;
+ d.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const o=ld();o.st=+b.dataset.st;sv(o);applyStage();try{renderAll()}catch(e){}});
+ const upd=()=>{const o=ld();const b=d.querySelector('#pt78b').value,a=d.querySelector('#pt78a').value;let l=o.log[o.log.length-1];if(!l||l.d!==todayS()){l={d:todayS()};o.log.push(l)}l.b=b==='–'?null:+b;l.a=a==='–'?null:+a;if(l.b==null&&l.a==null)o.log.pop();o.log=o.log.slice(-30);sv(o);d.querySelector('.pt78v').textContent=verdict(o)};
+ d.querySelectorAll('select').forEach(s=>s.onchange=upd);return d}
+const ins=()=>{if(document.body.dataset.cur!=='rhpt')return;const m=document.getElementById('main');if(!m||m.querySelector('#pt78'))return;const b=m.querySelector('.blk');if(b)m.insertBefore(card(),b)};
+const mm=document.getElementById('main');if(mm)new MutationObserver(()=>setTimeout(ins,0)).observe(mm,{childList:true});
+}catch(e){console.error('v78G',e)}
 
 /*V77E*/
 /*END V21*/
