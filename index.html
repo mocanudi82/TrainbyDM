@@ -6240,6 +6240,20 @@ window.addEventListener('online',off);window.addEventListener('offline',off);off
 }catch(e){console.error('v83',e)}
 /* plan year arrows */
 try{const _rc=renderCal;renderCal=function(){_rc.apply(this,arguments);try{document.querySelectorAll('#planD [data-py]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const d=+b.dataset.py;loadCal();CAL.year=CALY+d;CALY=CAL.year;CALM=null;saveCal();PLANC=null;setTitle();renderCal();const pd=document.getElementById('planD');if(pd)pd.open=true})}catch(e){}}}catch(e){console.error('v83b',e)}
+/* v84: a failing draw can never leave home cards under a program header; show the error instead */
+try{
+window.__errs=[];
+['renderWeeks','renderTabs','renderBanner','renderPbar','renderMain'].forEach(n=>{try{const f=window[n]||eval(n);if(typeof f!=='function')return;const w=function(){try{return f.apply(this,arguments)}catch(e){window.__errs.push(n+': '+(e&&e.message||e));console.error('v84 '+n,e);if(n==='renderMain'){const m=document.getElementById('main');if(m)m.innerHTML=''}}};eval(n+'=w')}catch(e){console.error('v84w',n,e)}});
+const _ra84=renderAll;
+renderAll=function(){window.__errs=[];try{_ra84.apply(this,arguments)}catch(e){window.__errs.push('renderAll: '+(e&&e.message||e));console.error('v84',e)}
+ try{const m=document.getElementById('main');if(!m)return;const prog=typeof CUR!=='undefined'&&CUR!==null;
+  const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
+  if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
+  if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
+ }catch(e){}};
+}catch(e){console.error('v84',e)}
 
 /*V77E*/
 /*END V21*/
