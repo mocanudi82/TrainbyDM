@@ -2554,7 +2554,7 @@ try{Object.assign(PROF,JSON.parse(localStorage.getItem(PROFK)||'{}'))}catch(e){}
 ['bw','bf','rh'].forEach(k=>{if(!Array.isArray(PROF[k]))PROF[k]=[]});if(!PROF.rm||typeof PROF.rm!=='object')PROF.rm={};
 function saveProf(){try{localStorage.setItem(PROFK,JSON.stringify(PROF))}catch(e){}try{syncSoon();mirrorSoon()}catch(e){}}
 const numv=v=>{const x=parseFloat(String(v==null?'':v).replace(',','.'));return isNaN(x)?null:x};
-const srt=a=>a.slice().sort((x,y)=>x.d.localeCompare(y.d));
+const srt=a=>a.filter(x=>x&&typeof x.d==='string'&&x.d).sort((x,y)=>x.d.localeCompare(y.d));
 const lastOf=a=>{const s=srt(a);return s.length?s[s.length-1]:null};
 function effRHR(){const l=lastOf(PROF.rh);if(l&&(new Date(localToday()+'T12:00:00')-new Date(l.d+'T12:00:00'))/864e5<=14)return l.v;return numv(PROF.rhr)}
 function ageNow(){if(PROF.dob){const b=new Date(PROF.dob+'T12:00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a}return numv(PROF.age)}
@@ -6245,15 +6245,26 @@ try{
 window.__errs=[];
 ['renderWeeks','renderTabs','renderBanner','renderPbar','renderMain'].forEach(n=>{try{const f=window[n]||eval(n);if(typeof f!=='function')return;const w=function(){try{return f.apply(this,arguments)}catch(e){window.__errs.push(n+': '+(e&&e.message||e));console.error('v84 '+n,e);if(n==='renderMain'){const m=document.getElementById('main');if(m)m.innerHTML=''}}};eval(n+'=w')}catch(e){console.error('v84w',n,e)}});
 const _ra84=renderAll;
-renderAll=function(){window.__errs=[];try{_ra84.apply(this,arguments)}catch(e){window.__errs.push('renderAll: '+(e&&e.message||e));console.error('v84',e)}
+renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply(this,arguments)}catch(e){window.__errs.push('renderAll: '+(e&&e.message||e));console.error('v84',e)}
  try{const m=document.getElementById('main');if(!m)return;const prog=typeof CUR!=='undefined'&&CUR!==null;
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v85</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
+
+/* v84b: state repair or opening a program can never fail silently */
+try{
+const pend=(n,e)=>{(window.__pend=window.__pend||[]).push(n+': '+(e&&e.message||e));console.error('v84b '+n,e)};
+['fixState','getState'].forEach(n=>{try{const f=eval(n);if(typeof f!=='function')return;eval(n+'=function(){try{return f.apply(this,arguments)}catch(e){pend(n,e);if(n==="getState")throw e}}')}catch(e){console.error('v84c',n,e)}});
+const _op84=openProg;
+openProg=function(id){try{return _op84.apply(this,arguments)}catch(e){pend('open '+id,e);try{renderAll()}catch(x){}}};
+}catch(e){console.error('v84b',e)}
+
+/* v85: a new version takes over at once */
+try{if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}}catch(e){}
 
 /*V77E*/
 /*END V21*/
