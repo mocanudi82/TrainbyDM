@@ -2856,7 +2856,19 @@ function mondayOf(d){const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.ge
 // gather: [{date,muscles:{},groups:{}}]
 function gather(){const out=[];MPROGS.forEach(id=>{let st;try{st=getState(id)}catch(e){return}Object.values(st.hist||{}).forEach(h=>{if(!h||!h.date||!h.items)return;h.items.forEach(i=>{if(!(i.done>0))return;const k=contrib(String(i.n||'').replace(/ \(added\)$/,''));if(!k)return;const e={date:h.date,m:{},g:{}};const f=i.done/k.length;k.forEach(x=>{e.g[x[2]]=(e.g[x[2]]||0)+f;for(const m in x[3])e.m[m]=(e.m[m]||0)+f*x[3][m]});out.push(e)})})});return out}
 function agg(from,to){const m={},g={};gather().forEach(e=>{if(e.date<from||e.date>to)return;for(const k in e.m)m[k]=(m[k]||0)+e.m[k];for(const k in e.g)g[k]=(g[k]||0)+e.g[k]});return{m,g}}
-function recMap(){const L=lastDates().l,today=ymd(new Date()),m={};for(const k in L){const d=Math.round((parseD(today)-parseD(L[k]))/864e5);m[k]=d<=1?8:d===2?5:d===3?3:d<=5?1.2:0}return m}
+const RBASE={chest:2.5,delt_f:2,delt_r:2,biceps:2,triceps:2,forearm:1.5,abs:1.5,obliques:1.5,quads:3,adductors:2.5,calves:1.5,shin:1.5,traps:2,lats:2.5,uback:2.5,lback:3,hams:3,glutes:3};
+const RDK={chest:'chest',deltoids:'delt_f','front-deltoids':'delt_f','back-deltoids':'delt_r',biceps:'biceps',triceps:'triceps',forearm:'forearm',abs:'abs',obliques:'obliques',quadriceps:'quads',adductors:'adductors',adductor:'adductors',abductors:'adductors',calves:'calves','left-soleus':'calves','right-soleus':'calves',tibialis:'shin',trapezius:'traps',neck:'traps','upper-back':'lats','lower-back':'lback',gluteal:'glutes',hamstring:'hams'};
+function recCalc(){const ev=gather(),today=ymd(new Date()),by={};
+ ev.forEach(e=>{for(const k in e.m){if(!(e.m[k]>0))continue;const o=by[k]=by[k]||{};o[e.date]=(o[e.date]||0)+e.m[k]}});
+ const out={};for(const k in RBASE){const o=by[k];if(!o)continue;const ds=Object.keys(o).filter(d=>o[d]>=.4).sort();if(!ds.length)continue;const last=ds[ds.length-1],v=o[last];
+  const need=Math.round(RBASE[k]*Math.min(1.5,Math.max(.7,.6+.1*v))*2)/2;const el=Math.max(0,(parseD(today)-parseD(last))/864e5);
+  out[k]={last,v:Math.round(v*10)/10,need,left:Math.max(0,Math.ceil((need-el)*2)/2),frac:Math.min(1,el/need)}}
+ return out}
+function recMap(){const c=recCalc(),m={};for(const k in c)m[k]=c[k].frac>=1?0:Math.max(1.2,8*(1-c[k].frac));return m}
+const fmtRD=d=>(d%1?d.toFixed(1):String(d))+(d===1?' day':' days');
+function recSummary(){const c=recCalc();const rows=CHIPS.map(g=>{let l=0;g[1].forEach(k=>{if(c[k]&&c[k].left>l)l=c[k].left});return[g[0],l]}).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
+ return rows.length?'Still recovering · '+rows.map(r=>r[0]+' '+fmtRD(r[1])).join(' · '):'All muscle groups are recovered'}
+function recTip(dk,n){const r=recCalc()[RDK[dk]];return '<b>'+n+'</b> · '+(!r?'no sets logged':r.left>0?'ready in '+fmtRD(r.left)+' · needs about '+fmtRD(r.need)+' after '+r.v+' sets':'recovered · needs about '+fmtRD(r.need)+' after '+r.v+' sets')}
 function lastDates(){const l={};let any='';gather().forEach(e=>{if(e.date>any)any=e.date;for(const k in e.m)if(e.m[k]>=.4&&(!l[k]||e.date>l[k]))l[k]=e.date});return{l,any}}
 // ---- body svg
 const RAMP=['#cfe9e8','#7fcfcb','#f6c06a','#f39120','#ec4624'];
@@ -2898,7 +2910,7 @@ function html(){const R=range(),A=agg(R.from,R.to),W=agg(ymd(mondayOf(new Date()
  const days=k=>{const dts=CHIPS.find(c=>c[0]===k)[1].map(m=>LD.l[m]).filter(Boolean).sort();return dts.length?Math.round((parseD(today)-parseD(dts[dts.length-1]))/864e5):null};
  const tot=Object.values(A.m).reduce((a,b)=>a+b,0);
  let h=`<div class="card bmc"><h2>Body map</h2><div class="bmbar"><div class="seg"><button data-bm="day" class="${BM.mode==='day'?'on':''}">Day</button><button data-bm="week" class="${BM.mode==='week'?'on':''}">Week</button><button data-bm="rec" class="${BM.mode==='rec'?'on':''}">Recovery</button></div><div class="bmnav"><button data-bo="-1" aria-label="Previous" ${BM.mode==='rec'?'disabled':''}>‹</button><span>${BM.mode==='rec'?'Recovery':R.label}</span><button data-bo="1" aria-label="Next" ${(BM.off>=0||BM.mode==='rec')?'disabled':''}>›</button></div></div>`+bodySvg(BM.mode==='rec'?recMap():A.m,BM.mode==='rec'?'day':BM.mode)+
- `<div class="bmleg"><span>${BM.mode==='rec'?'recovered':'less'}</span><i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i><span>${BM.mode==='rec'?'just trained':'more'}</span></div><div class="bmro" id="bmro">${BM.mode!=='rec'&&tot>0?Math.round(tot)+' sets · '+(BM.mode==='day'?'day':'week'):'&nbsp;'}</div>
+ `<div class="bmleg"><span>${BM.mode==='rec'?'recovered':'less'}</span><i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i><span>${BM.mode==='rec'?'just trained':'more'}</span></div><div class="bmro" id="bmro">${BM.mode==='rec'?esc(recSummary()):BM.mode!=='rec'&&tot>0?Math.round(tot)+' sets · '+(BM.mode==='day'?'day':'week'):'&nbsp;'}</div>
  <h3 class="bmh">Sets this week · last session</h3><div class="chips">${CHIPS.map(c=>{const d=days(c[0]),cc=chipCol(d),st=chipSets(c[1]);return `<span class="chp ${cc[1]==='never'?'nv':''}" style="background:${cc[0]}"><b>${c[0]}</b><em>${st.wk}<i>/${chipT(c[0])} sets</i></em><small>${st.last?'last '+st.last+' · '+cc[1]:'never'}</small></span>`}).join('')}</div></div>`;
  h+=`<div class="card rgc"><h2>Weekly set targets${isSkiWk()?' · ski block':''}</h2><div class="rgs">${GRP.map(g=>ring(W.g[g[0]]||0,tg[g[0]],cols[g[0]],g[1])).join('')}</div><button class="lnkb" id="tgEdit">Edit targets</button><div class="tgform" id="tgForm" hidden>${GRP.map(g=>`<label class="field"><span>${g[1]}</span><input type="number" inputmode="numeric" min="1" max="99" data-tg="${g[0]}" value="${tg[g[0]]}"></label>`).join('')}<div class="small muted" style="grid-column:1/-1;margin-top:6px">Per muscle group</div>${CHIPS.map(c=>`<label class="field"><span>${c[0]}</span><input type="number" inputmode="numeric" min="1" max="99" data-ct="${c[0]}" value="${chipT(c[0])}"></label>`).join('')}</div></div>`;
  return h}
@@ -2909,7 +2921,7 @@ function foldWire(){const F=foldGet();[['bmc','bm'],['rgc','rg']].forEach(([c,k]
  const tog=()=>{const o=!card.classList.contains('closed');set(o);const G2=foldGet();G2[k]=o;try{localStorage.setItem('trn.fold',JSON.stringify(G2))}catch(e){}};btn.onclick=tog;h2.style.cursor='pointer';h2.onclick=tog})}
 const MLAB={deltoids:'Shoulders',tibialis:'Shins',quadriceps:'Quads',adductors:'Adductors','upper-back':'Upper back','lower-back':'Lower back',gluteal:'Glutes',hamstring:'Hamstrings',trapezius:'Traps',neck:'Neck',chest:'Chest','front-deltoids':'Shoulders',biceps:'Biceps',forearm:'Forearms',abs:'Abs',obliques:'Obliques',quadriceps:'Quads',abductors:'Adductors',calves:'Calves',neck:'Neck',triceps:'Triceps',trapezius:'Traps','back-deltoids':'Rear delts','upper-back':'Upper back','lower-back':'Lower back',gluteal:'Glutes',hamstring:'Hamstrings',adductor:'Adductors','left-soleus':'Calves','right-soleus':'Calves',head:'',knees:''};
 function wire(){const m=$('main');foldWire();
- m.querySelectorAll('.bmsvg .mp').forEach(p=>p.addEventListener('click',()=>{const k=p.dataset.k,n=MLAB[k];if(!n)return;const ro=$('bmro');if(!ro)return;m.querySelectorAll('.bmsvg .mp.sel').forEach(x=>x.classList.remove('sel'));m.querySelectorAll('.bmsvg .mp[data-k="'+k+'"]').forEach(x=>x.classList.add('sel'));const v=+p.dataset.v;ro.innerHTML='<b>'+n+'</b>'+(BM.mode==='rec'?'':' · '+(v>0?(Math.round(v*10)/10)+' sets':'no sets'))}));
+ m.querySelectorAll('.bmsvg .mp').forEach(p=>p.addEventListener('click',()=>{const k=p.dataset.k,n=MLAB[k];if(!n)return;const ro=$('bmro');if(!ro)return;m.querySelectorAll('.bmsvg .mp.sel').forEach(x=>x.classList.remove('sel'));m.querySelectorAll('.bmsvg .mp[data-k="'+k+'"]').forEach(x=>x.classList.add('sel'));const v=+p.dataset.v;ro.innerHTML=BM.mode==='rec'?recTip(k,n):'<b>'+n+'</b> · '+(v>0?(Math.round(v*10)/10)+' sets':'no sets')}));
  m.querySelectorAll('[data-bm]').forEach(b=>b.onclick=()=>{BM.mode=b.dataset.bm;BM.off=0;renderHome()});
  m.querySelectorAll('[data-bo]').forEach(b=>b.onclick=()=>{BM.off=Math.min(0,BM.off+(+b.dataset.bo));renderHome()});
  const te=$('tgEdit');if(te)te.onclick=()=>{const f=$('tgForm');f.hidden=!f.hidden};
@@ -3061,7 +3073,7 @@ function cardioNewHtml(wi,ex){const sess=curSess();const mk=wi+'|'+sess.id,key=w
 const _exCard22=exCard;
 exCard=function(ex,wi,painNow){if(ex&&ex.syn)return cardioNewHtml(wi,ex);return _exCard22(ex,wi,painNow)};
 function cardioNewWire(){const c=document.querySelector('.cnew');if(!c)return;const mk=c.dataset.cn,sess=curSess(),wi=S.week,key=wi+'|'+sess.id+'-ALL';S.cq=S.cq||{};const q=()=>(S.cq[mk]=S.cq[mk]||{});
-  c.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{S.mode=S.mode||{};S.mode[mk]=b.dataset.cm;if(q().opt)delete q().opt;save();renderMainKeepScroll()});
+  c.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{S.mode=S.mode||{};S.mode[mk]=b.dataset.cm;if(q().opt){try{const M0=numv(S.cmin[mk])||((sess.id==='Z2'||sess.id==='TH')?45:0);const p0=(M0?cardioOpts(sess.id,b.dataset.cm,M0):[]).find(x=>x.id===q().opt);if(p0)q().optT=p0.id+' · '+p0.title;else{delete q().opt;delete q().optT}}catch(e){delete q().opt;delete q().optT}}save();renderMainKeepScroll()});
   c.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{S.cmin=S.cmin||{};S.cmin[mk]=+b.dataset.qm;save();renderMainKeepScroll()});
   c.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{const o=b.dataset.op;if(q().opt===o){delete q().opt;delete q().optT}else{q().opt=o;q().optT=b.querySelector('b').textContent}save();renderMainKeepScroll()});
   const hr=$('cqhr');if(hr)hr.onchange=()=>{q().hr=hr.value;save()};const km=$('cqkm');if(km)km.onchange=()=>{q().km=km.value;save();renderMainKeepScroll()};
@@ -5107,13 +5119,13 @@ document.head.appendChild(st);
 const fold=()=>{try{const m=document.getElementById('main');if(!m)return;
  $$('.blk',m).forEach(b=>{const c=b.querySelector(':scope>.sec .cnt');if(!c)return;const mm=/^(\d+)\/(\d+)$/.exec(c.textContent.trim());const k=b.dataset.fk;
   const done=mm&&+mm[2]>0&&+mm[1]>=+mm[2];const manual=G.fold&&G.fold[k]!==undefined;
-  if(done&&!manual&&!b.classList.contains('open112'))b.classList.add('afold');else b.classList.remove('afold')});
+  if(done&&!manual&&!b.classList.contains('open112')&&!(window.__keep112&&window.__keep112[k])&&CUR!=='cardio')b.classList.add('afold');else b.classList.remove('afold')});
  const sig=CUR+'|'+S.week+'|'+S.sess;if(window.__scr112!==sig){window.__scr112=sig;
   const all=$$('.ex[data-k]',m).filter(e=>!e.closest('.afold'));const un=all.find(e=>{const n=e.querySelectorAll('.set').length;return n&&!e.querySelectorAll('.set.on,.set.done').length});
   const any=$$('.set.on,.set.done',m).length;
   if(any&&un){const y=un.getBoundingClientRect().top+scrollY-150;setTimeout(()=>scrollTo({top:Math.max(0,y),behavior:'auto'}),30)}}}catch(e){}};
-document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.blk>.sec');if(!h||e.target.closest('.bi'))return;const b=h.parentElement;
- if(b.classList.contains('afold')){e.stopImmediatePropagation();e.preventDefault();b.classList.remove('afold');b.classList.add('open112');h.setAttribute('aria-expanded','true')}},true);
+document.addEventListener('click',e=>{try{const bk=e.target.closest&&e.target.closest('.blk');if(bk&&bk.dataset.fk&&!bk.classList.contains('afold')&&e.target.closest('input,select,textarea,.cmodes,.copt,.czl,.cdone,.add')){window.__keep112=window.__keep112||{};window.__keep112[bk.dataset.fk]=1}}catch(x){}const h=e.target.closest&&e.target.closest('.blk>.sec');if(!h||e.target.closest('.bi'))return;const b=h.parentElement;
+ if(b.classList.contains('afold')){e.stopImmediatePropagation();e.preventDefault();b.classList.remove('afold');b.classList.add('open112');try{window.__keep112=window.__keep112||{};window.__keep112[b.dataset.fk]=1}catch(x){}h.setAttribute('aria-expanded','true')}},true);
 
 /* 2 — kg steppers that jump by the weights he owns */
 const stepList=(nm,cur)=>{nm=String(nm||'');
@@ -5605,6 +5617,23 @@ html:root:root:root:root body #planD summary::-webkit-details-marker{display:non
 html:root:root:root:root body #planD .plY{display:flex;align-items:center;justify-content:space-between;gap:12px}
 html:root:root:root:root body #planD .plY .sess-title{flex:1;text-align:center;display:block}
 html:root:root:root:root body #planD .plN{text-align:center;margin-top:2px}
+
+/*v86 plan and year cards in colour*/
+html:root:root:root:root body #planD,html:root:root:root:root body #planD.card{background:linear-gradient(135deg,#d3efef 0%,#ecf8f7 55%,#fff3e1 100%)!important;border:1.5px solid #4fbbbc!important}
+html:root:root:root:root body .yov139,html:root:root:root:root body .yov139.card{background:linear-gradient(135deg,#ffe3bf 0%,#fff1de 55%,#f7dccd 100%)!important;border:1.5px solid #f39120!important}
+html:root:root:root:root body .yov139 .plY,html:root:root:root:root body .yov139 .plN{color:inherit}
+html:root:root:root:root body .yov139>summary{list-style:none}html:root:root:root:root body .yov139>summary::-webkit-details-marker{display:none}
+html:root:root:root:root body .yov139 .plY .iconbtn,html:root:root:root:root body #planD .plY .iconbtn{background:#fff9!important}
+html:root:root:root:root body .yov139 .plY{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html:root:root:root:root body .yov139 .plY .sess-title{flex:1;text-align:center;display:block!important}
+html:root:root:root:root body .yov139 .plN{text-align:center;margin-top:2px}
+/*v87 set targets inside This week*/
+html:root:root:root:root body .rgc.inwk{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:14px 0 0!important;margin:14px 0 0!important;border-top:2px dashed #4fbbbc66!important;width:auto!important;transform:none!important}
+html:root:root:root:root body .rgc.inwk::before,html:root:root:root:root body .rgc.inwk::after{display:none!important}
+html:root:root:root:root body .rgc.inwk h2{font-size:18px!important;margin:0 0 8px!important}
+html:root:root:root:root body .rgc.inwk>.chev2{display:none!important}
+html:root:root:root:root body .rgc.inwk.closed>.fb,html:root:root:root:root body .rgc.inwk>.fb{display:block!important;max-height:none!important;height:auto!important;opacity:1!important;overflow:visible!important;background:transparent!important;padding:0!important}
+html:root:root:root:root body .rgc.inwk>h2{pointer-events:none}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -6238,8 +6267,10 @@ window.fetch=function(u,o){o=o||{};
 const off=()=>{try{document.body.classList.toggle('offl',navigator.onLine===false)}catch(e){}};
 window.addEventListener('online',off);window.addEventListener('offline',off);off();
 }catch(e){console.error('v83',e)}
-/* plan year arrows */
-try{const _rc=renderCal;renderCal=function(){_rc.apply(this,arguments);try{document.querySelectorAll('#planD [data-py]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const d=+b.dataset.py;loadCal();CAL.year=CALY+d;CALY=CAL.year;CALM=null;saveCal();PLANC=null;setTitle();renderCal();const pd=document.getElementById('planD');if(pd)pd.open=true})}catch(e){}}}catch(e){console.error('v83b',e)}
+/* plan + year cards: centred title with year arrows */
+try{const _rc=renderCal;renderCal=function(){_rc.apply(this,arguments);try{
+ const yv=document.querySelector('.yov139>summary');if(yv&&!yv.querySelector('.plY')){yv.innerHTML='<div class="plY"><button type="button" class="iconbtn" data-py="-1" aria-label="Previous year">‹</button><span class="sess-title">Year '+CALY+'</span><button type="button" class="iconbtn" data-py="1" aria-label="Next year">›</button></div><div class="muted small plN">overview</div>'}
+ document.querySelectorAll('#planD [data-py],.yov139 [data-py]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const po=(document.getElementById('planD')||{}).open,yo=(document.querySelector('.yov139')||{}).open;const d=+b.dataset.py;loadCal();CAL.year=CALY+d;CALY=CAL.year;CALM=null;saveCal();PLANC=null;setTitle();renderCal();const pd=document.getElementById('planD');if(pd&&po)pd.open=true;const yd=document.querySelector('.yov139');if(yd&&yo)yd.open=true})}catch(e){}}}catch(e){console.error('v83b',e)}
 /* v84: a failing draw can never leave home cards under a program header; show the error instead */
 try{
 window.__errs=[];
@@ -6250,7 +6281,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v85</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v87</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -6265,6 +6296,8 @@ openProg=function(id){try{return _op84.apply(this,arguments)}catch(e){pend('open
 
 /* v85: a new version takes over at once */
 try{if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}})}}catch(e){}
+/* v87: Weekly set targets joins This week in one block */
+try{const _rh87=renderHome;renderHome=function(){_rh87.apply(this,arguments);try{const wk=document.getElementById('wkC'),rg=document.querySelector('#main .rgc');if(wk&&rg&&!wk.contains(rg)){const fb=wk.querySelector('.fb');if(fb){rg.classList.add('inwk');fb.appendChild(rg)}}}catch(e){}}}catch(e){console.error('v87',e)}
 
 /*V77E*/
 /*END V21*/
