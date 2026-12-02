@@ -5771,6 +5771,33 @@ html:root:root:root:root body .bmc .rgc.inwk,html:root:root:root:root body .bmc 
 html:root:root:root:root body #tgEdit,html:root:root:root:root body #tgForm{display:none!important}
 html:root:root:root:root body .bmc .rgc.inwk{padding-bottom:0!important;margin-bottom:0!important}
 html:root:root:root:root body .bmc .rgc.inwk,html:root:root:root:root body .bmc .rgc.inwk *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none}
+/* v90 slim rows */
+html:root:root:root:root body #main .card.slim90>h2{display:flex!important;align-items:center;gap:14px;margin:0!important;padding:0!important;border:0!important;background:none!important;text-decoration:none!important;letter-spacing:0;text-transform:none;font-size:inherit!important;cursor:pointer}
+html:root:root:root:root body #main .card.slim90>h2::before,html:root:root:root:root body #main .card.slim90>h2::after{display:none!important}
+html:root:root:root:root body #main .card.slim90>h2 .pdot{width:54px;height:54px;border-radius:16px;font-size:22px}
+html:root:root:root:root body #main .card.slim90>h2 .pgo{margin-left:auto;font-size:26px;opacity:.5;transition:transform .2s;transform:rotate(90deg)}
+html:root:root:root:root body #main .card.slim90.closed>h2 .pgo{transform:none}
+html:root:root:root:root body #main .card.slim90>.chev2,html:root:root:root:root body #main .card.slim90>.fb>.chev2{display:none!important}
+html:root:root:root:root body #main .card.slim90.closed{padding:12px 14px!important;border-radius:22px;border:0!important;box-shadow:0 2px 10px rgba(23,58,60,.1)!important;margin-right:0!important;background:rgba(255,255,255,.92)!important}
+html:root:root:root:root body #main .card.slim90.closed::before,html:root:root:root:root body #main .card.slim90.closed::after{display:none!important}
+html:root:root:root:root body #main .card.slim90:not(.closed)>h2{margin-bottom:12px!important}
+/* v90b: closed slim rows = exactly program-card metrics */
+html:root:root:root:root body #main .card.slim90.closed{padding:11px 12px!important;margin:9px 0!important;border:1px solid rgba(255,255,255,.333)!important;box-shadow:0 8px 24px rgba(43,143,145,.15)!important;background:rgba(255,255,255,.72)!important;min-height:0}
+html:root:root:root:root body #main .card.slim90>h2{gap:12px}
+html:root:root:root:root body #main .card.slim90>h2 .pdot{font-size:20px}
+html:root:root:root:root body #main .card.slim90>h2 .pmid b{font-size:20px;font-weight:700;letter-spacing:.6px;line-height:1.05;margin:0}
+html:root:root:root:root body #main .card.slim90>h2 .pmid small{font-size:14px;font-weight:400;color:var(--muted,#5b7c7e);margin-top:3px;letter-spacing:0;text-transform:none}
+html:root:root:root:root body #main .card.slim90>h2 .pgo{font-size:22px;opacity:1;color:var(--muted,#5b7c7e)}
+html:root:root:root:root body #main .card.slim90.closed>h2 .pgo{transform:none}
+html:root:root:root:root body #main .card.slim90>h2 .pdot{display:grid!important;place-items:center;line-height:0}
+html:root:root:root:root body #main .card.slim90>h2 .pdot svg{display:block}
+/* v90 groups */
+html:root:root:root:root body #main .gh90{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 6px;padding:4px 6px;background:none;border:0;font:600 15px Oswald,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted,#5b7c7e);cursor:pointer;text-align:left}
+html:root:root:root:root body #main .gh90 i{font-style:normal;font-size:12px;background:rgba(23,58,60,.08);border-radius:999px;padding:1px 8px;letter-spacing:0}
+html:root:root:root:root body #main .gh90 b{margin-left:auto;font-size:20px;transition:transform .2s;transform:none}
+html:root:root:root:root body #main .gh90[data-open="1"] b{transform:rotate(90deg)}
+html:root:root:root:root body #main .gb90[hidden]{display:none!important}
+html:root:root:root:root body #main .wks90 .fb>.chips{margin-top:2px}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -6433,7 +6460,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v89</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v90</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -6493,7 +6520,7 @@ function circHtml(u){u=String(u||'');if(!/•|\n/.test(u))return null;
   return '<span class="cl" style="display:flex;gap:8px;align-items:baseline;margin:2px 0"><span style="flex:1;min-width:0">• '+esc(t)+'</span><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(q+' exercise')+'" target="_blank" rel="noopener" style="white-space:nowrap;font-weight:700;color:var(--teal,#2b8f91);text-decoration:none">▶ video</a></span>'}).join('')}
 
 /* ===== v89: tap a muscle tile to set its weekly sets target ===== */
-try{document.addEventListener('click',function(e){const c=e.target.closest&&e.target.closest('.bmc .chips .chp');if(!c)return;e.stopImmediatePropagation();e.preventDefault();
+try{document.addEventListener('click',function(e){const c=e.target.closest&&e.target.closest('.chips .chp');if(!c)return;e.stopImmediatePropagation();e.preventDefault();
  const nm=c.querySelector('b').textContent.trim();const em=c.querySelector('em'),iEl=em.querySelector('i');const done=parseInt(em.firstChild.textContent)||0;let tg=parseInt((iEl.textContent.match(/\d+/)||[8])[0]);
  const old=document.getElementById('tgs89');if(old)old.remove();
  const w=document.createElement('div');w.id='tgs89';w.innerHTML=`<div class="tgs-b"></div><div class="tgs-s"><div class="tgs-h">${nm}<small>weekly sets target</small></div>
@@ -6513,6 +6540,63 @@ try{document.addEventListener('click',function(e){const c=e.target.closest&&e.ta
 
 /* ===== v89: Weekly set targets sit inside the body-map card, right after "Sets this week" ===== */
 try{const _rh89=renderHome;renderHome=function(){const r=_rh89.apply(this,arguments);try{const m=document.getElementById('main');if(m&&CUR===null){const rg=m.querySelector('.rgc'),ch=m.querySelector('.bmc .chips');if(rg&&ch&&ch.nextElementSibling!==rg){rg.classList.add('inwk');ch.after(rg)}}}catch(e){console.error('rg89',e)}return r}}catch(e){console.error('v89rg',e)}
+
+/* ===== v90: "This week" and "Body map" as slim program-style rows that open and close ===== */
+function slim90(){try{const m=document.getElementById('main');if(!m||CUR!==null)return;
+ const mk=(card,title,chip,col,sub)=>{if(!card)return;const h=card.querySelector(':scope>h2');if(!h)return;card.classList.add('slim90');
+  h.innerHTML='<span class="pdot" style="background:'+col+';color:#fff">'+chip+'</span><span class="pmid"><b>'+title+'</b><small>'+sub+'</small></span><span class="pgo">›</span>'};
+ const wk=document.getElementById('wkC');
+ if(wk){const v=[...wk.querySelectorAll('.cst b')].map(x=>x.textContent);const sm=wk.querySelector('.small.muted');const cm=sm?(sm.textContent.match(/^\s*(\d+) of (\d+) min/)||[]):[];
+  mk(wk,'This week','<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.6l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17.4 6 20.7l1.3-6.6L2.4 9.5l6.7-.8z"/></svg>','#4fbbbc',(v[0]||'0/0')+' sessions · '+(v[1]||0)+' min'+(cm[1]?' · cardio '+cm[1]+'/'+cm[2]:''))}
+ const bm=m.querySelector('.bmc');
+ if(bm){let tot=0,top=null;m.querySelectorAll('.chips .chp').forEach(c=>{const n=parseInt(c.querySelector('em').firstChild.textContent)||0;tot+=n;if(!top||n>top.n)top={n,nm:c.querySelector('b').textContent}});
+  mk(bm,'Body map','<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.55 11.58L12 21.2z"/></svg>','#ec4624',tot?tot+' sets this week · most '+top.nm+' '+top.n:'no sets logged this week')}
+}catch(e){console.error('slim90',e)}}
+try{const _rh90=renderHome;renderHome=function(){const r=_rh90.apply(this,arguments);slim90();return r}}catch(e){console.error('v90',e)}
+
+/* ===== v90: Today card — say "nothing planned" only once ===== */
+function dedupeToday90(){try{const t=document.getElementById('todayC')||document.querySelector('#main .card');if(!t||!t.querySelector('.go112.later'))return;t.querySelectorAll('.small.muted').forEach(e=>{if(/^(Nothing else planned today\.|Rest day: nothing planned\.|Nothing planned today\.)$/.test(e.textContent.trim()))e.remove()})}catch(e){}}
+try{const _rh90b=renderHome;renderHome=function(){const r=_rh90b.apply(this,arguments);dedupeToday90();setTimeout(dedupeToday90,0);setTimeout(dedupeToday90,300);return r}}catch(e){console.error('v90d',e)}
+
+/* ===== v90: home layout — Today · This week · Calendar · Body map · Weekly sets · Programs in groups ===== */
+function layout90(){try{const m=document.getElementById('main');if(!m||CUR!==null)return;
+ const st=()=>{try{return JSON.parse(localStorage.getItem('trn.grp90')||'{}')}catch(e){return{}}},sv=o=>{try{localStorage.setItem('trn.grp90',JSON.stringify(o))}catch(e){}};
+ // 1) Calendar right after This week
+ const v20=document.getElementById('v20'),cal=m.querySelector(':scope>.pcard[data-p="cal"]');if(v20&&cal&&v20.nextElementSibling!==cal)v20.after(cal);
+ // 2) split Body map / Weekly sets
+ const bm=m.querySelector('.bmc:not(.wks90)');
+ if(bm&&!m.querySelector('.wks90')){const ch=bm.querySelector('.chips'),h3=bm.querySelector('.bmh'),rg=m.querySelector('.rgc');
+  if(ch){const w=document.createElement('div');w.className='card bmc fold slim90 wks90 closed';w.innerHTML='<h2 style="cursor:pointer"></h2><div class="fb"></div>';const fb=w.querySelector('.fb');if(h3)h3.remove();fb.appendChild(ch);if(rg)fb.appendChild(rg);bm.after(w);
+   w.querySelector('h2').onclick=()=>{const c=w.classList.toggle('closed');const o=st();o.wks=c?0:1;sv(o)};const o=st();if(o.wks)w.classList.remove('closed')}}
+ const ws=m.querySelector('.wks90');
+ if(ws){const rs=[...ws.querySelectorAll('.rg')].map(r=>{const l=r.querySelector('.rl,b,.lbl');return r.textContent.replace(/\s+/g,' ').trim()});
+  const h=ws.querySelector(':scope>h2'),sub=[...ws.querySelectorAll('.rgs>div')].map(d=>{const t=d.textContent.replace(/\s+/g,' ').trim().replace(/^\d+%\s*/,'');return t.replace(/([A-Za-z])(\d)/,'$1 $2').replace(/\s*sets$/,'').replace(/^(\w+)\s+(\d+\/\d+)$/,function(_,a,b){return a[0]+a.slice(1).toLowerCase()+' '+b})}).join(' · ');
+  h.innerHTML='<span class="pdot" style="background:#8a6fb3;color:#fff"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3 9h2v6H3zM6 6h2v12H6zM9 11h6v2H9zM16 6h2v12h-2zM19 9h2v6h-2z"/></svg></span><span class="pmid"><b>Weekly sets</b><small>'+sub+'</small></span><span class="pgo">›</span>'}
+ // 3) program groups
+ if(false&&!m.querySelector('.grp90')){const sec=m.querySelector(':scope>.sec0');const G=[['Training',['athletic','strength','ski8','ski','conditioning','cardio','semi'],1],['Daily',['pushjerk','nogym','mobility'],0],['Rehab',['inj77'],0],['Reference',['protocol'],0]];
+  const all=[...m.querySelectorAll(':scope>.pcard')].filter(p=>p.dataset.p!=='cal');const used=new Set();const o=st();let anchor=sec;
+  G.forEach(g=>{const ps=all.filter(p=>g[1].includes(p.dataset.p)||(g[0]==='Rehab'&&/^rh/.test(p.dataset.p)));if(!ps.length)return;ps.forEach(p=>used.add(p));
+   const hd=document.createElement('button');hd.type='button';hd.className='grp90 gh90';const open=(o['g_'+g[0]]!=null?!!o['g_'+g[0]]:!!g[2]);hd.innerHTML='<span>'+g[0]+'</span><i>'+ps.filter(p=>p.offsetParent||p.style.display!=='none').length+'</i><b>›</b>';hd.dataset.open=open?'1':'0';
+   const bd=document.createElement('div');bd.className='gb90';bd.hidden=!open;ps.forEach(p=>bd.appendChild(p));
+   hd.onclick=()=>{const n=hd.dataset.open==='1'?0:1;hd.dataset.open=String(n);bd.hidden=!n;const q=st();q['g_'+g[0]]=n;sv(q)};
+   (anchor.after?anchor:m).after(hd);hd.after(bd);anchor=bd});
+  all.filter(p=>!used.has(p)&&p.dataset.p!=='custom').forEach(p=>{anchor.after(p);anchor=p});
+  if(sec)sec.style.display='none'}
+}catch(e){console.error('layout90',e)}}
+try{const _rh90c=renderHome;renderHome=function(){const r=_rh90c.apply(this,arguments);layout90();slim90();return r}}catch(e){console.error('v90L',e)}
+
+/* v90: This week / Body map start collapsed (dropdown), once */
+try{const _rh90d=renderHome;renderHome=function(){const r=_rh90d.apply(this,arguments);try{if(!localStorage.getItem('trn.init90')){localStorage.setItem('trn.init90','1');['#wkC','.bmc:not(.wks90)'].forEach(s=>{const e=document.querySelector(s);if(e)e.classList.add('closed')})}}catch(e){}return r}}catch(e){console.error('v90d',e)}
+
+/* v90: "Support" section (Mobility, Injuries & Rehab, Protocol) */
+function support90(){try{const m=document.getElementById('main');if(!m||CUR!==null)return;
+ const sec=m.querySelector(':scope>.sec0:not(.sup90)');if(!sec)return;
+ const ps=['mobility','inj77','protocol'].map(k=>m.querySelector(':scope>.pcard[data-p="'+k+'"]')).filter(Boolean);if(!ps.length)return;
+ let h=m.querySelector(':scope>.sup90');if(!h){h=sec.cloneNode(true);h.classList.add('sup90');h.textContent='Support'}
+ const last=[...m.querySelectorAll(':scope>.pcard')].filter(p=>!ps.includes(p)&&p.dataset.p!=='cal').pop()||sec;
+ let a=last;a.after(h);a=h;ps.forEach(p=>{a.after(p);a=p})
+}catch(e){console.error('support90',e)}}
+try{const _rh90s=renderHome;renderHome=function(){const r=_rh90s.apply(this,arguments);support90();return r}}catch(e){console.error('v90s',e)}
 
 /*V77E*/
 /*END V21*/
