@@ -6460,7 +6460,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v91</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v90</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -6597,34 +6597,6 @@ function support90(){try{const m=document.getElementById('main');if(!m||CUR!==nu
  let a=last;a.after(h);a=h;ps.forEach(p=>{a.after(p);a=p})
 }catch(e){console.error('support90',e)}}
 try{const _rh90s=renderHome;renderHome=function(){const r=_rh90s.apply(this,arguments);support90();return r}}catch(e){console.error('v90s',e)}
-
-/* ===== v90: shared exercise memory + progression nudge ===== */
-const XK='trn.xkg';
-function xnorm(n){try{return parseName(n).title.toLowerCase().replace(/\b(barbell|bb|conventional)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim()}catch(e){return ''}}
-function xload(){try{return JSON.parse(localStorage.getItem(XK)||'{}')}catch(e){return{}}}
-function xsv(o){try{localStorage.setItem(XK,JSON.stringify(o))}catch(e){}}
-function xrecFrom(o,pid,pn,plan,st,t0){const names={};(plan.sessions||[]).forEach(se=>(se.items||[]).forEach(it=>{if(it.t==='ex')names[it.id]=it.name}));
- Object.keys(st.kg||{}).forEach(key=>{const v=parseFloat(String(st.kg[key]).replace(',','.'));if(!(v>0))return;const wk=+key.split('|')[0]||0,id=key.split('|')[1];const sw=st.swap&&st.swap[key];const nm=xnorm(sw?sw.name:(names[id]||''));if(!nm)return;
-  const mk=pid+'|'+key;if(o.k[mk]===v)return;o.k[mk]=v;const t=t0!=null?t0+wk:Date.now();const c=o.n[nm];if(!c||t>=c.t)o.n[nm]={kg:v,t:t,p:pid,pn:pn}})}
-function xrec(){try{if(!PLAN||!PLAN.id)return;const o=xload();o.k=o.k||{};o.n=o.n||{};
- if(!o.bf){o.bf=1;Object.keys(PROGS).forEach(id=>{try{if(id===PLAN.id)return;xrecFrom(o,id,PROGS[id].short||PROGS[id].name,PROGS[id],getState(id),1)}catch(e){}})}
- xrecFrom(o,PLAN.id,PLAN.short||PLAN.name,PLAN,S,null);xsv(o)}catch(e){}}
-try{const _sv90=save;save=function(){try{xrec()}catch(e){}return _sv90.apply(this,arguments)}}catch(e){console.error('x90',e)}
-sugKg=function(ex,wi){const pl=ex.w[wi]&&ex.w[wi].kg;if(typeof pl!=='number')return null;
- let base=pl,why=[],set=false;
- for(let q=wi-1;q>=0;q--){const lg=parseFloat(String(S.kg[q+'|'+ex.id]||'').replace(',','.')),pq=ex.w[q]&&ex.w[q].kg;
-  if(lg>0&&typeof pq==='number'&&pq>0){base=pl*(lg/pq);set=true;if(Math.abs(lg/pq-1)>0.01)why.push('from your '+PLAN.weeks[q].label+' '+lg+' kg');
-   const nq=nSets(ex,q),c=(S.done[q+'|'+ex.id]||[]).slice(0,nq).filter(Boolean).length;
-   if(nq>0&&c>=nq&&pl>=pq*0.99){const inc=lg<20?1:2.5;if(lg+inc>base){base=lg+inc;why.length=0;why.push('all sets done at '+lg+' kg in '+PLAN.weeks[q].label+' · +'+inc+' kg')}}
-   else if(c>0&&c<nq){const b2=lg*0.95;if(b2<base){base=b2;why.length=0;why.push('missed sets at '+lg+' kg in '+PLAN.weeks[q].label+' · −5%')}}
-   break}}
- if(!set){const x=xload().n&&xload().n[xnorm(ex.name)];if(x&&x.p!==PLAN.id&&x.kg>0&&x.kg/pl>=0.6&&x.kg/pl<=1.5){base=x.kg;why.push('last '+x.kg+' kg in '+x.pn)}}
- const g=gapDays();let f=1,gl='';
- if(g!=null){if(g>=43){f=.8;gl='−20% after '+g+' days off · retest'}else if(g>=22){f=.88;gl='−12% after '+g+' days off'}else if(g>=10){f=.95;gl='−5% after '+g+' days off'}}
- if(readyToday()==='low'){f*=0.95;gl=gl?gl+' · low readiness −5%':'low readiness today −5%'}
- if(gl)why.push(gl);
- const v=Math.round(base*f*2)/2;if(why.length===0)return null;if(Math.abs(v-pl)<.25&&!gl&&!set)return null;
- return {v,why:why.join(' · ')}};
 
 /*V77E*/
 /*END V21*/
