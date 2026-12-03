@@ -1937,7 +1937,7 @@ function snap(wi,sid){
     const nm=S.swap[key]?S.swap[key].name:it.name;const ov=S.ov[key];
     if(c>0||S.kg[key])items.push({n:parseName(nm).title,spec:ov?ov.sets+'×'+ov.reps:specText(it,wi).main,done:c,of:n,kg:S.kg[key]||''})}
   (S.extra[k]||[]).forEach(x=>{const c=(x.done||[]).filter(Boolean).length;if(c||x.kg)items.push({n:x.name+' (added)',spec:x.sets+'×'+(x.reps||''),done:c,of:x.sets,kg:x.kg||''})});
-  {const sd=S.sdate&&S.sdate[k];const td=sd||localToday();S.days=S.days||{};if(sd&&d>0&&!(S.nodel94&&S.nodel94[k]===td))Object.keys(S.days).forEach(dd=>{if(dd!==td&&S.days[dd][k]){delete S.days[dd][k];if(!Object.keys(S.days[dd]).length)delete S.days[dd]}});const L=S.days[td]||(S.days[td]={});if(d>0)L[k]={done:d,of:t,dur:durNow(k),fin:!!S.fin[k],mode:(S.mode&&S.mode[k])||'',cmin:(S.cmin&&S.cmin[k])||''};else if(!window.__keepLog)delete L[k];if(!Object.keys(L).length)delete S.days[td]}
+  {const sd=S.sdate&&S.sdate[k];const td=sd||localToday();S.days=S.days||{};if(sd&&d>0&&!(S.nodel94&&S.nodel94[k]===td))Object.keys(S.days).forEach(dd=>{if(dd!==td&&S.days[dd][k]){delete S.days[dd][k];if(!Object.keys(S.days[dd]).length)delete S.days[dd]}});const L=S.days[td]||(S.days[td]={});if(d>0)L[k]={done:d,of:t,dur:durNow(k),fin:!!S.fin[k],mode:(S.mode&&S.mode[k])||'',cmin:(S.cmin&&S.cmin[k])||'',q:(S.cq&&S.cq[k])?JSON.parse(JSON.stringify(S.cq[k])):undefined};else if(!window.__keepLog)delete L[k];if(!Object.keys(L).length)delete S.days[td]}
   if(!items.length&&S.pain[k]==null&&!(S.notes[k]||'')){delete S.hist[k];return}
   S.hist[k]={dur:durNow(k),date:(S.sdate&&S.sdate[k])||(S.hist[k]&&S.hist[k].date)||localToday(),pain:S.pain[k]==null?null:S.pain[k],notes:S.notes[k]||'',items,done:d,of:t,fin:!!S.fin[k]};
 }
@@ -2303,7 +2303,7 @@ function openPlanned94(x,d){useProg(x.p);S.week=x.wi;S.sess=x.sid;
     window.__keepLog=1;
     for(const it of sess.items)if(it.t==='ex'){delete S.done[wi+'|'+it.id];delete S.kg[wi+'|'+it.id];delete S.th[wi+'|'+it.id];delete S.th[wi+'|'+it.id+'|r']}
     if(S.ord)delete S.ord[k];delete S.pain[pk];delete S.morn[pk];delete S.dur[pk];delete S.t0[pk];delete S.extra[k];delete S.notes[k];delete S.fin[k];delete S.hist[k];
-    if(S.cmin)delete S.cmin[k];if(S.cq)delete S.cq[k];if(S.sdate)delete S.sdate[k]}
+    delete S.done[k+'-ALL'];if(S.cmin)delete S.cmin[k];if(S.cq)delete S.cq[k];if(S.mode)delete S.mode[k];if(S.sdate)delete S.sdate[k]}
    if(d<localToday())S.sdate[k]=d;else delete S.sdate[k];
    S.nodel94[k]=d}
  }catch(e){console.error('openPlanned94',e)}
@@ -2409,7 +2409,7 @@ function openDay(d){loadCal();const ev=calEvents(),i=dayInfo(d,ev),tr=tripsOn(d)
   document.querySelectorAll('#calPanel [data-s]').forEach(b=>b.onclick=()=>{const x=pl[+b.dataset.s];CAL.skip=CAL.skip||{};CAL.skip[x.key]=1;saveCal();closeSheet('sheetCal');renderCal()});
   document.querySelectorAll('#calPanel [data-o]').forEach(b=>b.onclick=()=>{const x=pl[+b.dataset.o];closeSheet('sheetCal');openPlanned94(x,d)});
   document.querySelectorAll('#calPanel [data-lm]').forEach(b=>b.onclick=()=>{const [ix,dd]=b.dataset.lm.split('|');moveLog(i.e[+ix],d,addD(d,+dd));closeSheet('sheetCal');renderCal()});
-  document.querySelectorAll('#calPanel [data-lo]').forEach(b=>b.onclick=()=>{const x=i.e[+b.dataset.lo];closeSheet('sheetCal');useProg(x.p);S.week=x.wi;S.sess=x.sid;save();renderAll();window.scrollTo(0,0)});
+  document.querySelectorAll('#calPanel [data-lo]').forEach(b=>b.onclick=()=>{const x=i.e[+b.dataset.lo];closeSheet('sheetCal');useProg(x.p);S.week=x.wi;S.sess=x.sid;try{const P0=PROGS[x.p],k0=x.wi+'|'+x.sid,L0=(S.days&&S.days[d]||{})[k0];if(P0&&P0.single&&L0){S.mode=S.mode||{};S.cmin=S.cmin||{};S.fin=S.fin||{};S.sdate=S.sdate||{};S.nodel94=S.nodel94||{};if(L0.mode)S.mode[k0]=L0.mode;else delete S.mode[k0];if(L0.cmin)S.cmin[k0]=L0.cmin;else delete S.cmin[k0];if(L0.fin)S.fin[k0]=1;else delete S.fin[k0];S.cq=S.cq||{};if(L0.q)S.cq[k0]=JSON.parse(JSON.stringify(L0.q));else delete S.cq[k0];S.done[k0+'-ALL']=[1];S.sdate[k0]=d;S.nodel94[k0]=d}}catch(e){console.error('lo94',e)}save();renderAll();window.scrollTo(0,0)});
   {const lp=$('lgP'),lw=$('lgW'),ls=$('lgS');
    const fill=()=>{const P=PROGS[lp.value];lw.style.display=P.single?'none':'';lw.innerHTML=P.single?'<option value="0">0</option>':P.weeks.map((w,q)=>`<option value="${q}">${esc(w.label+(w.phase?' · '+w.phase:''))}</option>`).join('');
      ls.innerHTML=P.sessions.map(z=>`<option value="${esc(z.id)}">${esc(P.single?(z.tab||z.id):((z.pre||('Day '+z.id.replace(/\D/g,'')+' · '))+z.heading))}</option>`).join('')};
@@ -2710,7 +2710,7 @@ function cardioCardHtml(wi,sess){S.mode=S.mode||{};S.cq=S.cq||{};const mk=wi+'|'
 function cardioCardWire(wi,sess){const mk=wi+'|'+sess.id;S.cq=S.cq||{};const q=()=>(S.cq[mk]=S.cq[mk]||{});
   document.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{S.mode=S.mode||{};S.mode[mk]=b.dataset.cm;save();renderMainKeepScroll()});
   document.querySelectorAll('[data-zc]').forEach(b=>b.onclick=()=>{q().zc=q().zc===b.dataset.zc?'':b.dataset.zc;save();renderMainKeepScroll()});
-  const hr=$('cqhr');if(hr)hr.onchange=()=>{q().hr=hr.value;save()};const km=$('cqkm');if(km)km.onchange=()=>{q().km=km.value;save();renderMainKeepScroll()};
+  const hr=$('cqhr');if(hr)hr.onchange=()=>{q().hr=hr.value;save()};const km=$('cqkm');if(km)km.onchange=()=>{q().km=km.value;save();setTimeout(renderMainKeepScroll,450)};
   const cn=$('cmin');if(cn)cn.onchange=()=>{S.cmin=S.cmin||{};const v=parseInt(cn.value,10);if(v>0)S.cmin[mk]=Math.min(v,600);else delete S.cmin[mk];save();renderMainKeepScroll()}}
 // ---- interval timer for hard sets
 function ivlSpec(ex,wi){if(PLAN.id!=='cardio')return null;const s=String(ex.w[wi].s);
@@ -3190,8 +3190,8 @@ function cardioNewWire(){const c=document.querySelector('.cnew');if(!c)return;co
   c.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{S.mode=S.mode||{};S.mode[mk]=b.dataset.cm;if(q().opt){try{const M0=numv(S.cmin[mk])||((sess.id==='Z2'||sess.id==='TH')?45:0);const p0=(M0?cardioOpts(sess.id,b.dataset.cm,M0):[]).find(x=>x.id===q().opt);if(p0)q().optT=p0.id+' · '+p0.title;else{delete q().opt;delete q().optT}}catch(e){delete q().opt;delete q().optT}}save();renderMainKeepScroll()});
   c.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{S.cmin=S.cmin||{};S.cmin[mk]=+b.dataset.qm;save();renderMainKeepScroll()});
   c.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{const o=b.dataset.op;if(q().opt===o){delete q().opt;delete q().optT}else{q().opt=o;q().optT=b.querySelector('b').textContent}save();renderMainKeepScroll()});
-  const hr=$('cqhr');if(hr)hr.onchange=()=>{q().hr=hr.value;save()};const km=$('cqkm');if(km)km.onchange=()=>{q().km=km.value;save();renderMainKeepScroll()};
-  const cn=$('cmin');if(cn)cn.onchange=()=>{S.cmin=S.cmin||{};const v=parseInt(cn.value,10);if(v>0)S.cmin[mk]=Math.min(v,600);else delete S.cmin[mk];save();renderMainKeepScroll()};
+  const hr=$('cqhr');if(hr)hr.onchange=()=>{q().hr=hr.value;save()};const km=$('cqkm');if(km)km.onchange=()=>{q().km=km.value;save();setTimeout(renderMainKeepScroll,450)};
+  const cn=$('cmin');if(cn)cn.onchange=()=>{S.cmin=S.cmin||{};const v=parseInt(cn.value,10);if(v>0)S.cmin[mk]=Math.min(v,600);else delete S.cmin[mk];save();setTimeout(renderMainKeepScroll,450)};
   c.querySelector('[data-cdone]').onclick=()=>{const a=S.done[key]||[];S.done[key]=[a[0]?0:1];save();renderTabs();renderMainKeepScroll()}}
 /*V21 Travel Workout cardio*/
 function travelCardioHtml(wi,sess){S.tcar=S.tcar||{};const mk=wi+'|'+sess.id,v=S.tcar[mk]||{};
@@ -5950,6 +5950,7 @@ html[data-theme="dark"]:root:root:root body .nf94{background:#3a1d17;color:#ffb1
 html:root:root:root:root body .sugr{flex-direction:column;align-items:flex-start;gap:2px}
 html:root:root:root:root body .sugr .small{font-size:11.5px;opacity:.8}
 .stk94{display:block;color:#2b8f91;font-weight:700;margin-top:2px}
+.cev .rl .muted{display:block;white-space:normal;overflow-wrap:anywhere;max-width:100%}.cev>span{min-width:0}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -6866,6 +6867,20 @@ try{
    nb.onclick=e=>{e.stopPropagation();const t=nextFree94(x);CAL.moves=CAL.moves||{};CAL.moves[x.key]=t;saveCal();PLANC=null;closeSheet('sheetCal');renderCal();try{const e2=document.createElement('div');e2.className='mvt';e2.textContent='Moved to '+new Date(t+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});document.body.appendChild(e2);setTimeout(()=>e2.remove(),2600)}catch(_){}};
    b.after(nb)})}catch(e){console.error('miss94',e)}};
 }catch(e){console.error('v94m',e)}
+
+/* v95: one row per cardio session on a day (planned+logged merged), with its own details */
+try{
+ const _od95=openDay;openDay=function(d){_od95.apply(this,arguments);try{
+  const P=$('calPanel');if(!P)return;const ev=calEvents(),inf=dayInfo(d,ev),pl=planItems()[d]||[];
+  P.querySelectorAll('.cev [data-lo]').forEach(b=>{const e=inf.e[+b.dataset.lo];const row=b.closest('.cev');if(!e||!row||!PROGS[e.p]||!PROGS[e.p].single)return;
+   const pr=[...P.querySelectorAll('.cev [data-o]')].map(o=>({o,x:pl[+o.dataset.o]})).find(z=>z.x&&z.x.p===e.p&&z.x.sid===e.sid&&z.x.done);
+   if(pr){const pr_row=pr.o.closest('.cev');if(pr_row&&pr_row!==row)pr_row.remove()}
+   let L={};try{L=((getState(e.p).days||{})[d]||{})[e.wi+'|'+e.sid]||{}}catch(x){}
+   const q=L.q||{};const bits=[];if(L.mode)bits.push(L.mode);if(L.cmin)bits.push(L.cmin+' min');if(q.km)bits.push(q.km+' km');if(q.hr)bits.push(q.hr+' bpm');if(q.optT)bits.push(q.optT);
+   const rl=row.querySelector('.rl');if(rl){const m=rl.querySelector('.muted');const t=(bits.length?bits.join(' · ')+' · ':'')+'✓ done';if(m)m.textContent=t;else{const sm=document.createElement('small');sm.className='muted';sm.textContent=t;rl.appendChild(document.createElement('br'));rl.appendChild(sm)}}});
+  const lab=[...P.querySelectorAll('.small.muted')].find(x=>x.textContent.trim()==='PLANNED');if(lab&&!P.querySelector('.cev [data-o]'))lab.remove();
+ }catch(e){console.error('merge95',e)}};
+}catch(e){console.error('v95',e)}
 
 /*V77E*/
 /*END V21*/
