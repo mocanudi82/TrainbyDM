@@ -5798,6 +5798,59 @@ html:root:root:root:root body #main .gh90 b{margin-left:auto;font-size:20px;tran
 html:root:root:root:root body #main .gh90[data-open="1"] b{transform:rotate(90deg)}
 html:root:root:root:root body #main .gb90[hidden]{display:none!important}
 html:root:root:root:root body #main .wks90 .fb>.chips{margin-top:2px}
+html:root:root:root:root body #main .wkin92{margin:0 0 12px}
+html:root:root:root:root body #main .wks90 .chev2,html:root:root:root:root body #main .wks90>h2 .chev2{display:none!important}
+:root{--wb:#fff;--cg1:rgba(190,232,232,.85);--cg2:rgba(252,224,190,.72)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wb:#232c2c;--cg1:rgba(79,187,188,.22);--cg2:rgba(243,145,32,.14)}}
+:root[data-theme="dark"]{--wb:#232c2c;--cg1:rgba(79,187,188,.22);--cg2:rgba(243,145,32,.14)}
+/* v92: no colour offset lines; light tints instead */
+html:root:root:root:root body #main .card::before,html:root:root:root:root body #main .card::after,
+html:root:root:root:root body #main .fold::before,html:root:root:root:root body #main .fold::after,
+html:root:root:root:root body .cg::before,html:root:root:root:root body .cg::after,
+html:root:root:root:root body #main>.cg::before,html:root:root:root:root body #main>.cg::after,
+html:root:root:root:root body #main .ovc::before,html:root:root:root:root body #main .ovc::after,
+html:root:root:root:root:root body #main .blk:not(.bblk)::before,html:root:root:root:root:root body #main .blk:not(.bblk)::after,
+html:root:root:root:root body #main .blk:not(.bblk)::before,html:root:root:root:root body #main .blk:not(.bblk)::after{display:none!important;content:none!important}
+html:root:root:root:root body #main .card:not(.slim90){background:linear-gradient(160deg,var(--cg1),color-mix(in srgb,var(--wb) 78%,transparent) 55%,var(--cg2))!important;border:1px solid rgba(79,187,188,.28)!important;box-shadow:0 10px 28px rgba(43,143,145,.13)!important}
+html:root:root:root:root body #main>.cg{background:linear-gradient(160deg,var(--cg1),color-mix(in srgb,var(--wb) 78%,transparent) 55%,var(--cg2))!important;border:1px solid rgba(79,187,188,.28)!important;box-shadow:0 10px 28px rgba(43,143,145,.13)!important}
+html:root:root:root:root body #main .blk:not(.bblk){background:linear-gradient(165deg,color-mix(in srgb,var(--bcx,#4fbbbc) 22%,var(--wb)),color-mix(in srgb,var(--bcx,#4fbbbc) 9%,var(--wb)))!important;border:1.5px solid color-mix(in srgb,var(--bcx,#4fbbbc) 32%,var(--wb))!important;box-shadow:0 8px 22px color-mix(in srgb,var(--bcx,#4fbbbc) 18%,transparent)!important}
+html:root:root:root:root body #main .pcard[style*="--tc"],html:root:root:root:root body #main .slim90[style*="--tc"]{background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 32%,var(--wb)),color-mix(in srgb,var(--tc) 14%,var(--wb)))!important;border:1px solid color-mix(in srgb,var(--tc) 50%,var(--wb))!important}
+html:root:root:root:root:root body #main .card.slim90[style*="--tc"]{background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 32%,var(--wb)),color-mix(in srgb,var(--tc) 14%,var(--wb)))!important;border:1px solid color-mix(in srgb,var(--tc) 50%,var(--wb))!important}
+/* v92 coherence pass */
+/* open cards: calm neutral wash, tint only on closed rows */
+html:root:root:root:root:root body #main .card.slim90:not(.closed)[style*="--tc"]{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 15%,var(--wb)),color-mix(in srgb,var(--wb) 82%,transparent) 60%)!important}
+/* rings: no inner box */
+html:root:root:root:root:root body #main .rgc,html:root:root:root:root:root body #main .rgc.inwk{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+/* card headings: one style, no star, no underline */
+html:root:root:root:root:root body #main .card>h2:not(.slim90 h2){font:700 20px Oswald,sans-serif;letter-spacing:.6px;text-transform:uppercase;border:0!important;box-shadow:none!important;text-decoration:none!important;padding-bottom:0}
+html:root:root:root:root:root body #main .card>h2::before{content:none!important}
+html:root:root:root:root:root body #main .card>h2::after:not(.x){border-bottom:0!important}
+/* soft, not hard, shadows on block headers and Done buttons */
+html:root:root:root:root body #main .blk:not(.bblk)>.sec{box-shadow:0 6px 16px color-mix(in srgb,var(--bcx,#4fbbbc) 28%,transparent)!important}
+html:root:root:root:root body #main .blk:not(.bblk) .set{box-shadow:0 4px 12px color-mix(in srgb,var(--bcx,#4fbbbc) 22%,transparent)!important}
+html:root:root:root:root:root body .card h2::before{content:none!important}
+html:root:root:root:root:root body #main .card h2:not(.slim90 h2),html:root:root:root:root:root body #main .card h2:not(.slim90 h2)::after{border:0!important;box-shadow:none!important;text-decoration:none!important;background-image:none!important}
+html:root:root:root:root:root body #main .card h2:not(.slim90 h2){font:700 20px Oswald,sans-serif;letter-spacing:.6px;text-transform:uppercase;padding-bottom:0}
+/* v92: colour inside programs */
+html:root:root:root:root:root body .tab:not(.on){background:color-mix(in srgb,var(--pc,#4fbbbc) 34%,var(--wb))!important;border:1.5px solid color-mix(in srgb,var(--pc,#4fbbbc) 55%,var(--wb))!important}
+html:root:root:root:root:root body .tab.on{background:color-mix(in srgb,var(--pc,#4fbbbc) 48%,var(--wb))!important}
+html:root:root:root:root:root body #main .blk:not(.bblk) .ex{background:color-mix(in srgb,var(--pc,#4fbbbc) 22%,color-mix(in srgb,var(--bcx,#4fbbbc) 22%,color-mix(in srgb,var(--wb) 75%,transparent)))!important;border-radius:18px!important;padding-left:12px!important;padding-right:12px!important}
+html:root:root:root:root:root body #main .blk:not(.bblk) .ex.done{background:color-mix(in srgb,#2e9e5b 16%,var(--wb))!important}
+html:root:root:root:root:root body #main>.card:not(.slim90),html:root:root:root:root:root body #main>.add{background:linear-gradient(160deg,color-mix(in srgb,var(--pc,#4fbbbc) 30%,var(--wb)),color-mix(in srgb,var(--wb) 80%,transparent) 60%)!important;border:1px solid color-mix(in srgb,var(--pc,#4fbbbc) 48%,var(--wb))!important}
+html:root:root:root:root:root:root body .scroller button.wk:not(.on){background:color-mix(in srgb,var(--pc,#4fbbbc) 22%,var(--wb))!important}
+html:root:root:root:root:root:root body .scroller button.wk.on{background:color-mix(in srgb,var(--pc,#4fbbbc) 36%,var(--wb))!important}
+
+/* v92 dark: calendar day tiles, legend, stat tiles keep readable text */
+@media (prefers-color-scheme:dark){html:root:root:root:root:root:root:root body #main .cg .cleg *,html:root:root:root:root:root:root:root body #main .cg .ckey126 *{color:var(--ink,#e8e6dc)!important}}
+html[data-theme="dark"]:root:root:root:root:root:root body #main .cg .cleg *,html[data-theme="dark"]:root:root:root:root:root:root body #main .cg .ckey126 *{color:var(--ink,#e8e6dc)!important}
+@media (prefers-color-scheme:dark){html:root:root:root:root:root:root body .blk:not(.bblk)>.sec,html:root:root:root:root:root:root body .blk:not(.bblk) .sec .nc{color:var(--ink,#e8e6dc)!important}html:root:root:root:root:root:root body .blk:not(.bblk) .ex a{color:var(--muted,#9db0ad)!important}}
+html[data-theme="dark"]:root:root:root:root:root:root body .blk:not(.bblk)>.sec,html[data-theme="dark"]:root:root:root:root:root:root body .blk:not(.bblk) .sec .nc{color:var(--ink,#e8e6dc)!important}
+html[data-theme="dark"]:root:root:root:root:root:root body .blk:not(.bblk) .ex a{color:var(--muted,#9db0ad)!important}
+@media (prefers-color-scheme:dark){html:root:root:root:root:root:root:root:root body #main .blk .sec,html:root:root:root:root:root:root:root:root body #main .blk .sec *{color:var(--ink,#e8e6dc)!important}html:root:root:root:root:root:root:root:root body #main .blk .ex a:not(.btn){color:var(--muted,#9db0ad)!important}}
+html[data-theme="dark"]:root:root:root:root:root:root:root:root body #main .blk .sec,html[data-theme="dark"]:root:root:root:root:root:root:root:root body #main .blk .sec *{color:var(--ink,#e8e6dc)!important}
+html[data-theme="dark"]:root:root:root:root:root:root:root:root body #main .blk .ex a:not(.btn){color:var(--muted,#9db0ad)!important}
+@media (prefers-color-scheme:dark){html:root:root:root:root:root:root:root:root body #main .blk .ex button:not(.set):not(.done):not(.btn):not([class]){color:var(--muted,#9db0ad)!important}}
+html[data-theme="dark"]:root:root:root:root:root:root:root:root body #main .blk .ex button:not(.set):not(.done):not(.btn):not([class]){color:var(--muted,#9db0ad)!important}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -6460,7 +6513,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v90</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v92</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -6597,6 +6650,66 @@ function support90(){try{const m=document.getElementById('main');if(!m||CUR!==nu
  let a=last;a.after(h);a=h;ps.forEach(p=>{a.after(p);a=p})
 }catch(e){console.error('support90',e)}}
 try{const _rh90s=renderHome;renderHome=function(){const r=_rh90s.apply(this,arguments);support90();return r}}catch(e){console.error('v90s',e)}
+
+/* ===== v90: shared exercise memory + progression nudge ===== */
+const XK='trn.xkg';
+function xnorm(n){try{return parseName(n).title.toLowerCase().replace(/\b(barbell|bb|conventional)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim()}catch(e){return ''}}
+function xload(){try{return JSON.parse(localStorage.getItem(XK)||'{}')}catch(e){return{}}}
+function xsv(o){try{localStorage.setItem(XK,JSON.stringify(o))}catch(e){}}
+function xrecFrom(o,pid,pn,plan,st,t0){const names={};(plan.sessions||[]).forEach(se=>(se.items||[]).forEach(it=>{if(it.t==='ex')names[it.id]=it.name}));
+ Object.keys(st.kg||{}).forEach(key=>{const v=parseFloat(String(st.kg[key]).replace(',','.'));if(!(v>0))return;const wk=+key.split('|')[0]||0,id=key.split('|')[1];const sw=st.swap&&st.swap[key];const nm=xnorm(sw?sw.name:(names[id]||''));if(!nm)return;
+  const mk=pid+'|'+key;if(o.k[mk]===v)return;o.k[mk]=v;const t=t0!=null?t0+wk:Date.now();const c=o.n[nm];if(!c||t>=c.t)o.n[nm]={kg:v,t:t,p:pid,pn:pn}})}
+function xrec(){try{if(!PLAN||!PLAN.id)return;const o=xload();o.k=o.k||{};o.n=o.n||{};
+ if(!o.bf){o.bf=1;Object.keys(PROGS).forEach(id=>{try{if(id===PLAN.id)return;xrecFrom(o,id,PROGS[id].short||PROGS[id].name,PROGS[id],getState(id),1)}catch(e){}})}
+ xrecFrom(o,PLAN.id,PLAN.short||PLAN.name,PLAN,S,null);xsv(o)}catch(e){}}
+try{const _sv90=save;save=function(){try{xrec()}catch(e){}return _sv90.apply(this,arguments)}}catch(e){console.error('x90',e)}
+sugKg=function(ex,wi){const pl=ex.w[wi]&&ex.w[wi].kg;if(typeof pl!=='number')return null;
+ let base=pl,why=[],set=false;
+ for(let q=wi-1;q>=0;q--){const lg=parseFloat(String(S.kg[q+'|'+ex.id]||'').replace(',','.')),pq=ex.w[q]&&ex.w[q].kg;
+  if(lg>0&&typeof pq==='number'&&pq>0){base=pl*(lg/pq);set=true;if(Math.abs(lg/pq-1)>0.01)why.push('from your '+PLAN.weeks[q].label+' '+lg+' kg');
+   const nq=nSets(ex,q),c=(S.done[q+'|'+ex.id]||[]).slice(0,nq).filter(Boolean).length;
+   if(nq>0&&c>=nq&&pl>=pq*0.99){const inc=lg<20?1:2.5;if(lg+inc>base){base=lg+inc;why.length=0;why.push('all sets done at '+lg+' kg in '+PLAN.weeks[q].label+' · +'+inc+' kg')}}
+   else if(c>0&&c<nq){const b2=lg*0.95;if(b2<base){base=b2;why.length=0;why.push('missed sets at '+lg+' kg in '+PLAN.weeks[q].label+' · −5%')}}
+   break}}
+ if(!set){const x=xload().n&&xload().n[xnorm(ex.name)];if(x&&x.p!==PLAN.id&&x.kg>0&&x.kg/pl>=0.6&&x.kg/pl<=1.5){base=x.kg;why.push('last '+x.kg+' kg in '+x.pn)}}
+ const g=gapDays();let f=1,gl='';
+ if(g!=null){if(g>=43){f=.8;gl='−20% after '+g+' days off · retest'}else if(g>=22){f=.88;gl='−12% after '+g+' days off'}else if(g>=10){f=.95;gl='−5% after '+g+' days off'}}
+ if(readyToday()==='low'){f*=0.95;gl=gl?gl+' · low readiness −5%':'low readiness today −5%'}
+ if(gl)why.push(gl);
+ const v=Math.round(base*f*2)/2;if(why.length===0)return null;if(Math.abs(v-pl)<.25&&!gl&&!set)return null;
+ return {v,why:why.join(' · ')}};
+
+/* v92 preview: This week merged into Weekly sets */
+function merge92(){try{const wk=document.getElementById('wkC'),ws=document.querySelector('.wks90');if(!wk||!ws)return;
+ const fb=ws.querySelector(':scope>.fb'),wf=wk.querySelector(':scope>.fb');
+ if(wf&&fb&&!fb.querySelector('.wkin92')){const d=document.createElement('div');d.className='wkin92';while(wf.firstChild)d.appendChild(wf.firstChild);fb.insertBefore(d,fb.firstChild)}
+ wk.style.display='none'}catch(e){console.error('merge92',e)}}
+try{const _rh92=renderHome;renderHome=function(){const r=_rh92.apply(this,arguments);merge92();return r}}catch(e){console.error('v92',e)}
+
+/* v92: swipe/arrow fade must not leave the moved nav + legend invisible (they live inside .cg now, the fade handles .cg itself) */
+try{const _rc92=renderCal;renderCal=function(){const r=_rc92.apply(this,arguments);try{document.querySelectorAll('#main .cg .cnav,#main .cg .ckey126').forEach(e=>{e.style.opacity='';e.style.transform='';e.style.transition=''})}catch(e){}return r}}catch(e){console.error('v92c',e)}
+
+/* v92: workouts opened from the calendar return to the calendar on Back */
+try{window.__fromCal=0;
+ document.addEventListener('click',function(e){try{if(CUR!=='cal')return;const t=e.target.closest&&e.target.closest('#calPanel [data-o],#calPanel [data-lo],#calPanel #lgGo');if(t)window.__fromCal=1}catch(x){}},true);
+ document.addEventListener('click',function(e){try{const b=e.target.closest&&e.target.closest('#btnHome');if(!b||!window.__fromCal||CUR===null||CUR==='cal')return;window.__fromCal=0;e.stopImmediatePropagation();e.preventDefault();tmStop(true);CUR='cal';renderAll();window.scrollTo(0,window.__calY||0)}catch(x){console.error('fc92',x)}},true);
+ const _op92=openProg;openProg=function(id){window.__fromCal=0;return _op92.apply(this,arguments)};
+ const _rh92c=renderHome;renderHome=function(){window.__fromCal=0;return _rh92c.apply(this,arguments)};
+}catch(e){console.error('v92f',e)}
+
+/* v92: rows tinted with their icon colour, very light */
+function tint92(){try{document.querySelectorAll('#main .pcard,#main .slim90').forEach(e=>{const d=e.querySelector('.pdot');if(!d)return;const c=getComputedStyle(d).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'){const m=c.match(/\d+/g)||[0,0,0];const L=.3*m[0]+.59*m[1]+.11*m[2];e.style.setProperty('--tc',L<70?'#f39120':c)}})}catch(e){}}
+try{const _rh92t=renderHome;renderHome=function(){const r=_rh92t.apply(this,arguments);tint92();setTimeout(tint92,0);return r}}catch(e){console.error('v92t',e)}
+
+/* v92: program colour for tabs and cards inside a program */
+function wk92(){try{const c=document.body.style.getPropertyValue('--pc')||'#4fbbbc';document.querySelectorAll('.wk').forEach(w=>w.style.setProperty('background','color-mix(in srgb,'+c+(w.classList.contains('on')?' 52%':' 36%')+',#fff)','important'))}catch(e){}}
+try{document.addEventListener('click',()=>{setTimeout(wk92,30);setTimeout(wk92,250)},true);setInterval(wk92,700)}catch(e){}
+try{const _ra92=renderAll;renderAll=function(){const r=_ra92.apply(this,arguments);try{let c='#4fbbbc';if(CUR&&CUR!=='cal'){c=DC(CUR)||c;const m=(String(c).match(/\d+/g)||[]);if(/^rgb/.test(c)&&.3*m[0]+.59*m[1]+.11*m[2]<70)c='#f39120'}document.body.style.setProperty('--pc',c);document.querySelectorAll('.scroller .wk').forEach(w=>w.style.setProperty('background','color-mix(in srgb,'+c+(w.classList.contains('on')?' 52%':' 36%')+',#fff)','important'))}catch(e){}return r}}catch(e){console.error('v92pc',e)}
+
+/* v92 dark: calendar tiles that are still light */
+function dkcal92(){try{const th=document.documentElement.getAttribute('data-theme');const dark=th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);if(!dark)return;
+ document.querySelectorAll('#main .cg .cd').forEach(e=>{const m=(getComputedStyle(e).backgroundColor.match(/\d+/g)||[]).map(Number);if(m.length>=3&&.3*m[0]+.59*m[1]+.11*m[2]>170)e.style.setProperty('background','color-mix(in srgb,#5b8def 26%,#232c2c)','important')})}catch(e){}}
+try{const _rc92d=renderCal;renderCal=function(){const r=_rc92d.apply(this,arguments);dkcal92();setTimeout(dkcal92,60);setTimeout(dkcal92,400);return r}}catch(e){console.error('v92d',e)}
 
 /*V77E*/
 /*END V21*/
