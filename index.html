@@ -2297,7 +2297,8 @@ function weekSess(w){const k=w.k||0;
   return []}
 function openPlanned94(x,d){useProg(x.p);S.week=x.wi;S.sess=x.sid;
  try{const P=PROGS[x.p],k=x.wi+'|'+x.sid;
-  if(P&&P.single&&!x.done){S.fin=S.fin||{};S.hist=S.hist||{};S.sdate=S.sdate||{};S.nodel94=S.nodel94||{};
+  {const L0=P&&P.single&&S.days&&S.days[d]&&S.days[d][k];if(L0&&L0.done>0){S.mode=S.mode||{};S.cmin=S.cmin||{};S.fin=S.fin||{};S.sdate=S.sdate||{};S.nodel94=S.nodel94||{};if(L0.mode)S.mode[k]=L0.mode;else delete S.mode[k];if(L0.cmin)S.cmin[k]=L0.cmin;else delete S.cmin[k];if(L0.fin)S.fin[k]=1;else delete S.fin[k];S.cq=S.cq||{};if(L0.q)S.cq[k]=JSON.parse(JSON.stringify(L0.q));else delete S.cq[k];S.done[k+'-ALL']=[1];S.sdate[k]=d;S.nodel94[k]=d;save();renderAll();window.scrollTo(0,0);return}}
+  if(P&&P.single&&(!x.done||!(S.days&&S.days[d]&&S.days[d][k]&&S.days[d][k].done>0))){S.fin=S.fin||{};S.hist=S.hist||{};S.sdate=S.sdate||{};S.nodel94=S.nodel94||{};
    const hd=S.hist[k]&&S.hist[k].date;
    if(S.fin[k]||(hd&&hd!==d&&S.hist[k].done>0)){const sess=PLAN.sessions.find(z=>z.id===x.sid),wi=x.wi,pk=painKey(wi,x.sid);
     window.__keepLog=1;
@@ -2306,6 +2307,7 @@ function openPlanned94(x,d){useProg(x.p);S.week=x.wi;S.sess=x.sid;
     delete S.done[k+'-ALL'];if(S.cmin)delete S.cmin[k];if(S.cq)delete S.cq[k];if(S.mode)delete S.mode[k];if(S.sdate)delete S.sdate[k]}
    if(d<localToday())S.sdate[k]=d;else delete S.sdate[k];
    S.nodel94[k]=d}
+ if(P&&!P.single&&d<localToday()&&!(S.hist&&S.hist[k]&&S.hist[k].done>0)){S.sdate=S.sdate||{};S.nodel94=S.nodel94||{};S.sdate[k]=d;S.nodel94[k]=d}
  }catch(e){console.error('openPlanned94',e)}
  save();window.__keepLog=0;renderAll();window.scrollTo(0,0)}
 function loggedIn(p,wi,sid,mon){const st=getState(p),P=PROGS[p],k=wi+'|'+sid;let hit=false;
@@ -2421,7 +2423,7 @@ function openDay(d){loadCal();const ev=calEvents(),i=dayInfo(d,ev),tr=tripsOn(d)
    $('lgGo').onclick=()=>{const p=lp.value,P=PROGS[p],wi=P.single?0:+lw.value,sid=ls.value;
      try{loadCal();CAL.skip=CAL.skip||{};CAL.moves=CAL.moves||{};const mo=monOf(d),pre=mo+'|'+p+'|'+sid;let ch=0;Object.keys(CAL.skip).forEach(k=>{if(k===pre||k.indexOf(pre+'#')===0){delete CAL.skip[k];CAL.moves[k]=d;ch=1}});if(ch){saveCal();PLANC=null}}catch(e){}
      withProg(p,()=>{S.sdate=S.sdate||{};S.sdate[wi+'|'+sid]=d;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}});
-     closeSheet('sheetCal');useProg(p);S.week=wi;S.sess=sid;save();renderAll();window.scrollTo(0,0)}}
+     closeSheet('sheetCal');if(P.single){openPlanned94({p,wi,sid,done:false},d);return}useProg(p);S.week=wi;S.sess=sid;save();renderAll();window.scrollTo(0,0)}}
   tg('cAm','am');tg('cPm','pm');tg('cTg','tango');
   $('cNote').oninput=()=>{const v=$('cNote').value.trim();const c=CAL.days[d]||(CAL.days[d]={});if(v)c.note=v;else delete c.note;if(!Object.keys(c).length)delete CAL.days[d];saveCal()};
   $('cNote').onblur=()=>renderCal();
@@ -6636,7 +6638,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v94</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v96</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -6881,6 +6883,16 @@ try{
   const lab=[...P.querySelectorAll('.small.muted')].find(x=>x.textContent.trim()==='PLANNED');if(lab&&!P.querySelector('.cev [data-o]'))lab.remove();
  }catch(e){console.error('merge95',e)}};
 }catch(e){console.error('v95',e)}
+
+/* v95b: a planned session counted from a log on another date says so, instead of "done" with nothing logged */
+try{
+ const _od95b=openDay;openDay=function(d){_od95b.apply(this,arguments);try{
+  const P=$('calPanel');if(!P)return;const pl=planItems()[d]||[];
+  P.querySelectorAll('.cev [data-o]').forEach(b=>{const x=pl[+b.dataset.o];const row=b.closest('.cev');if(!x||!x.done||!row||!PROGS[x.p]||!PROGS[x.p].single)return;
+   const st=getState(x.p),k=x.wi+'|'+x.sid;if(((st.days||{})[d]||{})[k])return;
+   const ld=Object.keys(st.days||{}).filter(dd=>dd>=x.mon&&dd<=addD(x.mon,6)&&st.days[dd][k]).sort()[0];
+   const sm=row.querySelector('.rl small');if(sm&&ld)sm.textContent='✓ done on '+new Date(ld+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})})}catch(e){console.error('v95b',e)}};
+}catch(e){console.error('v95b',e)}
 
 /*V77E*/
 /*END V21*/
