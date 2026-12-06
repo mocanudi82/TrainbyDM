@@ -2375,7 +2375,7 @@ function renderCal(){loadCal();const ev=calEvents();const today=localToday();if(
     for(let i=0;i<off;i++)h+='<div class="cd e"></div>';let wP=0,wD=0,wEnd='';
     const scoreCell=()=>{const past=wEnd&&wEnd<today;const c=wP?(past?(wD>=wP?'#3a9b5c':wD===0?'#d9482b':'#f39120'):'var(--muted)'):'transparent';return `<div class="wsc" style="color:${c}">${wP?wD+'/'+wP:''}</div>`};
     for(let d=1;d<=nd;d++){const ds=dsF(CALY,m,d),i=dayInfo(ds,ev),tr=tripsOn(ds);
-      const pend=(PL[ds]||[]).filter(x=>!x.done||!i.train.length);const dots=[...new Set(i.train.map(x=>x.p))].map(p=>`<i style="background:${DC(p)}"></i>`).join('')+[...new Set(pend.map(x=>x.p))].filter(p=>!i.train.some(x=>x.p===p)).map(p=>`<i class="pl" style="border-color:${DC(p)}"></i>`).join('');
+      const pend=(PL[ds]||[]).filter(x=>!x.done);const dots=[...new Set(i.train.map(x=>x.p))].map(p=>`<i style="background:${DC(p)}"></i>`).join('')+[...new Set(pend.map(x=>x.p))].filter(p=>!i.train.some(x=>x.p===p)).map(p=>`<i class="pl" style="border-color:${DC(p)}"></i>`).join('');
       const mk=(i.am?'☀':'')+(i.pm?'☾':'')+(i.tango?'♪':'');
       const allP=(PL[ds]||[]);const cmp=(ds<today&&allP.length)?(allP.every(x=>x.done)?'cok':allP.some(x=>x.done)?'cpa':'cmis'):'';wP+=allP.length;wD+=allP.filter(x=>x.done).length;wEnd=ds;
       h+=`<button class="cd ${cmp} ${ds===today?'td':''} ${tr.length?(tr[0].kind==='other'?'to':'ts'):''} ${tr.length&&tr[0].maybe?'tm':''}" data-d="${ds}">${d}${i.c.note?'<span class="cm">✎</span>':''}<div class="dt">${dots}</div><div class="mk">${mk}</div></button>`;if((off+d)%7===0){h+=scoreCell();wP=0;wD=0}}
@@ -6217,6 +6217,51 @@ html:root:root:root:root:root:root:root body.acc106 .ex .set.on,html:root:root:r
 html:root:root:root:root:root:root:root body.acc106 .ex .set.one.on,html:root:root:root:root:root:root:root body.acc106 .ex .set.one.done{background:var(--acc)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html:root:root:root:root:root:root:root body.acc106 .ex .mre105{background:color-mix(in srgb,var(--acc) 25%,#fff)!important}
 html:root:root:root:root:root:root:root body.acc106 .ex.open105 .mre105{background:var(--acc)!important}
+/* C106b same card look for Calendar, Body map, Weekly volume */
+html:root:root:root:root:root:root:root:root:root:root:root body #main [data-pc106]:not(.pcard):not(#todayC){background:color-mix(in srgb,var(--pc,#4fbbbc) 16%,#fff)!important;border:1.5px solid color-mix(in srgb,var(--pc,#4fbbbc) 45%,#fff)!important;border-radius:22px!important;box-shadow:inset 9px 0 0 var(--pc,#4fbbbc),0 8px 18px -10px color-mix(in srgb,var(--pc,#4fbbbc) 60%,transparent)!important}
+/* G106 Gyms card in the same style as the other settings cards */
+html:root:root:root:root:root:root:root body #setPanel #gymsC.gyms103{background:#e6f4f4!important;border:1.5px solid #a9d6d7!important;border-radius:22px!important;box-shadow:inset 9px 0 0 #2b9a9c,0 6px 16px -10px rgba(43,154,156,.5)!important;padding:16px 16px 16px 26px!important}
+html:root:root:root:root:root:root:root body #setPanel #gymsC>h2{background:none!important;box-shadow:none!important;color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important;font:600 24px Oswald,sans-serif!important;letter-spacing:3px!important;text-transform:uppercase;padding:0 0 6px!important;margin:0!important}
+html:root:root:root:root:root:root:root body #setPanel #gymsC>h2 *{color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important}
+/* S107 folding sub-cards */
+html:root:root:root:root:root body #dataC>.card>h2{cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+html:root:root:root:root:root body #dataC>.card>h2::after{content:'▾';font-size:16px;opacity:.7;margin-left:8px}
+html:root:root:root:root:root body #dataC>.card.fold106>h2::after{content:'▸'}
+html:root:root:root:root:root body #dataC>.card.fold106>*:not(h2){display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>.card.fold106>*:not(h2),html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>.card.fold106>.bkg,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>.card.fold106>button{display:none!important}
+/* F106 Theme and Backup fold */
+html:root:root:root:root:root:root:root:root body #setPanel .card.keep98>h2{pointer-events:auto!important;cursor:pointer!important;display:flex!important;justify-content:space-between;align-items:center}
+html:root:root:root:root:root:root:root:root body #setPanel .card.keep98>h2::after{display:inline!important;content:'▾';font-size:16px;opacity:.7}
+html:root:root:root:root:root:root:root:root body #setPanel .card.keep98.fold141>h2::after{content:'▸'}
+html:root:root:root:root:root:root:root:root body #setPanel .card.keep98.fold141>*:not(h2),html:root:root:root:root:root:root:root:root body #setPanel #dataC.fold141>*:not(h2){display:none!important}
+html:root:root:root:root:root:root:root:root body #setPanel #dataC>h2::after{content:'▾'}
+html:root:root:root:root:root:root:root:root body #setPanel #dataC.fold141>h2::after{content:'▸'}
+html:root:root:root:root:root:root:root:root:root body #setPanel #dataC>h2{display:flex!important;justify-content:space-between;align-items:center;cursor:pointer}
+html:root:root:root:root:root:root:root:root:root body #setPanel #dataC>h2::after{display:inline!important;font-size:16px;opacity:.7;margin-left:8px}
+html:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC.fold141>h2::after{content:'▸'!important}
+html:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC:not(.fold141)>h2::after{content:'▾'!important}
+
+/* U108 Theme, Backup and Gyms identical */
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #gymsC,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel .card.keep98,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC{background:#e6f4f4!important;border:1.5px solid #a9d6d7!important;border-radius:22px!important;box-shadow:inset 9px 0 0 #2b9a9c,0 6px 16px -10px rgba(43,154,156,.5)!important;padding:16px 16px 16px 26px!important;margin:0 0 14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #gymsC>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel .card.keep98>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>h2{background:none!important;box-shadow:none!important;color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important;font:600 24px Oswald,sans-serif!important;letter-spacing:3px!important;text-transform:uppercase!important;padding:0 0 8px!important;margin:0!important;display:flex!important;justify-content:space-between!important;align-items:center!important;cursor:pointer!important;min-height:0!important;line-height:1.2!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #gymsC.fold141>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel .card.keep98.fold141>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC.fold141>h2{padding:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #gymsC>h2 *,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel .card.keep98>h2 *,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>h2 *{color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #gymsC>h2::after,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel .card.keep98>h2::after,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>h2::after{content:'▾'!important;display:inline-block!important;font-size:16px!important;opacity:.8!important;transform:none!important;rotate:none!important;position:static!important;margin-left:8px!important;letter-spacing:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #gymsC.fold141>h2::after,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel .card.keep98.fold141>h2::after,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC.fold141>h2::after{content:'▾'!important;transform:rotate(-90deg)!important}
+
+/* V108 colour per settings card */
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel .card.keep98{background:#fff3e3!important;border-color:#f6cf9a!important;box-shadow:inset 9px 0 0 #f39120,0 6px 16px -10px #f39120!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel .card.keep98>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel .card.keep98>h2 *{color:#f39120!important;-webkit-text-fill-color:#f39120!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC{background:#e6f4f4!important;border-color:#a9d6d7!important;box-shadow:inset 9px 0 0 #2b9a9c,0 6px 16px -10px #2b9a9c!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>h2 *{color:#2b9a9c!important;-webkit-text-fill-color:#2b9a9c!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #gymsC{background:#f1ebf8!important;border-color:#cdbde6!important;box-shadow:inset 9px 0 0 #8e6bbf,0 6px 16px -10px #8e6bbf!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #gymsC>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #gymsC>h2 *{color:#8e6bbf!important;-webkit-text-fill-color:#8e6bbf!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>div.card:nth-of-type(1){border-color:#2b9a9c!important;box-shadow:inset 7px 0 0 #2b9a9c!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>div.card:nth-of-type(1)>h2{color:#2b9a9c!important;-webkit-text-fill-color:#2b9a9c!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>div.card:nth-of-type(2){border-color:#4aa564!important;box-shadow:inset 7px 0 0 #4aa564!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>div.card:nth-of-type(2)>h2{color:#4aa564!important;-webkit-text-fill-color:#4aa564!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>div.card:nth-of-type(3){border-color:#f39120!important;box-shadow:inset 7px 0 0 #f39120!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>div.card:nth-of-type(3)>h2{color:#f39120!important;-webkit-text-fill-color:#f39120!important}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -6902,7 +6947,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v106</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v107</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7153,8 +7198,11 @@ try{
   const P=$('calPanel');if(!P)return;const pl=planItems()[d]||[];
   P.querySelectorAll('.cev [data-o]').forEach(b=>{const x=pl[+b.dataset.o];const row=b.closest('.cev');if(!x||!x.done||!row||!PROGS[x.p]||!PROGS[x.p].single)return;
    const st=getState(x.p),k=x.wi+'|'+x.sid;if(((st.days||{})[d]||{})[k])return;
-   const ld=Object.keys(st.days||{}).filter(dd=>dd>=x.mon&&dd<=addD(x.mon,6)&&st.days[dd][k]).sort()[0];
-   const sm=row.querySelector('.rl small');if(sm&&ld)sm.textContent='✓ done on '+new Date(ld+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})})}catch(e){console.error('v95b',e)}};
+   const logs=Object.keys(st.days||{}).filter(dd=>dd>=x.mon&&dd<=addD(x.mon,6)&&st.days[dd][k]&&st.days[dd][k].done>0).sort();
+   const pi=planItems(),sl=[];Object.keys(pi).forEach(dt=>pi[dt].forEach(it=>{if(it.mon===x.mon&&it.p===x.p&&it.sid===x.sid)sl.push(dt)}));sl.sort();
+   const rest=logs.filter(dd=>!sl.includes(dd)),open=sl.filter(dt=>!logs.includes(dt));
+   const ld=logs.includes(d)?d:(rest[Math.max(0,open.indexOf(d))]||rest[0]||logs[0]);
+   const sm=row.querySelector('.rl small');if(sm&&ld)sm.textContent='✓ done on '+new Date(ld+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})})}catch(e){console.error('v95b',e)}};
 }catch(e){console.error('v95b',e)}
 
 /* v98: the calendar page always opens at the top */
@@ -7282,7 +7330,10 @@ const p=document.getElementById('setPanel');if(p)new MutationObserver(()=>{if(!d
  const anchor=[...P.querySelectorAll('.small.muted,div')].find(e=>/^add a workout$/i.test(e.textContent.trim())&&e.children.length===0);
  if(anchor)anchor.parentNode.insertBefore(w,anchor);else P.appendChild(w)}catch(e){}return r}})();
 /*v103d: label logged sessions under the circle too (not only planned ones)*/
-(function(){const _r=renderCal;renderCal=function(){const r=_r.apply(this,arguments);try{const ev=calEvents();document.querySelectorAll('#main .cd[data-d]').forEach(c=>{if(c.querySelector('.wd135'))return;const L=[];(ev[c.dataset.d]||[]).forEach(x=>{const t=wd135(x);if(t&&L.indexOf(t)<0)L.push(t)});if(!L.length)return;const e=document.createElement('div');e.className='wd135';L.slice(0,2).forEach(t=>{const q=document.createElement('div');q.textContent=t;e.appendChild(q)});c.appendChild(e)})}catch(e){}return r}})();
+(function(){const _r=renderCal;renderCal=function(){const r=_r.apply(this,arguments);try{const ev=calEvents(),pl=planItems();document.querySelectorAll('#main .cd[data-d]').forEach(c=>{const o=c.querySelector('.wd135');if(o)o.remove();const d=c.dataset.d,L=[];
+ (ev[d]||[]).forEach(x=>{const t=wd135(x);if(t&&L.indexOf(t)<0)L.push(t)});
+ (pl[d]||[]).forEach(x=>{if(x.done&&(ev[d]||[]).length)return;if(x.done&&!(ev[d]||[]).length)return;const t=wd135(x);if(t&&L.indexOf(t)<0)L.push(t)});
+ if(!L.length)return;const e=document.createElement('div');e.className='wd135';L.slice(0,2).forEach(t=>{const q=document.createElement('div');q.textContent=t;e.appendChild(q)});c.appendChild(e)})}catch(e){}return r}})();
 /*v103e: Protocol — drop the Cardio & VO2 block and Rest rows*/
 (function(){const strip=()=>{try{const P=PROGS.protocol;if(!P||!P.blocks)return;P.blocks.forEach(b=>{if(b.rows)b.rows=b.rows.filter(r=>!(r&&(/^Cardio & VO₂ block$/.test(r[0])||/^Rest$/.test(r[0]))))})}catch(e){}};strip();
 const _m=renderMain;renderMain=function(){strip();return _m.apply(this,arguments)};const _a=renderAll;renderAll=function(){strip();return _a.apply(this,arguments)}})();
@@ -7302,7 +7353,7 @@ const _a=renderAll;renderAll=function(){if(CUR!=='cal')reset();return _a.apply(t
 const _o=openProg;openProg=function(id){if(id==='cal')reset();return _o.apply(this,arguments)};
 const _h=renderHome;renderHome=function(){reset();return _h.apply(this,arguments)}})();
 /*v105: accent colour per home card for the fluid design*/
-(function(){const f=()=>{try{document.querySelectorAll('#main .pcard').forEach(c=>{const d=c.querySelector('.pdot');if(d){const v=getComputedStyle(d).backgroundColor;if(c.style.getPropertyValue('--pc')!==v)c.style.setProperty('--pc',v)}})}catch(e){}};
+(function(){const f=()=>{try{document.querySelectorAll('#main .pcard,#main .card.fold').forEach(c=>{const d=c.querySelector('.pdot');if(d){let v=getComputedStyle(d).backgroundColor;if(c.dataset.p==='cal')v='rgb(243, 145, 32)';c.setAttribute('data-pc106','1');if(c.style.getPropertyValue('--pc')!==v)c.style.setProperty('--pc',v)}})}catch(e){}};
 const _a=renderAll;renderAll=function(){const r=_a.apply(this,arguments);f();return r};const m=document.getElementById('main');if(m)new MutationObserver(f).observe(m,{childList:true});f()})();
 /*v106: smaller header on scroll + slide-in when opening a page*/
 (function(){let on=false,t=0;const upd=()=>{t=0;const y=window.scrollY;if(!on&&y>70){on=true;document.body.classList.add('scr105')}else if(on&&y<12){on=false;document.body.classList.remove('scr105')}};
@@ -7314,6 +7365,10 @@ document.addEventListener('click',function(e){const b=e.target.closest&&e.target
 /*v106c: program colour as accent on program pages*/
 (function(){const set=()=>{try{const b=document.body;if(typeof CUR!=='undefined'&&CUR&&CUR!=='cal'&&PCOL[CUR]){b.classList.add('acc106');b.style.setProperty('--acc',PCOL[CUR])}else if(typeof CUR!=='undefined'&&CUR&&/^rh/.test(CUR)){b.classList.add('acc106');b.style.setProperty('--acc','#e30613')}else{b.classList.remove('acc106');b.style.removeProperty('--acc')}}catch(e){}};
 const _a=renderAll;renderAll=function(){const r=_a.apply(this,arguments);set();return r};const _m=renderMain;renderMain=function(){const r=_m.apply(this,arguments);set();return r};set()})();
+/*v107b: Settings — Theme on top; Backup / Sheet sync / Input & output fold, starting open*/
+(function(){const arr=()=>{try{const sp=document.getElementById('setPanel');if(!sp)return;const th=[...sp.children].find(c=>c.classList&&c.classList.contains('card')&&/^theme$/i.test((c.querySelector(':scope>h2')||{}).textContent&&c.querySelector(':scope>h2').textContent.trim()));const first=[...sp.children].find(c=>c.classList&&c.classList.contains('card'));[th,sp.querySelector(':scope>#dataC')].forEach(c=>{if(c&&!c.dataset.o106){c.dataset.o106='1';c.dataset.f141='1';c.classList.remove('fold141')}});if(th){th.style.setProperty('order','-10','important');const h0=sp.querySelector(':scope>h2'),lb=sp.querySelector(':scope>#lastBk');if(h0)h0.style.setProperty('order','-30','important');if(lb)lb.style.setProperty('order','-20','important');if(first&&th!==first)sp.insertBefore(th,first)}}catch(e){}};
+document.addEventListener('click',function(e){const h=e.target.closest&&e.target.closest('#dataC .card>h2');if(!h)return;const c=h.parentElement;if(!c||c.parentElement.id!=='dataC')return;c.classList.toggle('fold106');e.stopPropagation()},true);
+const sp=document.getElementById('setPanel');if(sp){new MutationObserver(arr).observe(sp,{childList:true});arr()}})();
 
 /*V77E*/
 /*END V21*/
