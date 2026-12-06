@@ -6323,6 +6323,28 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .pf
 html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .pfc108>h2.ph108{color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC>h2{color:#8e6bbf!important;-webkit-text-fill-color:#8e6bbf!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC{margin:18px 0 0!important}
+
+/* T108 Injuries & Rehab title in the stacked lettering */
+html:root:root:root:root:root:root:root:root:root:root body #inj77 .i77top h2{font:600 34px Oswald,sans-serif!important;letter-spacing:1px;text-transform:uppercase;color:#173a3c!important;-webkit-text-fill-color:#173a3c!important;text-shadow:2px 2px 0 #4fbbbc,4px 4px 0 #f39120,6px 6px 0 #ec4624!important;margin:0 0 10px!important;padding-bottom:4px}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .pfc108>h2.ph108,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .pfc108>h3.ph108{display:block!important;background:none!important;font:600 24px Oswald,sans-serif!important;letter-spacing:3px!important;text-transform:uppercase!important;color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important;text-shadow:none!important;padding:0 0 8px!important;margin:0!important;border:0!important}
+
+/* N110 */
+html:root:root:root:root:root:root body #inj77{animation:pw108in .26s ease-out;border-top:5px solid #e30613}
+html:root:root:root:root:root:root body #pw108{border-top:5px solid #2b9a9c}
+html:root:root:root:root:root:root body button.pcard.ip110{position:relative;overflow:hidden}
+html:root:root:root:root:root:root body button.pcard.ip110::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:var(--ip,0);background:var(--pc,#2b9a9c);border-radius:0 5px 5px 0}
+html:root:root:root:root:root:root body .ipt110{display:block;font:600 13px Oswald,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--pc,#2b9a9c);margin-top:2px}
+html:root:root:root:root:root:root body #fin110{position:fixed;inset:0;z-index:100000;background:rgba(14,40,42,.55);display:flex;align-items:center;justify-content:center;padding:24px;animation:fi110 .2s ease-out}
+@keyframes fi110{from{opacity:0}to{opacity:1}}
+html:root:root:root:root:root:root body #fin110 .f110{width:100%;max-width:380px;background:#f4fafa;border-radius:26px;padding:24px 22px;box-shadow:inset 9px 0 0 #2b9a9c,0 18px 40px -12px rgba(0,0,0,.45);text-align:center}
+html:root:root:root:root:root:root body #fin110 .f110t{font:600 32px Oswald,sans-serif;text-transform:uppercase;color:#173a3c;text-shadow:2px 2px 0 #4fbbbc,4px 4px 0 #f39120,6px 6px 0 #ec4624;margin-bottom:18px}
+html:root:root:root:root:root:root body #fin110 .f110r{display:flex;gap:12px;justify-content:center;margin-bottom:20px}
+html:root:root:root:root:root:root body #fin110 .f110r div{flex:1;background:#e6f4f4;border-radius:18px;padding:12px 6px}
+html:root:root:root:root:root:root body #fin110 .f110r b{display:block;font:600 34px Oswald,sans-serif;color:#173a3c}
+html:root:root:root:root:root:root body #fin110 .f110r small{font:600 13px Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#5c7a7c}
+html:root:root:root:root:root:root body #fin110 .f110b{display:flex;flex-direction:column;gap:10px}
+html:root:root:root:root:root:root body #fin110 button{padding:13px;border-radius:999px;border:0;font:600 18px Oswald,sans-serif;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(90deg,#2b9a9c,#4cb8b9);color:#fff}
+html:root:root:root:root:root:root body #fin110 button.alt{background:#e6f4f4;color:#1a3e40;border:1.5px solid #a9d6d7}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -7008,7 +7030,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v108</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v110</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7403,8 +7425,13 @@ const _m=renderMain;renderMain=function(){strip();return _m.apply(this,arguments
 (function(){document.addEventListener('click',function(e){try{const b=e.target.closest&&e.target.closest('button.pcard[data-p="protocol"]');if(!b||CUR!==null)return;e.stopPropagation();e.preventDefault();
  const y=window.scrollY;openProg('protocol');const m=document.getElementById('main');const P=document.getElementById('calPanel');
  const frag=document.createDocumentFragment();[...m.children].forEach(n=>{if(!n.classList||!n.classList.contains('side')&&!/^(HEADER)$/.test(n.tagName))frag.appendChild(n)});
- const hd=document.createElement('h2');hd.textContent='Protocol';hd.style.margin='0 0 10px';P.innerHTML='';P.appendChild(hd);P.appendChild(frag);
- CUR=null;try{PLAN=null}catch(x){}renderAll();window.scrollTo(0,y);openSheet('sheetCal')}catch(x){console.error('v103f',x)}},true)})();
+ const hd=document.createElement('h2');hd.textContent='Protocol';hd.className='pt108';
+ let W=document.getElementById('pw108');if(W)W.remove();W=document.createElement('div');W.id='pw108';W.innerHTML='<div class="pwb108"><button type="button" class="pwk108" aria-label="Back">‹</button></div><div class="pwc108"></div>';
+ const C=W.querySelector('.pwc108');C.appendChild(hd);C.appendChild(frag);
+ C.querySelectorAll(':scope>.card,:scope>details,:scope>.blk').forEach(c=>{c.classList.remove('fold','closed');c.classList.add('pfc108');const h=c.querySelector(':scope>h2,:scope>h3,:scope>summary');if(h&&h.tagName!=='SUMMARY'){h.classList.add('ph108')}c.style.setProperty('margin','0 0 14px','important')});
+ CUR=null;try{PLAN=null}catch(x){}renderAll();window.scrollTo(0,y);
+ document.body.appendChild(W);document.documentElement.style.setProperty('overflow','hidden');
+ W.querySelector('.pwk108').onclick=()=>{W.classList.add('out');setTimeout(()=>{W.remove();document.documentElement.style.removeProperty('overflow')},220)}}catch(x){console.error('v103f',x)}},true)})();
 /*v103g: week card — sessions count what you logged even if the plan had none; minutes include cardio time*/
 (function(){const _w=weekCard;weekCard=function(){let h=_w.apply(this,arguments);try{const mon=monOf(localToday());const ev=calEvents();let n=0;for(let i=0;i<7;i++)(ev[addD(mon,i)]||[]).forEach(x=>{if(!/^rh/.test(x.p)&&x.p!=='mobility')n++});
  const mc=h.match(/<b>(\d+)\/(\d+)<\/b><small>sessions<\/small>/);if(mc){const dn=Math.max(+mc[1],n),pl=Math.max(+mc[2],dn);h=h.replace(mc[0],'<b>'+dn+'/'+pl+'</b><small>sessions</small>')}
@@ -7447,6 +7474,24 @@ const sp=document.getElementById('setPanel');if(sp){new MutationObserver(arr).ob
  W.querySelector('.pwk108').onclick=close;
  try{const gc=document.createElement('div');gc.className='card gyms103';P.appendChild(gc);window.__gymBuild(gc)}catch(x){console.error('gymc108',x)}
  try{profileWire()}catch(x){console.error('prof108',x)}}catch(x){console.error('v108p',x)}},true)})();
+
+/*v110: windows behave alike (edge swipe, pull down, tap title), progress line on started sessions, finished screen*/
+(function(){
+ const topWin=()=>document.getElementById('pw108')||(()=>{const i=document.getElementById('inj77');return i&&i.offsetParent?i:null})();
+ const closeWin=()=>{const w=document.getElementById('pw108');if(w){const b=w.querySelector('.pwk108');b&&b.click();return true}const i=document.getElementById('inj77');if(i&&i.offsetParent){const b=i.querySelector('.i77bk');if(b){b.click();return true}}return false};
+ let x0=null,y0=0,t0=0,py=null;
+ document.addEventListener('touchstart',e=>{const t=e.touches[0];const w=topWin();x0=(w&&e.touches.length===1&&t.clientX<=40)?t.clientX:null;y0=t.clientY;t0=Date.now();
+  const pw=document.getElementById('pw108');py=(pw&&pw.contains(e.target)&&pw.scrollTop<=0&&t.clientY<260)?t.clientY:null},{passive:true});
+ document.addEventListener('touchend',e=>{const t=e.changedTouches[0];
+  if(x0!=null){const dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);x0=null;if(dx>70&&dy<60&&Date.now()-t0<800){closeWin();return}}
+  if(py!=null){const dy=t.clientY-py;py=null;const pw=document.getElementById('pw108');if(dy>120&&pw&&pw.scrollTop<=0)closeWin()}},{passive:true});
+ document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#pw108 h2.pt108,#inj77 .i77top h2');if(!h)return;const w=h.closest('#pw108,#inj77');if(w)w.scrollTo({top:0,behavior:'smooth'})},true);
+ /* progress line on home cards */
+ const mark=()=>{try{if(CUR!==null)return;document.querySelectorAll('#main button.pcard[data-p]').forEach(b=>{const id=b.dataset.p;if(!PROGS[id]||id==='protocol'||b.querySelector('.ipt110'))return;let r=null;
+   try{withProg(id,()=>{const sess=PLAN.sessions.find(z=>z.id===S.sess);if(!sess)return;const k=S.week+'|'+S.sess;if(S.fin&&S.fin[k])return;const t=totals(sess,S.week);if(t.d>0&&t.d<t.t)r=[t.d,t.t]})}catch(x){}
+   if(r){b.classList.add('ip110');b.style.setProperty('--ip',Math.round(r[0]/r[1]*100)+'%');const s=document.createElement('small');s.className='ipt110';s.textContent=r[0]+' of '+r[1]+' sets';const m=b.querySelector('.pmid');(m||b).appendChild(s)}})}catch(e){}};
+ const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);mark();return r};
+})();
 
 /*V77E*/
 /*END V21*/
