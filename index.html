@@ -5457,7 +5457,7 @@ try{const _ra=renderAll;renderAll=function(){const r=_ra.apply(this,arguments);_
 // ---- V164: two gyms (full / work) with a one-tap switch
 try{
  let GYM='full';try{GYM=localStorage.getItem('trn.gym')==='work'?'work':'full'}catch(e){}
- window.__gym=()=>GYM;
+ window.__gym=()=>GYM;window.__setGym=v=>{GYM=v==='work'?'work':'full';try{localStorage.setItem('trn.gym',GYM)}catch(e){}};
  // [regex on exercise name, work-gym exercise, kg factor of the original (or fixed kg), unit]
  const SM='kg bar on the Smith machine (bar included)',DB='kg in each hand (two dumbbells)',D1='kg one dumbbell, one hand',KB='kg one kettlebell (max 24)';
  const MAP=[
@@ -6262,6 +6262,67 @@ html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel 
 html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>div.card:nth-of-type(2)>h2{color:#4aa564!important;-webkit-text-fill-color:#4aa564!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>div.card:nth-of-type(3){border-color:#f39120!important;box-shadow:inset 7px 0 0 #f39120!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>div.card:nth-of-type(3)>h2{color:#f39120!important;-webkit-text-fill-color:#f39120!important}
+
+/* P108 gym choice in My profile */
+html:root:root:root:root:root:root body .gsel108{margin:4px 0 14px}
+html:root:root:root:root:root:root body .gsel108 .gl108{font:600 13px Oswald,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#5c7a7c;margin:0 0 6px}
+html:root:root:root:root:root:root body .gsel108 .gb108{display:flex;gap:10px}
+html:root:root:root:root:root:root body .gsel108 button{flex:1;padding:12px 8px;border-radius:999px;border:1.5px solid #a9d6d7;background:#e6f4f4;color:#1a3e40;font:600 17px Oswald,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+html:root:root:root:root:root:root body .gsel108 button.on{background:linear-gradient(90deg,#2b9a9c,#4cb8b9);color:#fff;border-color:#2b9a9c}
+
+/* W108 full window */
+html:root:root:root:root:root:root body #pw108{position:fixed;inset:0;z-index:99999;background:var(--bg,#f4f9f9);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0)) calc(30px + env(safe-area-inset-bottom,0)) max(16px,env(safe-area-inset-left,0));animation:pw108in .26s ease-out}
+html:root:root:root:root:root:root body #pw108.out{transform:translateX(100%);transition:transform .22s ease-in}
+@keyframes pw108in{from{transform:translateX(100%)}to{transform:none}}
+html:root:root:root:root:root:root body #pw108 .pwb108{position:sticky;top:0;z-index:2;padding:10px 0;background:var(--bg,#f4f9f9)}
+html:root:root:root:root:root:root body #pw108 .pwk108{width:44px;height:44px;border-radius:50%;border:1.5px solid #a9d6d7;background:#e6f4f4;color:#1a3e40;font:600 30px/1 Oswald,sans-serif;padding:0 0 4px}
+html:root:root:root:root:root:root:root:root body #pw108 h2{font:600 30px Oswald,sans-serif!important;letter-spacing:1px;text-transform:uppercase;color:#173a3c!important;-webkit-text-fill-color:#173a3c!important;border-bottom:3px solid #4fbbbc;padding-bottom:6px;margin:0 0 14px;text-shadow:2px 2px 0 #4fbbbc,4px 4px 0 #f39120,6px 6px 0 #ec4624!important;background:none!important}
+
+/* PG108 gyms card inside the profile window */
+html:root:root:root:root:root body #pw108 #gymsC.gyms103{display:block!important}
+html:root:root:root:root:root body #pw108 #gymsC>.gseg,html:root:root:root:root:root body #pw108 #gymsC>.gcard,html:root:root:root:root:root body #pw108 #gymsC>.gg,html:root:root:root:root:root body #pw108 #gymsC>.gnote{display:flex;width:100%;box-sizing:border-box}
+html:root:root:root:root:root body #pw108 #gymsC>.gcard{display:block}
+html:root:root:root:root:root body #pw108 #gymsC>.gg,html:root:root:root:root:root body #pw108 #gymsC>.gnote{display:block}
+html:root:root:root:root:root:root:root body #pw108 #gymsC.gyms103{background:#e6f4f4!important;border:1.5px solid #a9d6d7!important;border-radius:22px!important;box-shadow:inset 9px 0 0 #2b9a9c,0 6px 16px -10px rgba(43,154,156,.5)!important;padding:16px 16px 16px 26px!important}
+html:root:root:root:root:root:root:root body #pw108 #gymsC>h2{background:none!important;box-shadow:none!important;color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important;font:600 24px Oswald,sans-serif!important;letter-spacing:3px!important;text-transform:uppercase;padding:0 0 6px!important;margin:0!important}
+html:root:root:root:root:root:root:root body #pw108 #gymsC>h2 *{color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .card.keep98,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #dataC{background:#e6f4f4!important;border:1.5px solid #a9d6d7!important;border-radius:22px!important;box-shadow:inset 9px 0 0 #2b9a9c,0 6px 16px -10px rgba(43,154,156,.5)!important;padding:16px 16px 16px 26px!important;margin:0 0 14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .card.keep98>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #dataC>h2{background:none!important;box-shadow:none!important;color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important;font:600 24px Oswald,sans-serif!important;letter-spacing:3px!important;text-transform:uppercase!important;padding:0 0 8px!important;margin:0!important;display:flex!important;justify-content:space-between!important;align-items:center!important;cursor:pointer!important;min-height:0!important;line-height:1.2!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC.fold141>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .card.keep98.fold141>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #dataC.fold141>h2{padding:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC>h2 *,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .card.keep98>h2 *,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #dataC>h2 *{color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC>h2::after,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .card.keep98>h2::after,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #dataC>h2::after{content:'▾'!important;display:inline-block!important;font-size:16px!important;opacity:.8!important;transform:none!important;rotate:none!important;position:static!important;margin-left:8px!important;letter-spacing:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC.fold141>h2::after,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .card.keep98.fold141>h2::after,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #dataC.fold141>h2::after{content:'▾'!important;transform:rotate(-90deg)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC{background:#f1ebf8!important;border-color:#cdbde6!important;box-shadow:inset 9px 0 0 #8e6bbf,0 6px 16px -10px #8e6bbf!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC>h2,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC>h2 *{color:#8e6bbf!important;-webkit-text-fill-color:#8e6bbf!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC>h2::after{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC{margin:18px 0 0!important}
+
+/* PG108b gym rows in profile window */
+html:root:root:root:root:root body #pw108 .gyms103{padding:14px!important}
+html:root:root:root:root:root body #pw108 .gseg{display:flex;background:#e1f1f0;border-radius:999px;padding:4px;margin:6px 0 4px}
+html:root:root:root:root:root body #pw108 .gseg button{flex:1;border:0;background:none;border-radius:999px;padding:9px;font:600 16px Oswald,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#173a3c;-webkit-text-fill-color:#173a3c}
+html:root:root:root:root:root body #pw108 .gseg button.on{background:linear-gradient(135deg,#2b9a9c,#4fbbbc);color:#fff;-webkit-text-fill-color:#fff}
+html:root:root:root:root:root body #pw108 .gg{font:500 13px Oswald,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#5b7c7e;margin:14px 0 6px}
+html:root:root:root:root:root body #pw108 .gcard{background:#ffffffcc;border:1.5px solid #d4e6e6;border-radius:18px;padding:2px 12px}
+html:root:root:root:root:root body #pw108 .gr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dotted #cfe0e0}.gcard .gr:last-child{border:0}
+html:root:root:root:root:root body #pw108 .gr b{flex:1;font:500 17px Oswald,sans-serif;color:#173a3c}
+html:root:root:root:root:root body #pw108 .gsw{flex:none;width:50px;height:30px;border-radius:999px;border:0;background:#c9d9d9;position:relative;padding:0}
+html:root:root:root:root:root body #pw108 .gsw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:left .15s}
+html:root:root:root:root:root body #pw108 .gsw.on{background:#2b8f91}html:root:root:root:root:root body #pw108 .gsw.on::after{left:23px}
+html:root:root:root:root:root body #pw108 .gmx{display:flex;align-items:center;gap:4px}
+html:root:root:root:root:root body #pw108 .gmx input{width:56px;padding:5px 6px;border-radius:12px;border:1.5px solid #cfe0e0;font:600 16px Oswald,sans-serif;text-align:center;color:#1f7f81}
+html:root:root:root:root:root body #pw108 .gmx i{font:normal 13px Oswald,sans-serif;color:#5b7c7e}
+html:root:root:root:root:root body #pw108 .gnote{font:400 14px/1.35 Oswald,sans-serif;color:#5b7c7e;margin-top:12px}
+html:root:root:root:root:root body #pw108 .gmx i{white-space:nowrap}
+
+/* PF108 profile card in the same style as the Gyms card */
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 h2{all:unset}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 h2.pt108{display:block;font:600 30px Oswald,sans-serif!important;letter-spacing:1px;text-transform:uppercase;color:#173a3c!important;-webkit-text-fill-color:#173a3c!important;border-bottom:3px solid #4fbbbc;padding-bottom:6px;margin:0 0 16px;text-shadow:2px 2px 0 #4fbbbc,4px 4px 0 #f39120,6px 6px 0 #ec4624!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .pfc108{background:#e6f4f4!important;border:1.5px solid #a9d6d7!important;border-radius:22px!important;box-shadow:inset 9px 0 0 #2b9a9c,0 6px 16px -10px rgba(43,154,156,.5)!important;padding:16px 16px 18px 26px!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .pfc108>h2.ph108,html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC>h2{display:block!important;background:none!important;box-shadow:none!important;font:600 24px Oswald,sans-serif!important;letter-spacing:3px!important;text-transform:uppercase!important;padding:0 0 8px!important;margin:0!important;line-height:1.2!important;border:0!important;text-shadow:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 .pfc108>h2.ph108{color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC>h2{color:#8e6bbf!important;-webkit-text-fill-color:#8e6bbf!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #pw108 #gymsC{margin:18px 0 0!important}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -6947,7 +7008,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v107</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v108</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7307,8 +7368,9 @@ window.__gymApi={has:(g,k)=>{const o=load();return !!(o[g]||o.full).eq[k]},max:(
  req:n=>{n=String(n||'');const r=[];EQ.forEach(e=>{if(e[0].test(n))e[1].forEach(x=>{if(r.indexOf(x)<0)r.push(x)})});TG.forEach(e=>{if(e[0].test(n)&&r.indexOf(e[1])<0)r.push(e[1])});return r}};
 const countSwaps=g=>{let n=0;try{const gm=window.__gym&&window.__gym();const seen={};Object.keys(PROGS).forEach(p=>{const P=PROGS[p];(P.sessions||[]).forEach(z=>(z.items||[]).forEach(it=>{if(!it||it.t!=='ex')return;const nm=String(it.name||'');if(seen[nm])return;seen[nm]=1;let need=__gymApi.req(nm);if(!need.length)return;if(need.every(r=>__gymApi.has(g,r)))return;n++}))})}catch(e){}return n};
 let tab='work';
-const build=()=>{const sp=document.getElementById('setPanel');if(!sp)return;let c=document.getElementById('gymsC');const first=sp.querySelector('.card');if(!first)return;
- if(!c){c=document.createElement('div');c.id='gymsC';c.className='card gyms103';first.before(c)}
+let GT108=null;window.__gymBuild=el=>{GT108=el;if(el)build()};
+const build=()=>{let c=GT108;if(!c)return;
+ c.classList.add('gyms103');c.id=c.id||'gymsC';
  const o=load();const cfg=o[tab];
  c.innerHTML='<h2>Gyms</h2><div class="gseg"><button data-t="full"'+(tab==='full'?' class="on"':'')+'>Full gym</button><button data-t="work"'+(tab==='work'?' class="on"':'')+'>Work gym</button></div>'+
   GROUPS.map(g=>'<div class="gg">'+g[0]+'</div><div class="gcard">'+g[1].map(x=>'<div class="gr"><b>'+x[1]+'</b>'+(x[2]?'<span class="gmx"><input type="number" inputmode="decimal" data-m="'+x[0]+'" value="'+(cfg.max[x[0]]||'')+'" placeholder="kg"><i>kg</i></span>':'')+'<button class="gsw'+(cfg.eq[x[0]]?' on':'')+'" data-e="'+x[0]+'" aria-label="'+x[1]+'"></button></div>').join('')+'</div>').join('')+
@@ -7316,7 +7378,7 @@ const build=()=>{const sp=document.getElementById('setPanel');if(!sp)return;let 
  c.querySelectorAll('.gseg button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;build()});
  c.querySelectorAll('.gsw').forEach(b=>b.onclick=()=>{const o=load();const k=b.dataset.e;o[tab].eq[k]=o[tab].eq[k]?0:1;save(o);try{window.__histReset&&window.__histReset()}catch(e){}build()});
  c.querySelectorAll('input[data-m]').forEach(i=>i.onchange=()=>{const o=load();o[tab].max[i.dataset.m]=parseFloat(i.value)||0;save(o)})};
-const p=document.getElementById('setPanel');if(p)new MutationObserver(()=>{if(!document.getElementById('gymsC')&&p.querySelector('.card'))build()}).observe(p,{childList:true});
+const p=document.getElementById('setPanel');if(p)void 0;
 })();
 /*v103b: highlight today's planned workout in the day sheet*/
 (function(){const _o=openDay;openDay=function(d){const r=_o.apply(this,arguments);try{if(d===localToday()){const P=document.getElementById('calPanel');if(P){const cs=[...P.querySelectorAll('.cev')].filter(e=>e.querySelector('[data-o]'));cs.forEach(c=>{c.classList.add('tdy103');const sp=c.querySelector(':scope>span');if(sp&&!sp.querySelector('.tdp103')){const t=document.createElement('em');t.className='tdp103';t.textContent='Today';sp.prepend(t)}})}}}catch(e){}return r}})();
@@ -7369,6 +7431,22 @@ const _a=renderAll;renderAll=function(){const r=_a.apply(this,arguments);set();r
 (function(){const arr=()=>{try{const sp=document.getElementById('setPanel');if(!sp)return;const th=[...sp.children].find(c=>c.classList&&c.classList.contains('card')&&/^theme$/i.test((c.querySelector(':scope>h2')||{}).textContent&&c.querySelector(':scope>h2').textContent.trim()));const first=[...sp.children].find(c=>c.classList&&c.classList.contains('card'));[th,sp.querySelector(':scope>#dataC')].forEach(c=>{if(c&&!c.dataset.o106){c.dataset.o106='1';c.dataset.f141='1';c.classList.remove('fold141')}});if(th){th.style.setProperty('order','-10','important');const h0=sp.querySelector(':scope>h2'),lb=sp.querySelector(':scope>#lastBk');if(h0)h0.style.setProperty('order','-30','important');if(lb)lb.style.setProperty('order','-20','important');if(first&&th!==first)sp.insertBefore(th,first)}}catch(e){}};
 document.addEventListener('click',function(e){const h=e.target.closest&&e.target.closest('#dataC .card>h2');if(!h)return;const c=h.parentElement;if(!c||c.parentElement.id!=='dataC')return;c.classList.toggle('fold106');e.stopPropagation()},true);
 const sp=document.getElementById('setPanel');if(sp){new MutationObserver(arr).observe(sp,{childList:true});arr()}})();
+
+/*v108: My profile opens as a full window of its own*/
+(function(){document.addEventListener('click',function(e){try{const h=e.target.closest&&e.target.closest('.prof93>h2');if(!h)return;e.stopPropagation();e.preventDefault();e.stopImmediatePropagation();
+ let W=document.getElementById('pw108');if(W)W.remove();W=document.createElement('div');W.id='pw108';
+ W.innerHTML='<div class="pwb108"><button type="button" class="pwk108" aria-label="Back">‹</button></div><div class="pwc108"></div>';
+ const P=W.querySelector('.pwc108');const t=document.createElement('div');t.innerHTML=profileHtml();while(t.firstChild)P.appendChild(t.firstChild);
+ const c=P.querySelector('.card');if(c){c.classList.remove('fold','closed');const t0=c.querySelector('h2');if(t0){t0.classList.add('pt108');c.before(t0)}c.classList.add('pfc108');const ph=document.createElement('h2');ph.className='ph108';ph.textContent='Profile';c.prepend(ph)}
+ try{const g=document.createElement('div');g.className='gsel108';g.innerHTML='<div class="gl108">Gym</div><div class="gb108"><button type="button" data-g="full">Full gym</button><button type="button" data-g="work">Work gym</button></div>';
+  const sync=()=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.g===window.__gym()));sync();
+  g.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();window.__setGym(b.dataset.g);sync();try{renderAll()}catch(x){}});
+  (P.querySelector('.ph108')||P).after(g)}catch(x){console.error('gym108',x)}
+ document.body.appendChild(W);document.documentElement.style.setProperty('overflow','hidden');
+ const close=()=>{try{window.__gymBuild(null)}catch(x){}W.classList.add('out');setTimeout(()=>{W.remove();document.documentElement.style.removeProperty('overflow')},220)};
+ W.querySelector('.pwk108').onclick=close;
+ try{const gc=document.createElement('div');gc.className='card gyms103';P.appendChild(gc);window.__gymBuild(gc)}catch(x){console.error('gymc108',x)}
+ try{profileWire()}catch(x){console.error('prof108',x)}}catch(x){console.error('v108p',x)}},true)})();
 
 /*V77E*/
 /*END V21*/
