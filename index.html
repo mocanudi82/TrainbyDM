@@ -1603,7 +1603,8 @@ function painKey(wi,sid){return wi+'|'+sid}
 function painOrder(){const o=[];PLAN.weeks.forEach((_,wi)=>PLAN.sessions.forEach(s=>{const v=S.pain[painKey(wi,s.id)];if(v!=null)o.push({wi,sid:s.id,v})}));return o}
 // ---- render
 function lvl(p){return p<=0?0:p>=1?5:p<.25?1:p<.5?2:p<.75?3:4}
-function weekP(wi){let d=0,t=0;PLAN.sessions.forEach(s=>{const x=totals(s,wi);if(!x.t)return;t+=x.t;d+=S.fin[wi+'|'+s.id]?x.t:x.d});return t?d/t:0}
+function logP103(k){let b=0;try{if(S.fin&&S.fin[k])return 1;const q=h=>{if(h&&h.done>0){const f=h.of>0?Math.min(1,h.done/h.of):1;if(f>b)b=f}};Object.keys(S.days||{}).forEach(d=>q((S.days[d]||{})[k]));q((S.hist||{})[k])}catch(e){}return b}
+function weekP(wi){let d=0,t=0;PLAN.sessions.forEach(s=>{const x=totals(s,wi);if(!x.t)return;t+=x.t;d+=Math.max(x.d,logP103(wi+'|'+s.id)*x.t)});return t?d/t:0}
 function renderWeeks(){
   $('weeks').innerHTML=PLAN.weeks.map((w,i)=>`<button class="wk ${i===S.week?'on':''} l${lvl(weekP(i))}" data-w="${i}"><b>${w.label}</b><span>${fmtDate(w.date)}</span></button>`).join('');
   $('weeks').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.week=+b.dataset.w;save();renderAll()});
@@ -3724,7 +3725,7 @@ document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hc]');if(!b)return;const c=b.closest('[data-k]');if(!c)return;S.th[c.dataset.k]=b.dataset.hc;const i=c.querySelector('[data-tjh]');if(i)i.value=b.dataset.hc;c.querySelectorAll('[data-hc]').forEach(x=>x.classList.toggle('on',x===b));save()});
 function lv(p){return p<=0?0:p>=.999?5:p<.25?1:p<.5?2:p<.75?3:4}
 function mark2(){try{const wi=S.week;
-  document.querySelectorAll('#tabs button[data-s]').forEach(b=>{const s=PLAN.sessions.find(z=>z.id===b.dataset.s);if(!s)return;const t=totals(s,wi);const f=!!S.fin[wi+'|'+s.id];const p=f?1:(t.t?t.d/t.t:0);b.classList.remove('fin25','m0','m1','m2','m3','m4','m5');b.classList.add('m'+lv(p))});
+  document.querySelectorAll('#tabs button[data-s]').forEach(b=>{const s=PLAN.sessions.find(z=>z.id===b.dataset.s);if(!s)return;const t=totals(s,wi);const f=!!S.fin[wi+'|'+s.id];const p=f?1:Math.max(t.t?t.d/t.t:0,logP103(wi+'|'+s.id));b.classList.remove('fin25','m0','m1','m2','m3','m4','m5');try{const sm=b.querySelector('small');if(sm&&t.t&&t.d<t.t&&p>0)sm.textContent=Math.round(Math.min(1,p)*t.t)+'/'+t.t}catch(e){}b.classList.add('m'+lv(p))});
   document.querySelectorAll('#weeks button[data-w]').forEach(b=>{const i=+b.dataset.w;b.classList.remove('fin25','m0','m1','m2','m3','m4','m5');b.classList.add('m'+lv(weekP(i)))})}catch(e){}}
 const _rt2=renderTabs;renderTabs=function(){_rt2.apply(this,arguments);mark2()};
 const _rw2=renderWeeks;renderWeeks=function(){_rw2.apply(this,arguments);mark2()};
@@ -6161,6 +6162,61 @@ html:root:root:root:root:root body #setPanel #gymsC>.gseg,html:root:root:root:ro
 html:root:root:root:root:root body #setPanel #gymsC>.gcard{display:block}
 html:root:root:root:root:root body #setPanel #gymsC>.gg,html:root:root:root:root:root body #setPanel #gymsC>.gnote{display:block}
 html:root:root:root:root:root body #setPanel .gmx i{white-space:nowrap}
+/* T103 today highlight */
+html:root:root:root:root:root body #calPanel .cev.tdy103{background:linear-gradient(135deg,#2b9a9c,#4fbbbc)!important;border-color:#1f7f81!important;box-shadow:0 8px 20px -8px rgba(31,127,129,.7)!important}
+html:root:root:root:root:root body #calPanel .cev.tdy103 *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root:root:root:root body #calPanel .cev.tdy103>i{background:#fff!important}
+html:root:root:root:root:root body #calPanel .cev.tdy103 .ctr{background:#fff!important;border-color:#fff!important;color:#173a3c!important;-webkit-text-fill-color:#173a3c!important}
+html:root:root:root:root:root body #calPanel .tdp103{font:500 12px Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase;font-style:normal;opacity:.9}
+html:root:root:root:root:root body #calPanel .cev.tdy103 small,html:root:root:root:root:root body #calPanel .cev.tdy103 .muted{opacity:.92!important}
+/* W103 week list */
+html:root:root:root:root:root body #calPanel .wk103{margin:14px 0 6px}
+html:root:root:root:root:root body #calPanel .wkh103{font:500 13px Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#5b7c7e;margin:0 0 6px}
+html:root:root:root:root:root body #calPanel .wkr103{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;background:#fff;border:1.5px solid #d4e6e6;border-radius:16px;padding:8px 12px;margin:0 0 6px;font-family:Oswald,sans-serif}
+html:root:root:root:root:root body #calPanel .wkr103 .wd{flex:none;width:44px;text-align:center;font:500 12px Oswald,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#5b7c7e;-webkit-text-fill-color:#5b7c7e;display:flex;flex-direction:column;line-height:1.1}
+html:root:root:root:root:root body #calPanel .wkr103 .wd b{font:600 20px Oswald,sans-serif;color:#173a3c;-webkit-text-fill-color:#173a3c}
+html:root:root:root:root:root body #calPanel .wkr103 .wn{flex:1;min-width:0;display:flex;flex-direction:column;font:500 17px Oswald,sans-serif;color:#173a3c;-webkit-text-fill-color:#173a3c}
+html:root:root:root:root:root body #calPanel .wkr103 .wn small{font:400 13px Oswald,sans-serif;color:#5b7c7e;-webkit-text-fill-color:#5b7c7e}
+html:root:root:root:root:root body #calPanel .wkr103 .st{flex:none;font:500 12px Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1f7f81;-webkit-text-fill-color:#1f7f81}
+html:root:root:root:root:root body #calPanel .wkr103.tod{background:linear-gradient(135deg,#2b9a9c,#4fbbbc);border-color:#1f7f81;box-shadow:0 6px 16px -8px rgba(31,127,129,.7)}
+html:root:root:root:root:root body #calPanel .wkr103.tod *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root:root:root:root body #calPanel .wkr103.sel:not(.tod){border-color:#2b9a9c;box-shadow:inset 0 0 0 1.5px #2b9a9c}
+html:root:root:root:root:root body #calPanel .wkr103.dn{opacity:.6}
+/* F105 fluid design */
+html:root:root:root:root:root:root body .pcard,html:root:root:root:root:root:root body #todayC,html:root:root:root:root:root:root body .card,html:root:root:root:root:root:root body #wkC,html:root:root:root:root:root:root body .v20{background:#fff!important;border:1.5px solid #d4e6e6!important;border-radius:22px!important;box-shadow:0 6px 16px -10px rgba(23,58,60,.28)!important}
+html:root:root:root:root:root:root body .pcard{box-shadow:inset 7px 0 0 var(--pc,#4fbbbc),0 6px 16px -10px rgba(23,58,60,.28)!important}
+html:root:root:root:root:root:root body .pcard .pdot{border-radius:16px!important}
+html:root:root:root:root:root:root body .pcard b{font:600 21px Oswald,sans-serif!important;letter-spacing:.5px}
+html:root:root:root:root:root:root body .sec0,html:root:root:root:root:root:root body .pfh{font:500 13px Oswald,sans-serif!important;letter-spacing:2px!important;text-transform:uppercase;color:#5b7c7e!important;-webkit-text-fill-color:#5b7c7e!important}
+html:root:root:root:root:root:root body .sheet .panel{border-radius:28px 28px 0 0!important}
+html:root:root:root:root:root:root body .sheet .panel h2,html:root:root:root:root:root:root body #calPanel>h2{font:600 26px Oswald,sans-serif!important;letter-spacing:1px;text-transform:uppercase;color:#173a3c!important;border-bottom:3px solid #4fbbbc;padding-bottom:6px;text-shadow:2px 2px 0 #4fbbbc,4px 4px 0 #f39120,6px 6px 0 #ec4624}
+html:root:root:root:root:root:root body #main{padding-top:6px}
+html:root:root:root:root:root:root:root:root:root:root body #main .pcard[data-p],html:root:root:root:root:root:root:root:root:root:root body #main button.pcard{background:#fff!important;background-image:none!important;border-color:#d4e6e6!important}
+/* M106 header shrink + slide-in */
+@keyframes in105{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+html:root:root:root:root:root body #main.in105{animation:in105 .26s cubic-bezier(.2,.8,.2,1) both}
+html:root:root:root:root:root body .pin h1{transition:none}
+html:root:root:root:root:root body.scr105 .pin h1{zoom:.72}
+html:root:root:root:root:root body.scr105 .pin .bt2,html:root:root:root:root:root body.scr105 .pin .side .mt{display:none!important}
+html:root:root:root:root:root body.scr105 .pin .brand{gap:0}
+/* X106 exercise menu */
+html:root:root:root:root:root body .ex{position:relative}
+html:root:root:root:root:root body .ex .links{display:none!important}
+html:root:root:root:root:root body .ex.open105 .links{display:flex!important}
+html:root:root:root:root:root body .ex .mre105{position:absolute;right:12px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:#e1f1f0;color:#173a3c;-webkit-text-fill-color:#173a3c;font:700 22px/38px Oswald,sans-serif;padding:0;text-align:center;z-index:2}
+html:root:root:root:root:root body .ex.open105 .mre105{background:#2b9a9c;color:#fff;-webkit-text-fill-color:#fff}
+html:root:root:root:root:root body .ex .h{padding-right:50px}
+/* C106 colour */
+html:root:root:root:root:root:root:root:root:root:root:root body #main .pcard[data-p]{background:color-mix(in srgb,var(--pc,#4fbbbc) 16%,#fff)!important;border-color:color-mix(in srgb,var(--pc,#4fbbbc) 45%,#fff)!important;box-shadow:inset 9px 0 0 var(--pc,#4fbbbc),0 8px 18px -10px color-mix(in srgb,var(--pc,#4fbbbc) 60%,transparent)!important}
+html:root:root:root:root:root:root:root body.acc106 header.top{background:color-mix(in srgb,var(--acc) 16%,#fff)!important}
+html:root:root:root:root:root:root:root body.acc106 .pin{background:color-mix(in srgb,var(--acc) 16%,#fff)!important}
+html:root:root:root:root:root:root:root body.acc106 .ex{background:color-mix(in srgb,var(--acc) 10%,#fff)!important;border-left:7px solid var(--acc)!important}
+html:root:root:root:root:root:root:root body.acc106 .ex .prd{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root:root:root:root:root:root body.acc106 .ex .set{border-color:var(--acc)!important}
+html:root:root:root:root:root:root:root body.acc106 .ex .set.on,html:root:root:root:root:root:root:root body.acc106 .ex .set.done{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root:root:root:root:root:root body.acc106 .ex .set.one.on,html:root:root:root:root:root:root:root body.acc106 .ex .set.one.done{background:var(--acc)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root:root:root:root:root:root body.acc106 .ex .mre105{background:color-mix(in srgb,var(--acc) 25%,#fff)!important}
+html:root:root:root:root:root:root:root body.acc106 .ex.open105 .mre105{background:var(--acc)!important}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -6714,7 +6770,7 @@ const KS='trn.oat79';
 const ld=()=>{try{return JSON.parse(localStorage.getItem(KS)||'{}')||{}}catch(e){return {}}};
 const sv=o=>{try{localStorage.setItem(KS,JSON.stringify(o))}catch(e){}};
 const KNEE={b:['Bodyweight squat to parallel','Single-leg step-down, 20 cm','Single-leg decline squat'],a:[['Ankle: knee-to-wall under 10 cm','Banded Ankle Mobilisation'],['Hip: knee falls inward on a single-leg squat','Clamshell — band'],['Foot: the arch collapses when you stand on one leg','Short Foot — arch doming'],['Front of the hip and thigh feel tight','Half-Kneeling Hip Flexor Stretch']],t:['Single-leg step-down pain 2 or less','Squat to parallel, no pain']};
-const HIP={b:['Bodyweight deep squat','Single-leg step-down, 20 cm','Forward lunge'],a:[['Hip: turning the thigh in is limited or pinches','Hip Airplane — assisted'],['Glute: the pelvis drops on one-leg stance','Clamshell — band'],['Ankle: knee-to-wall under 10 cm','Banded Ankle Mobilisation'],['Front of the hip is tight on the Thomas test','Half-Kneeling Hip Flexor Stretch']],t:['Deep squat with no pinch','One-leg stance 30 s, level pelvis']};
+const HIP={b:['Bodyweight deep squat','Single-leg step-down, 20 cm','Forward lunge'],a:[['Hip: turning the thigh in is limited or pinches','Hip Airplane — assisted'],['Glute: the pelvis drops on one-leg stance','Clamshell — band'],['Ankle: knee-to-wall under 10 cm','Banded Ankle Mobilisation'],['Hip flexor: the thigh will not lie flat when you lie on your back','Half-Kneeling Hip Flexor Stretch']],t:['Deep squat with no pinch','One-leg stance 30 s, level pelvis']};
 const A={
 rhpt:KNEE,rhval:KNEE,rhpfp:KNEE,rhcmp:KNEE,rhitb:KNEE,
 rhsh:{b:['Arm overhead, up the wall','Bench press or push-up position','Reach behind the back'],a:[['Upper back: cannot extend over a roller','Thoracic Extension over Roller'],['Shoulder blade wings or shrugs when the arm rises','Serratus Wall Slide — foam roller'],['Cuff: external rotation at the side is weak or painful','Band External Rotation'],['Lower trap: arms will not lift when face down','Lock 3 — prone arms back, palms up']],t:['Arms overhead against a wall, no pain','Banded bench 3×8, no pain']},
@@ -6846,7 +6902,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v103</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v106</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7214,6 +7270,50 @@ const build=()=>{const sp=document.getElementById('setPanel');if(!sp)return;let 
  c.querySelectorAll('input[data-m]').forEach(i=>i.onchange=()=>{const o=load();o[tab].max[i.dataset.m]=parseFloat(i.value)||0;save(o)})};
 const p=document.getElementById('setPanel');if(p)new MutationObserver(()=>{if(!document.getElementById('gymsC')&&p.querySelector('.card'))build()}).observe(p,{childList:true});
 })();
+/*v103b: highlight today's planned workout in the day sheet*/
+(function(){const _o=openDay;openDay=function(d){const r=_o.apply(this,arguments);try{if(d===localToday()){const P=document.getElementById('calPanel');if(P){const cs=[...P.querySelectorAll('.cev')].filter(e=>e.querySelector('[data-o]'));cs.forEach(c=>{c.classList.add('tdy103');const sp=c.querySelector(':scope>span');if(sp&&!sp.querySelector('.tdp103')){const t=document.createElement('em');t.className='tdp103';t.textContent='Today';sp.prepend(t)}})}}}catch(e){}return r}})();
+/*v103c: week list in the day sheet*/
+(function(){const _o=openDay;openDay=function(d){const r=_o.apply(this,arguments);try{const P=document.getElementById('calPanel');if(!P)return r;P.querySelectorAll('.wk103').forEach(e=>e.remove());
+ const dt=new Date(d+'T12:00:00');const mo=new Date(dt);mo.setDate(dt.getDate()-((dt.getDay()+6)%7));const pi=planItems()||{};const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+ const rows=[];for(let i=0;i<7;i++){const x=new Date(mo);x.setDate(mo.getDate()+i);const k=iso(x);(pi[k]||[]).forEach(it=>rows.push({k,it,wd:x.toLocaleDateString('en-GB',{weekday:'short'}),dn:x.getDate()}))}
+ if(rows.length<2)return r;const td=localToday();
+ const w=document.createElement('div');w.className='wk103';w.innerHTML='<div class="wkh103">This week</div>'+rows.map(o=>'<button type="button" class="wkr103'+(o.k===d?' sel':'')+(o.k===td?' tod':'')+(o.it.done?' dn':'')+'" data-k="'+o.k+'"><span class="wd">'+o.wd+'<b>'+o.dn+'</b></span><span class="wn">'+esc(o.it.name)+'<small>'+esc(o.it.label||'')+'</small></span><span class="st">'+(o.it.done?'✓':(o.k===td?'Today':''))+'</span></button>').join('');
+ w.querySelectorAll('.wkr103').forEach(b=>b.onclick=()=>{if(b.dataset.k!==d)openDay(b.dataset.k)});
+ const anchor=[...P.querySelectorAll('.small.muted,div')].find(e=>/^add a workout$/i.test(e.textContent.trim())&&e.children.length===0);
+ if(anchor)anchor.parentNode.insertBefore(w,anchor);else P.appendChild(w)}catch(e){}return r}})();
+/*v103d: label logged sessions under the circle too (not only planned ones)*/
+(function(){const _r=renderCal;renderCal=function(){const r=_r.apply(this,arguments);try{const ev=calEvents();document.querySelectorAll('#main .cd[data-d]').forEach(c=>{if(c.querySelector('.wd135'))return;const L=[];(ev[c.dataset.d]||[]).forEach(x=>{const t=wd135(x);if(t&&L.indexOf(t)<0)L.push(t)});if(!L.length)return;const e=document.createElement('div');e.className='wd135';L.slice(0,2).forEach(t=>{const q=document.createElement('div');q.textContent=t;e.appendChild(q)});c.appendChild(e)})}catch(e){}return r}})();
+/*v103e: Protocol — drop the Cardio & VO2 block and Rest rows*/
+(function(){const strip=()=>{try{const P=PROGS.protocol;if(!P||!P.blocks)return;P.blocks.forEach(b=>{if(b.rows)b.rows=b.rows.filter(r=>!(r&&(/^Cardio & VO₂ block$/.test(r[0])||/^Rest$/.test(r[0]))))})}catch(e){}};strip();
+const _m=renderMain;renderMain=function(){strip();return _m.apply(this,arguments)};const _a=renderAll;renderAll=function(){strip();return _a.apply(this,arguments)}})();
+/*v103f: Protocol opens in a window (sheet) instead of its own page*/
+(function(){document.addEventListener('click',function(e){try{const b=e.target.closest&&e.target.closest('button.pcard[data-p="protocol"]');if(!b||CUR!==null)return;e.stopPropagation();e.preventDefault();
+ const y=window.scrollY;openProg('protocol');const m=document.getElementById('main');const P=document.getElementById('calPanel');
+ const frag=document.createDocumentFragment();[...m.children].forEach(n=>{if(!n.classList||!n.classList.contains('side')&&!/^(HEADER)$/.test(n.tagName))frag.appendChild(n)});
+ const hd=document.createElement('h2');hd.textContent='Protocol';hd.style.margin='0 0 10px';P.innerHTML='';P.appendChild(hd);P.appendChild(frag);
+ CUR=null;try{PLAN=null}catch(x){}renderAll();window.scrollTo(0,y);openSheet('sheetCal')}catch(x){console.error('v103f',x)}},true)})();
+/*v103g: week card — sessions count what you logged even if the plan had none; minutes include cardio time*/
+(function(){const _w=weekCard;weekCard=function(){let h=_w.apply(this,arguments);try{const mon=monOf(localToday());const ev=calEvents();let n=0;for(let i=0;i<7;i++)(ev[addD(mon,i)]||[]).forEach(x=>{if(!/^rh/.test(x.p)&&x.p!=='mobility')n++});
+ const mc=h.match(/<b>(\d+)\/(\d+)<\/b><small>sessions<\/small>/);if(mc){const dn=Math.max(+mc[1],n),pl=Math.max(+mc[2],dn);h=h.replace(mc[0],'<b>'+dn+'/'+pl+'</b><small>sessions</small>')}
+ const mm=h.match(/<b>(\d+)<\/b><small>minutes<\/small>/),ct=h.match(/<b>(\d+)<\/b><small>cardio<\/small>/);if(mm&&ct)h=h.replace(mm[0],'<b>'+(+mm[1]+(+ct[1]))+'</b><small>minutes</small>')}catch(e){}return h}})();
+/*v103h: browsing another year in the calendar must not change what home shows as "next"*/
+(function(){const yr=()=>+localToday().slice(0,4);const reset=()=>{try{loadCal();if(CALY!==yr()||CAL.year!==yr()){CALY=yr();CAL.year=yr();CALM=null;PLANC=null}}catch(e){}};
+const _a=renderAll;renderAll=function(){if(CUR!=='cal')reset();return _a.apply(this,arguments)};
+const _o=openProg;openProg=function(id){if(id==='cal')reset();return _o.apply(this,arguments)};
+const _h=renderHome;renderHome=function(){reset();return _h.apply(this,arguments)}})();
+/*v105: accent colour per home card for the fluid design*/
+(function(){const f=()=>{try{document.querySelectorAll('#main .pcard').forEach(c=>{const d=c.querySelector('.pdot');if(d){const v=getComputedStyle(d).backgroundColor;if(c.style.getPropertyValue('--pc')!==v)c.style.setProperty('--pc',v)}})}catch(e){}};
+const _a=renderAll;renderAll=function(){const r=_a.apply(this,arguments);f();return r};const m=document.getElementById('main');if(m)new MutationObserver(f).observe(m,{childList:true});f()})();
+/*v106: smaller header on scroll + slide-in when opening a page*/
+(function(){let on=false,t=0;const upd=()=>{t=0;const y=window.scrollY;if(!on&&y>70){on=true;document.body.classList.add('scr105')}else if(on&&y<12){on=false;document.body.classList.remove('scr105')}};
+window.addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd)},{passive:true});
+const _o=openProg;openProg=function(id){const m=document.getElementById('main');const r=_o.apply(this,arguments);try{if(m&&!matchMedia('(prefers-reduced-motion: reduce)').matches){m.classList.remove('in105');void m.offsetWidth;m.classList.add('in105');setTimeout(()=>m.classList.remove('in105'),320)}}catch(e){}return r}})();
+/*v106b: How / Video / Sets & Reps / Swap behind a ⋯ button on each exercise*/
+(function(){const _e=exCard;exCard=function(){let h=_e.apply(this,arguments);try{if(typeof h==='string'&&h.indexOf('class="links"')>=0&&h.indexOf('mre105')<0)h=h.replace('<div class="h">','<div class="h"><button type="button" class="mre105" aria-label="More options" aria-expanded="false">⋯</button>')}catch(e){}return h};
+document.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('.mre105');if(!b)return;e.preventDefault();e.stopPropagation();const x=b.closest('.ex');if(!x)return;const o=x.classList.toggle('open105');b.setAttribute('aria-expanded',o?'true':'false')},true)})();
+/*v106c: program colour as accent on program pages*/
+(function(){const set=()=>{try{const b=document.body;if(typeof CUR!=='undefined'&&CUR&&CUR!=='cal'&&PCOL[CUR]){b.classList.add('acc106');b.style.setProperty('--acc',PCOL[CUR])}else if(typeof CUR!=='undefined'&&CUR&&/^rh/.test(CUR)){b.classList.add('acc106');b.style.setProperty('--acc','#e30613')}else{b.classList.remove('acc106');b.style.removeProperty('--acc')}}catch(e){}};
+const _a=renderAll;renderAll=function(){const r=_a.apply(this,arguments);set();return r};const _m=renderMain;renderMain=function(){const r=_m.apply(this,arguments);set();return r};set()})();
 
 /*V77E*/
 /*END V21*/
