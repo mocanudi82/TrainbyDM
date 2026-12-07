@@ -6345,6 +6345,17 @@ html:root:root:root:root:root:root body #fin110 .f110r small{font:600 13px Oswal
 html:root:root:root:root:root:root body #fin110 .f110b{display:flex;flex-direction:column;gap:10px}
 html:root:root:root:root:root:root body #fin110 button{padding:13px;border-radius:999px;border:0;font:600 18px Oswald,sans-serif;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(90deg,#2b9a9c,#4cb8b9);color:#fff}
 html:root:root:root:root:root:root body #fin110 button.alt{background:#e6f4f4;color:#1a3e40;border:1.5px solid #a9d6d7}
+
+/* H110 Add workout heading */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #calPanel .add77 .a77h{font:600 19px Oswald,sans-serif!important;letter-spacing:2.5px!important;text-transform:uppercase!important;color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important;margin:14px 0 10px!important;padding:0 0 5px!important;border-bottom:2px solid #4fbbbc}
+
+/* H111 */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #calPanel .h111{font:600 19px Oswald,sans-serif!important;letter-spacing:2.5px!important;text-transform:uppercase!important;color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important;margin:16px 0 10px!important;padding:0 0 5px!important;border-bottom:2px solid #4fbbbc;opacity:1!important}
+
+/* X111 */
+html:root:root:root:root:root:root:root:root:root:root:root:root body #dataC .ex111{white-space:pre-line!important;line-height:1.45!important;font-size:15px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #dataC .how111{background:#fff8ec!important;border:1.5px solid #f3d3a0!important;box-shadow:inset 7px 0 0 #f39120!important;border-radius:20px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body #dataC .how111>h2{color:#d9780a!important;-webkit-text-fill-color:#d9780a!important;font:600 20px Oswald,sans-serif!important;letter-spacing:2px!important;text-transform:uppercase!important;margin:0 0 6px!important}
 `;document.head.appendChild(s77)}catch(e){console.error('css77',e)}
 /* ===== v78: five more injury areas (wrist, elbow, groin, hamstring, neck) ===== */
 try{
@@ -6697,7 +6708,7 @@ function picker77(P,d,old){
   const pi=planItems()[d]||[];
   const render=()=>{
     const Pr=st.p&&st.p!=='__blank'&&st.p!=='__rehab'?PROGS[st.p]:null;
-    let h='<div class="a77h">Add a workout</div><div class="a77p">'+ids.map(id=>`<button type="button" class="a77c${st.p===id?' on':''}" data-p="${id}" style="--c:${DC(id)}"><i></i>${esc(SHORTN[id]||PROGS[id].short||PROGS[id].name)}</button>`).join('')+`<button type="button" class="a77c rehab77${st.p==='__rehab'?' on':''}" data-p="__rehab" style="--c:#e30613"><i></i>Rehab day</button><button type="button" class="a77c blank${st.p==='__blank'?' on':''}" data-p="__blank"><i></i>Blank workout</button></div>`;
+    let h='<div class="a77h">Add workout</div><div class="a77p">'+ids.map(id=>`<button type="button" class="a77c${st.p===id?' on':''}" data-p="${id}" style="--c:${DC(id)}"><i></i>${esc(SHORTN[id]||PROGS[id].short||PROGS[id].name)}</button>`).join('')+`<button type="button" class="a77c rehab77${st.p==='__rehab'?' on':''}" data-p="__rehab" style="--c:#e30613"><i></i>Rehab day</button><button type="button" class="a77c blank${st.p==='__blank'?' on':''}" data-p="__blank"><i></i>Blank workout</button></div>`;
     const rs=(window.__rhSel?window.__rhSel():[]);
     if(st.p==='__rehab'){h+='<div class="a77n">'+(rs.length?'Your ticked rehab sessions: '+rs.map(i=>esc(window.__rhNm(i))).join(', ')+'.':'No rehab session ticked yet. Tick one in Injuries &amp; Rehab.')+'</div>'}
     else if(st.p==='__blank'){h+='<div class="a77n">An empty session for this day. You add the exercises.</div>'}
@@ -7030,7 +7041,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v110</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v111</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7492,6 +7503,23 @@ const sp=document.getElementById('setPanel');if(sp){new MutationObserver(arr).ob
    if(r){b.classList.add('ip110');b.style.setProperty('--ip',Math.round(r[0]/r[1]*100)+'%');const s=document.createElement('small');s.className='ipt110';s.textContent=r[0]+' of '+r[1]+' sets';const m=b.querySelector('.pmid');(m||b).appendChild(s)}})}catch(e){}};
  const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);mark();return r};
 })();
+
+/*v111: section headings in the day sheet share the Add workout heading style*/
+(function(){const P=document.getElementById('calPanel');if(!P)return;const tag=()=>{P.querySelectorAll('.small.muted,.wkh103').forEach(e=>{if(e.children.length===0&&/^(planned|logged|done|this week|done this day|skipped)$/i.test(e.textContent.trim()))e.classList.add('h111')})};
+ new MutationObserver(tag).observe(P,{childList:true,subtree:true});tag()})();
+
+/*v111b: plain-language explanations in Backup and sync*/
+(function(){const T={
+ how:'Everything you log stays on this phone: sessions, weights, notes, calendar, profile and gyms.\nIf you delete the app or clear the phone\'s storage, it is lost unless you kept a copy.\n\nTwo ways to keep a copy, use one or both:\n1. Backup file: you save it yourself whenever you like.\n2. Google Sheet sync: the app copies your log to your sheet by itself after each workout.\n\nSimple routine: link your sheet once, then save a backup file about once a week.',
+ bk:'Saves everything on this phone into one file.\n\nBackup to Drive: creates the file and lets you choose Google Drive or Files.\nCopy text: puts the same data on the clipboard, to paste into a note.\nExcel log (CSV): your sessions as a spreadsheet to read. It cannot be loaded back.\n\nTo restore: tap From Drive / Files and pick your backup file, or paste the text into the box and tap From pasted text. Do this on a new phone, or to go back to an older copy.\nSki app log loads a log from the old Ski app.',
+ sy:'1. Paste the address of your sheet script below (it ends in /exec).\n2. From then on, every session, comment, dance day and trip is copied to your sheet after each workout, when you have a connection.\n\nSend now: copies everything right away.\nRestore from sheet: replaces this phone\'s data with the sheet copy (tap twice to confirm).\nTurn off: stops the copying.',
+ io:'Input: your weights, exercises and year plan live in tabs of your sheet, so you can edit them on a computer.\nCreate input in sheet: writes the current programs into the sheet (press twice to replace tabs that already exist).\nLoad input from sheet: brings your changes into the app, which then reloads.\n\nOutput: when ON, an Excel workbook in Drive is updated after every workout.\nUpdate output now: does it immediately.\n\nBoth need the sheet address from Google Sheet sync.'};
+ const apply=()=>{const d=document.getElementById('dataC');if(!d||d.dataset.x111)return;const cs=[...d.children].filter(c=>c.classList.contains('card'));if(cs.length<3)return;d.dataset.x111='1';
+  const set=(c,t)=>{const h2=c.querySelector(':scope>h2');if(!h2)return;const m=document.createElement('div');m.className='small muted ex111';m.textContent=t;h2.after(m)};
+  set(cs[0],T.bk);set(cs[1],T.sy);set(cs[2],T.io);
+  const h=d.querySelector(':scope>h2');const how=document.createElement('div');how.className='card how111';how.innerHTML='<h2>How it works</h2><div class="small muted ex111"></div>';how.querySelector('.ex111').textContent=T.how;(h||d).after(how)};
+ const go=()=>{try{apply()}catch(e){console.error('x111',e)}};
+ const sp=document.getElementById('setPanel');if(sp)new MutationObserver(go).observe(sp,{childList:true,subtree:true});go()})();
 
 /*V77E*/
 /*END V21*/
