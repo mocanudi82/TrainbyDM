@@ -7231,7 +7231,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v116</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v117</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7978,6 +7978,19 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
  document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#btnHome');if(!h||reduce())return;
   setTimeout(()=>{const m=document.getElementById('main');if(m&&CUR===null){m.classList.remove('bk115');void m.offsetWidth;m.classList.add('bk115');setTimeout(()=>m.classList.remove('bk115'),260)}},0)});
 }catch(e){console.error('v116',e)}})();
+
+/* v117: a planned session already logged on another day this week is not listed again; done cardio without minutes counts its planned minutes */
+(function(){try{
+ const _pi=planItems;
+ const logDates=(it)=>{const out=[];try{const st=getState(it.p),P=PROGS[it.p],k=it.wi+'|'+it.sid,lo=it.mon,hi=addD(it.mon,6);
+  Object.entries(st.days||{}).forEach(([d,L])=>{if(L&&L[k]&&L[k].done>0&&(!P.single||(d>=lo&&d<=hi)))out.push(d)});
+  const h=st.hist&&st.hist[k];if(h&&h.done>0&&h.date&&(!P.single||(h.date>=lo&&h.date<=hi)))out.push(h.date)}catch(e){}return out};
+ planItems=function(){const o=_pi.apply(this,arguments);try{const r={};Object.keys(o).forEach(d=>{r[d]=o[d].filter(it=>{if(!it.done)return true;const ds=logDates(it);return !ds.length||ds.indexOf(d)>=0})});return r}catch(e){return o}};
+ const plannedMin=sid=>{try{const s=PROGS.cardio.sessions.find(x=>x.id===sid);const m=s&&(s.meta||'').match(/(\d+)\s*[-–]\s*\d+\s*min|(\d+)\s*min/);return m?(+(m[1]||m[2])):30}catch(e){return 30}};
+ cardioWeek=function(mon){const st=getState('cardio');const o={easy:0,mod:0,hard:0,n:0};
+  for(let i=0;i<7;i++){const d=addD(mon,i),L=(st.days||{})[d];if(!L)continue;Object.keys(L).forEach(k=>{const e=L[k];if(!(e&&e.done>0))return;const sid=k.split('|')[1];const m=cardioMin(e)||plannedMin(sid);if(!m)return;const c=sid==='Z2'?'easy':sid==='TH'?'mod':'hard';o[c]+=m;o.n++})}
+  o.t=o.easy+o.mod+o.hard;return o}
+}catch(e){console.error('v117',e)}})();
 
 /*V77E*/
 /*END V21*/
