@@ -1510,6 +1510,29 @@ html:root:root:root:root body #main .blk:not(.bblk) .links button,html:root:root
 html:root:root:root:root body #main .blk[data-fk*="arm" i]>.sec{--bct:#173a3c!important}
 html:root:root:root:root:root body #main .blk.folded:not(.bblk)>.sec,html:root:root:root:root:root body #main .blk.folded:not(.bblk)>.sec *{color:#173a3c!important}
 html:root:root:root:root:root body #main .blk.folded:not(.bblk)>.sec .cnt{background:rgba(23,58,60,.12)!important}
+/* F119 dark mode: dark card surfaces instead of pale pastels */
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #main .pcard[data-p]{background:color-mix(in srgb,var(--pc,#4fbbbc) 22%,#152829)!important;border-color:color-mix(in srgb,var(--pc,#4fbbbc) 55%,#152829)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #main [data-pc106]:not(.pcard):not(#todayC){background:color-mix(in srgb,var(--pc,#4fbbbc) 22%,#152829)!important;border-color:color-mix(in srgb,var(--pc,#4fbbbc) 55%,#152829)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body.acc106 header.top,html:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body.acc106 .pin{background:color-mix(in srgb,var(--acc) 20%,#152829)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body.acc106 .ex .mre105{background:color-mix(in srgb,var(--acc) 38%,#152829)!important;color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #setPanel .card{background:color-mix(in srgb,var(--tn) 16%,#152829)!important;border-color:color-mix(in srgb,var(--tn) 45%,#152829)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #setPanel .pfh{background:color-mix(in srgb,var(--tn) 30%,#152829)!important;color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body.acc106 header.top .wk:not(.on){background:color-mix(in srgb,var(--acc) 26%,#152829)!important;color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body.acc106 header.top .wk.on{background:var(--acc)!important;color:#10201f!important}
+@media (prefers-color-scheme:dark){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #main .pcard[data-p]{background:color-mix(in srgb,var(--pc,#4fbbbc) 22%,#152829)!important;border-color:color-mix(in srgb,var(--pc,#4fbbbc) 55%,#152829)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #main [data-pc106]:not(.pcard):not(#todayC){background:color-mix(in srgb,var(--pc,#4fbbbc) 22%,#152829)!important;border-color:color-mix(in srgb,var(--pc,#4fbbbc) 55%,#152829)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body.acc106 header.top,html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body.acc106 .pin{background:color-mix(in srgb,var(--acc) 20%,#152829)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body.acc106 .ex .mre105{background:color-mix(in srgb,var(--acc) 38%,#152829)!important;color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #setPanel .card{background:color-mix(in srgb,var(--tn) 16%,#152829)!important;border-color:color-mix(in srgb,var(--tn) 45%,#152829)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #setPanel .pfh{background:color-mix(in srgb,var(--tn) 30%,#152829)!important;color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body.acc106 header.top .wk:not(.on){background:color-mix(in srgb,var(--acc) 26%,#152829)!important;color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body.acc106 header.top .wk.on{background:var(--acc)!important;color:#10201f!important}
+}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #setPanel #dataC{background:color-mix(in srgb,var(--tn,#4fbbbc) 16%,#152829)!important;border-color:color-mix(in srgb,var(--tn,#4fbbbc) 45%,#152829)!important}
+@media (prefers-color-scheme:dark){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #setPanel #dataC{background:color-mix(in srgb,var(--tn,#4fbbbc) 16%,#152829)!important;border-color:color-mix(in srgb,var(--tn,#4fbbbc) 45%,#152829)!important}
+}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
@@ -7231,7 +7254,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v117</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v120</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7635,8 +7658,8 @@ const _m=renderMain;renderMain=function(){strip();return _m.apply(this,arguments
  W.querySelector('.pwk108').onclick=()=>{W.classList.add('out');setTimeout(()=>{W.remove();document.documentElement.style.removeProperty('overflow')},220)}}catch(x){console.error('v103f',x)}},true)})();
 /*v103g: week card — sessions count what you logged even if the plan had none; minutes include cardio time*/
 (function(){const _w=weekCard;weekCard=function(){let h=_w.apply(this,arguments);try{const mon=monOf(localToday());const ev=calEvents();let n=0;for(let i=0;i<7;i++)(ev[addD(mon,i)]||[]).forEach(x=>{if(!/^rh/.test(x.p)&&x.p!=='mobility')n++});
- const mc=h.match(/<b>(\d+)\/(\d+)<\/b><small>sessions<\/small>/);if(mc){const dn=Math.max(+mc[1],n),pl=Math.max(+mc[2],dn);h=h.replace(mc[0],'<b>'+dn+'/'+pl+'</b><small>sessions</small>')}
- const mm=h.match(/<b>(\d+)<\/b><small>minutes<\/small>/),ct=h.match(/<b>(\d+)<\/b><small>cardio<\/small>/);if(mm&&ct)h=h.replace(mm[0],'<b>'+(+mm[1]+(+ct[1]))+'</b><small>minutes</small>')}catch(e){}return h}})();
+ const mc=h.match(/<b>(\d+)\/(\d+)<\/b><small>sessions<\/small>/);if(mc){let rp=0;try{const R=(window.__planRaw||planItems)();for(let i=0;i<7;i++)(R[addD(mon,i)]||[]).forEach(x=>{if(!/^rh/.test(x.p)&&x.p!=='mobility')rp++})}catch(e){}const dn=Math.max(+mc[1],n),pl=Math.max(+mc[2],rp,dn);h=h.replace(mc[0],'<b>'+dn+'/'+pl+'</b><small>sessions</small>')}
+}catch(e){}return h}})();
 /*v103h: browsing another year in the calendar must not change what home shows as "next"*/
 (function(){const yr=()=>+localToday().slice(0,4);const reset=()=>{try{loadCal();if(CALY!==yr()||CAL.year!==yr()){CALY=yr();CAL.year=yr();CALM=null;PLANC=null}}catch(e){}};
 const _a=renderAll;renderAll=function(){if(CUR!=='cal')reset();return _a.apply(this,arguments)};
@@ -7943,8 +7966,23 @@ const items=[sec('Warm up (4 min)'),
  ex('Half-Kneeling Hip Flexor Stretch','1×45 s / side','Tuck the pelvis, squeeze the glute of the back leg, lean forward until you feel the front of the hip.','half kneeling hip flexor stretch')];
 M.sessions.push({id:'HDD',tab:'Hips deep-dive',pre:'',heading:'Hips deep-dive',meta:'about 20 min · slow, long holds for a rest day',opt:false,items});
 if(M.__o&&M.__o.length)M.__o.push(items);M.tag=M.tag.replace(/\d+ sessions/,M.sessions.length+' sessions')}catch(e){console.error('v115',e)}})();
+/* v119: Quick prep session — 7 dynamic moves, about 6 min, before every workout */
+(function(){try{const M=PROGS.mobility;if(!M||M.sessions.some(s=>s.id==='PRW'))return;
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);let n=0;
+const ex=(name,s,note,vq)=>({t:'ex',id:'PRW-'+(++n),n:String(n),name,unit:'',rest:null,tempo:null,w:[{s,kg:null}],kind:'Mobility',focus:null,note,video:yt(vq||name)});
+const items=[
+ ex('Inchworm','1×5','Stand tall, fold forward, walk the hands out to a plank, then walk the feet back toward the hands. Why: Opens the hamstrings and wakes up the shoulders and core.','inchworm exercise'),
+ ex('Bar Hang Activation','1×15–20 s','Hang from a pull-up bar, pull the shoulder blades down and back for 2–3 s, then relax into a passive hang. Build toward 1–2 minutes over the weeks. Why: Decompresses the shoulders and wakes the upper back.','bar hang scapular activation'),
+ ex('In & Out Couch Stretch','1×7 / side','Knee on the floor with the shin against a wall or couch, other foot forward in a lunge. Push the hips forward for 3 s, then ease out, and repeat. Why: Frees the hip flexors that sitting shortens.','in and out couch stretch'),
+ ex('Ankle Rocker','1×7 / side','Front foot on a low step or book, drive the knee forward over the toes without lifting the heel, hold 2–3 s. Why: Gives the ankle the range a deep squat and a good landing need.','ankle rockers raised surface'),
+ ex('Cossack Squat','1×5 / side','Slow, deep side lunge with the other leg straight and the heel down. Hold a support if you need it. Why: Opens the inner thighs and hips.','cossack squat mobility'),
+ ex('Oscillating Chest Stretch','1×5 / side','Stand tall and open and close the arms, turning the palms in and out. Why: Undoes the forward-shoulder position of desk and phone time.','oscillating chest stretch arm swings'),
+ ex('Calf Rocker','1×7 / side','Ball of the foot on a raised edge, rock the heel up and down through the full range. Why: Warms the calf and Achilles before jumping or squatting.','calf rockers mobility')
+];
+M.sessions.push({id:'PRW',tab:'Quick prep',pre:'',heading:'Quick prep',meta:'about 6 min · 7 moves, dynamic, before any workout',opt:false,items});
+if(M.__o&&M.__o.length)M.__o.push(items);M.tag=M.tag.replace(/\d+ sessions/,M.sessions.length+' sessions')}catch(e){console.error('v119 prw',e)}})();
 /* v114: Mobility landing page, grouped like Injuries & Rehab */
-(function(){const GR=[['Daily',['AM','PM','HDD'],'#6fa86f'],['Training',['LFT','OHP','COO','SWP','SWA'],'#f39120'],['Ski day',['SKA','SKP'],'#4fbbbc'],['Everyday life',['DSK','PST','TRV','DNC','DNR'],'#8a6fb3'],['Injury mobility',['KN','SH','LB','AN','HP','NCK'],'#c94a6b']];
+(function(){const GR=[['Daily',['AM','PM','HDD'],'#6fa86f'],['Training',['PRW','LFT','OHP','COO','SWP','SWA'],'#f39120'],['Ski day',['SKA','SKP'],'#4fbbbc'],['Everyday life',['DSK','PST','TRV','DNC','DNR'],'#8a6fb3'],['Injury mobility',['KN','SH','LB','AN','HP','NCK'],'#c94a6b']];
 let LAND=false;const de=document.documentElement;
 const info=s=>{const m=/about (\d+) min/.exec(s.meta||'');const n=s.items.filter(x=>x.t==='ex').length;return (m?m[1]+' min · ':'')+n+' exercises'};
 const nm=s=>s.tab||s.heading;
@@ -7981,7 +8019,7 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 
 /* v117: a planned session already logged on another day this week is not listed again; done cardio without minutes counts its planned minutes */
 (function(){try{
- const _pi=planItems;
+ const _pi=planItems;window.__planRaw=_pi;
  const logDates=(it)=>{const out=[];try{const st=getState(it.p),P=PROGS[it.p],k=it.wi+'|'+it.sid,lo=it.mon,hi=addD(it.mon,6);
   Object.entries(st.days||{}).forEach(([d,L])=>{if(L&&L[k]&&L[k].done>0&&(!P.single||(d>=lo&&d<=hi)))out.push(d)});
   const h=st.hist&&st.hist[k];if(h&&h.done>0&&h.date&&(!P.single||(h.date>=lo&&h.date<=hi)))out.push(h.date)}catch(e){}return out};
@@ -7998,4 +8036,59 @@ renderAll();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
 
+
+<script>
+/* v119: Power & Stability — real progression for every loaded or rep-range exercise, kinder to joints after 40 */
+(function(){try{
+ const P=PROGS.athletic;if(!P||P.__p119)return;P.__p119=1;
+ const seen=new WeakSet();
+ const rnd=x=>Math.round(x*4)/4;
+ const incOf=(it,k)=>/medicine ball|dumbbell|y-balance/i.test(it.name)&&k<10?2:/landmine/i.test(it.name)?2.5:k<10?1.25:k<=40?2:2.5;
+ const MAN={
+  'A-14':{kg:[40,40,45,45,50,50,55,55]},
+  'B-37':{kg:[12,12,12,14,14,14,16,16]},
+  'E-105':{r:[5,5,5,6,6,6,6,6]},
+  'E-106':{r:[8,8,8,10,10,10,10,10]},
+  'F-129':{r:[4,4,4,5,5,5,5,5]},
+  'B-core1':{r:[10,10,11,12,12,13,14,15]},
+  'D-96':{s:['3×30s','3×32s','3×35s','3×38s','3×40s','3×42s','3×45s','3×45s']},
+  'A-24':{s:['3×30s/side','3×30s/side','3×35s/side','3×35s/side','3×40s/side','3×40s/side','3×45s/side','3×45s/side']},
+  'C-63':{kg:[62.5,65,65,67.5,67.5,70,72.5,75]}
+ };
+ const fix=it=>{
+  if(!it||it.t!=='ex'||seen.has(it))return;seen.add(it);
+  if(it.id==='D-90'){it.name='Dumbbell Floor Press — neutral grip';it.kind='Horizontal Push';it.tempo='2-1-1-0';it.unit='RIR 1-2';
+   it.w=it.w.map(()=>({s:'3×8–12',kg:20}));
+   it.note='Lie on the floor, palms facing each other, elbows about 45° from the body. Pause for a second when the upper arms touch the floor, then press. Load is each hand. Easier on the shoulders than dips. Away from the gym: push-ups with a pause on the floor.';
+   it.video='https://www.youtube.com/results?search_query='+encodeURIComponent('neutral grip dumbbell floor press')}
+  if(it.id==='A-20'){it.name='Dumbbell Bench Press — flat';it.kind='Horizontal Push';it.tempo='2-0-1-0';it.unit='RIR 1-2';
+   it.w=it.w.map(()=>({s:'3×8–12',kg:24}));
+   it.note='Flat bench, dumbbells over the chest, elbows about 45° from the body, lower until the upper arms are level with the bench, press up. Load is each hand. Away from the gym: push-ups with the feet raised.';
+   it.video='https://www.youtube.com/results?search_query='+encodeURIComponent('flat dumbbell bench press form')}
+  const w=it.w;if(!w||w.length!==8)return;
+  const mn=MAN[it.id];
+  if(mn){w.forEach((x,i)=>{
+    if(mn.kg)x.kg=mn.kg[i];
+    if(mn.s)x.s=mn.s[i];
+    if(mn.r){const m=String(x.s).match(/^(\d+)×(\d+)(.*)$/);if(m)x.s=m[1]+'×'+mn.r[i]+m[3]}});
+   return}
+  if(!it.rest||it.rest==='—')return;
+  if(/Power|Reactive|Potentiation/i.test(it.kind||''))return;
+  const m=String(w[0].s).match(/^(\d+)×(\d+)(?:–(\d+))?(\/side|\/dir\/side)?$/);if(!m)return;
+  const lo=+m[2],hi=m[3]?+m[3]:lo,suf=m[4]||'',sets=m[1];const kg0=w[0].kg;
+  const flat=w.every(x=>x.kg===kg0&&x.s===w[0].s);if(!flat)return;
+  const add=' Progression: add reps first, then load when you reach the top of the range.';
+  if(typeof kg0==='number'){
+   if(hi>lo){const steps=Math.min(hi-lo+1,3);const d=incOf(it,kg0);w.forEach((x,k)=>{const c=Math.floor(k/steps),r=lo+Math.min(k%steps,hi-lo);x.s=sets+'×'+r+suf;x.kg=rnd(kg0+c*d)});
+    if(!/Progression:/.test(it.note||''))it.note=(it.note||'')+add}
+   else{const d=incOf(it,kg0);w.forEach((x,k)=>{x.kg=rnd(kg0+Math.floor(k/3)*d)});
+    if(!/Progression:/.test(it.note||''))it.note=(it.note||'')+' Progression: load goes up every third rotation when every set is clean.'}
+  }else if((kg0==='BW'||kg0==='find')&&hi>lo){
+   w.forEach((x,k)=>{const r=lo+Math.min(hi-lo,Math.round(k*(hi-lo)/4));x.s=sets+'×'+r+suf});
+   if(!/Progression:/.test(it.note||''))it.note=(it.note||'')+' Progression: reps rise through the weeks. Once every set reaches the top of the range, add load (a vest or a dumbbell held at the chest) and start from the low end.'}
+ };
+ P.sessions.forEach(s=>{(s.items||[]).forEach(fix);(s._all||[]).forEach(fix)});
+ (P.__o||[]).forEach(a=>(a||[]).forEach(fix));
+}catch(e){console.error('v119 athletic',e)}})();
+</script>
 </body></html>
