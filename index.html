@@ -1533,6 +1533,12 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #setPanel #dataC{background:color-mix(in srgb,var(--tn,#4fbbbc) 16%,#152829)!important;border-color:color-mix(in srgb,var(--tn,#4fbbbc) 45%,#152829)!important}
 @media (prefers-color-scheme:dark){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #setPanel #dataC{background:color-mix(in srgb,var(--tn,#4fbbbc) 16%,#152829)!important;border-color:color-mix(in srgb,var(--tn,#4fbbbc) 45%,#152829)!important}
 }
+/* v121 calendar: a planned session left undone when its week is over shows as a cross */
+.cd .dt i.pl.x{border:0!important;background:none!important;position:relative}
+.cd .dt i.pl.x::before,.cd .dt i.pl.x::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:3px;margin:-1.5px 0 0 -7px;background:var(--c,#888);border-radius:2px;transform:rotate(45deg)}
+.cd .dt i.pl.x::after{transform:rotate(-45deg)}
+/* v121: no progress bar on the Cardio & VO2 home card */
+#main .pcard[data-p="cardio"] .pbar2{display:none!important}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
@@ -2398,7 +2404,7 @@ function renderCal(){loadCal();const ev=calEvents();const today=localToday();if(
     for(let i=0;i<off;i++)h+='<div class="cd e"></div>';let wP=0,wD=0,wEnd='';
     const scoreCell=()=>{const past=wEnd&&wEnd<today;const c=wP?(past?(wD>=wP?'#3a9b5c':wD===0?'#d9482b':'#f39120'):'var(--muted)'):'transparent';return `<div class="wsc" style="color:${c}">${wP?wD+'/'+wP:''}</div>`};
     for(let d=1;d<=nd;d++){const ds=dsF(CALY,m,d),i=dayInfo(ds,ev),tr=tripsOn(ds);
-      const pend=(PL[ds]||[]).filter(x=>!x.done);const dots=[...new Set(i.train.map(x=>x.p))].map(p=>`<i style="background:${DC(p)}"></i>`).join('')+[...new Set(pend.map(x=>x.p))].filter(p=>!i.train.some(x=>x.p===p)).map(p=>`<i class="pl" style="border-color:${DC(p)}"></i>`).join('');
+      const pend=(PL[ds]||[]).filter(x=>!x.done);const dots=[...new Set(i.train.map(x=>x.p))].map(p=>`<i style="background:${DC(p)}"></i>`).join('')+[...new Set(pend.map(x=>x.p))].filter(p=>!i.train.some(x=>x.p===p)).map(p=>`<i class="pl${addD(ds,6-((new Date(ds+'T12:00:00').getDay()+6)%7))<today?' x':''}" style="border-color:${DC(p)};--c:${DC(p)}"></i>`).join('');
       const mk=(i.am?'☀':'')+(i.pm?'☾':'')+(i.tango?'♪':'');
       const allP=(PL[ds]||[]);const cmp=(ds<today&&allP.length)?(allP.every(x=>x.done)?'cok':allP.some(x=>x.done)?'cpa':'cmis'):'';wP+=allP.length;wD+=allP.filter(x=>x.done).length;wEnd=ds;
       h+=`<button class="cd ${cmp} ${ds===today?'td':''} ${tr.length?(tr[0].kind==='other'?'to':'ts'):''} ${tr.length&&tr[0].maybe?'tm':''}" data-d="${ds}">${d}${i.c.note?'<span class="cm">✎</span>':''}<div class="dt">${dots}</div><div class="mk">${mk}</div></button>`;if((off+d)%7===0){h+=scoreCell();wP=0;wD=0}}
@@ -7254,7 +7260,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v120</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v122</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7995,6 +8001,7 @@ function weekPlan(){try{loadCal();const M=PROGS.mobility,t0=localToday(),PL=plan
    const lift=ps.some(p=>/^(strength|athletic|pushjerk|ski|ski8|conditioning|nogym)/.test(p)),cardio=ps.some(p=>/^(cardio|semi)/.test(p)),oh=ps.some(p=>/^(strength|athletic|pushjerk)/.test(p));
    if(lift){s.push('LFT');if(oh)s.push('OHP');s.push('COO')}else if(cardio)s.push('AM','COO');else{s.push('AM');restN++;if(restN===1)s.push('HDD');else if(restN===2)s.push('PST')}
    if(trv)s.unshift('TRV')}
+  if(!ski&&!s.includes('PM'))s.push('PM');
   rows.push([d,s])}
  return '<div class="i77g"><div class="i77gt">Suggested this week</div><div class="wp115">'+rows.map(r=>'<div class="wr"><b>'+dlab(r[0])+'</b><span>'+r[1].map(id=>{const s=M.sessions.find(x=>x.id===id);return s?'<button type="button" class="wch" data-go="'+id+'">'+nm(s)+'</button>':''}).join('')+'</span></div>').join('')+'</div></div>'}catch(e){return ''}}
 function openMob(){const M=PROGS.mobility;if(!M)return;let o=document.getElementById('inj77');if(o)o.remove();o=document.createElement('div');o.id='inj77';o.className='mob114';
