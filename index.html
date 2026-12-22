@@ -1539,12 +1539,108 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-
 .cd .dt i.pl.x::after{transform:rotate(-45deg)}
 /* v121: no progress bar on the Cardio & VO2 home card */
 #main .pcard[data-p="cardio"] .pbar2{display:none!important}
+.upr{margin:6px 0 2px;font-size:13px;color:#2f8a5c}.upr b{font-weight:700}
+html[data-theme="dark"] .upr{color:#7fd3a4}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .upr{color:#7fd3a4}}
+/* v123: overlay header (Mobility, Injuries & rehab) matches the program header */
+#inj77 .pin.i77top{min-height:77px!important;box-sizing:border-box}
+#inj77 .pin.i77top .brand h1 span.ski{font-size:30px!important;line-height:1.02!important}
+#inj77 .pin.i77top .brand{margin-left:6px}
+#inj77 .pin.i77top .bt2 .sub{position:relative;top:-6px}
+#inj77 .pin.i77top .brand{margin-bottom:-6px}
+#inj77 .pin.i77top .side .mi{display:flex;gap:6px}
+html body:has(#inj77) #sheetSet.sheet,html body:has(#inj77) .sheet#sheetSet{z-index:120!important}
+/* v123: header band runs edge to edge and up under the status bar, same colour as the header */
+html body .wrap>.pin,html body #inj77 .pin.i77top{border-bottom-color:transparent!important}
+html body .wrap>.pin::before,html body #inj77 .pin.i77top::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-160px;bottom:-1px;background:inherit;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+/* v123b: Settings as a full page with the same header strip */
+html:root:root:root:root body #sheetSet .i77top{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
+html:root:root:root:root body #sheetSet .i77bk{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--sg-line,#d4e6e6);background:transparent;color:inherit;font-size:26px;line-height:1}
+html:root:root:root:root:root:root:root body #sheetSet .pin.i77top{margin:0 0 6px!important;padding:10px 0 9px!important;position:sticky;top:0;align-items:flex-start}
+html:root:root:root:root:root:root:root:root body #sheetSet .i77bk{width:34px!important;height:48px!important;font-size:42px!important;line-height:1;padding:0 0 6px!important;margin:-2px 0 0 -6px!important;font-family:var(--fh)!important;font-weight:700;background:transparent!important;border:0!important;border-radius:50%;box-shadow:none!important;color:var(--ink)!important;text-shadow:2px 2px 0 var(--e1,#4fbbbc),4px 4px 0 var(--e2,#f39120),6px 6px 0 var(--e3,#ec4624);flex:0 0 auto;position:relative}
+html:root:root:root:root:root:root:root:root body #sheetSet .i77bk::after{content:"";position:absolute;left:-10px;right:-14px;top:-8px;bottom:-12px}
+html:root:root:root:root:root:root:root:root body #sheetSet .pin.i77top{justify-content:flex-start!important;gap:8px!important}
+html:root:root:root:root:root:root:root:root body #sheetSet .pin.i77top .brand{flex:1 1 auto!important;max-width:none!important;min-width:0;display:block!important;text-align:left}
+html:root:root:root:root:root:root:root:root body #sheetSet .pin.i77top h1{margin:0;white-space:nowrap;font-size:30px;line-height:1.02}
+html:root:root:root:root:root:root:root:root body #sheetSet .pin.i77top .bt2{display:block!important;margin:2px 0!important}
+html:root:root:root:root:root:root:root:root body #sheetSet .pin.i77top .sub{display:block;white-space:nowrap}
+#sheetSet .pin.i77top{min-height:77px!important;box-sizing:border-box}
+#sheetSet .pin.i77top .brand h1 span.ski{font-size:30px!important;line-height:1.02!important}
+#sheetSet .pin.i77top .brand{margin-left:6px}
+#sheetSet .pin.i77top .bt2 .sub{position:relative;top:-6px}
+#sheetSet .pin.i77top .brand{margin-bottom:-6px}
+#sheetSet .pin.i77top .side .mi{display:flex;gap:6px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #sheetSet .panel{top:0!important;bottom:0!important;height:100%!important;max-height:none!important;border:0!important;border-radius:0!important;padding-top:env(safe-area-inset-top,0px)!important;background:var(--bg)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #sheetSet .panel::before{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #sheetSet #setPanel{background:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #sheetSet #setPanel>h2:first-child,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #sheetSet #setPanel>#lastBk{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #sheetSet .pin.i77top{background:var(--bg)!important;z-index:30;margin-bottom:12px!important;top:0!important;display:flex}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #sheetSet .pin.i77top::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-160px;bottom:-1px;background:inherit;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #sheetSet .panel{overflow-x:hidden!important}
+/* v123b: matching line icons */
+.ic123{width:18px;height:18px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+/* v123b: slim backup strip */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .banner.bk123{display:flex!important;align-items:center;gap:8px;padding:6px 6px 6px 14px!important;border-radius:999px!important;border-width:1px!important;margin:8px 0 10px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .bk123 .bt123{flex:1 1 auto;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .bk123 .mrow{margin:0!important;flex:0 0 auto;display:flex;gap:6px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .bk123 .mrow button{flex:0 0 auto!important;width:auto!important;min-height:0!important;padding:6px 13px!important;font-size:14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .bk123 #safeLater{background:transparent!important;color:inherit!important;box-shadow:none!important;border:0!important;padding:6px 8px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(#calPanel,#progPanel,#weekPanel,#addPanel)>h2:first-child{color:#efe6cf!important;-webkit-text-fill-color:#efe6cf!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body .rhlv102 button:not(.on){background:#1f3535!important;color:#e8f1ee!important;border-color:#4fbbbc!important}
+@media (prefers-color-scheme:dark){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body :is(#calPanel,#progPanel,#weekPanel,#addPanel)>h2:first-child{color:#efe6cf!important;-webkit-text-fill-color:#efe6cf!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body .rhlv102 button:not(.on){background:#1f3535!important;color:#e8f1ee!important;border-color:#4fbbbc!important}
+}
+/* v123c: contrast pass */
+@media (prefers-color-scheme:light){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="dark"]){--muted:#45686a!important}}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="light"]{--muted:#45686a!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #progPanel .card h2,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #progPanel h2:not(:first-child),html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #progPanel .card>h2{text-shadow:none!important;font-size:15px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #sheetSet .pin.i77top{background:#d8f0ef!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main .blk.pale123:not(.bblk) .set:not(.on){color:#2b8f91!important;-webkit-text-fill-color:#2b8f91!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main .blk.pale123:not(.bblk) .prd{color:#173a3c!important;-webkit-text-fill-color:#173a3c!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(.wk,.wk b,.wk span){color:#10201f!important;-webkit-text-fill-color:#10201f!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body .ex .mre105{color:#e8f1ee!important;-webkit-text-fill-color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body .sec0{color:#a9c8c5!important;-webkit-text-fill-color:#a9c8c5!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body .rhlv102 button:not(.on){color:#e8f1ee!important;-webkit-text-fill-color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body .kgu{color:#b9d2cf!important;-webkit-text-fill-color:#b9d2cf!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body .wsc{color:#ff9a82!important;-webkit-text-fill-color:#ff9a82!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #calPanel .ctr.dl24{color:#ff9a82!important;-webkit-text-fill-color:#ff9a82!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #calPanel :is(.small.muted,.sec0,.dsh,h3){color:#a9c8c5!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #progPanel :is(div,section):has(>dl){background:#1f3535!important;border-color:#365555!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #main .ex .sets .set.one:not(.on){color:#7fd3d3!important;-webkit-text-fill-color:#7fd3d3!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body .plY .iconbtn{color:#10201f!important;-webkit-text-fill-color:#10201f!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #sheetSet .pin.i77top{background:#10302f!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #main .blk.pale123:not(.bblk) .set:not(.on):not(.one){color:#e8f1ee!important;-webkit-text-fill-color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #main .blk.pale123:not(.bblk) .prd{color:#e8f1ee!important;-webkit-text-fill-color:#e8f1ee!important}
+@media (prefers-color-scheme:dark){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body :is(.wk,.wk b,.wk span){color:#10201f!important;-webkit-text-fill-color:#10201f!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body .ex .mre105{color:#e8f1ee!important;-webkit-text-fill-color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body .sec0{color:#a9c8c5!important;-webkit-text-fill-color:#a9c8c5!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body .rhlv102 button:not(.on){color:#e8f1ee!important;-webkit-text-fill-color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body .kgu{color:#b9d2cf!important;-webkit-text-fill-color:#b9d2cf!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body .wsc{color:#ff9a82!important;-webkit-text-fill-color:#ff9a82!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #calPanel .ctr.dl24{color:#ff9a82!important;-webkit-text-fill-color:#ff9a82!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #calPanel :is(.small.muted,.sec0,.dsh,h3){color:#a9c8c5!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #progPanel :is(div,section):has(>dl){background:#1f3535!important;border-color:#365555!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #main .ex .sets .set.one:not(.on){color:#7fd3d3!important;-webkit-text-fill-color:#7fd3d3!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body .plY .iconbtn{color:#10201f!important;-webkit-text-fill-color:#10201f!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #sheetSet .pin.i77top{background:#10302f!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #main .blk.pale123:not(.bblk) .set:not(.on):not(.one){color:#e8f1ee!important;-webkit-text-fill-color:#e8f1ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #main .blk.pale123:not(.bblk) .prd{color:#e8f1ee!important;-webkit-text-fill-color:#e8f1ee!important}
+}
+@media (prefers-color-scheme:light){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="dark"]) body{--muted:#45686a!important}}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme="light"] body{--muted:#45686a!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="dark"]) body #main .ex :is(span.muted,.sfd span,.kgl,.wup,.kgu,.kgu2,.nms101){color:#3f5f61!important;-webkit-text-fill-color:#3f5f61!important}
+@media (prefers-color-scheme:dark){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body #main .ex :is(span.muted,.sfd span,.kgl,.wup,.kgu,.kgu2,.nms101){color:#b9d2cf!important;-webkit-text-fill-color:#b9d2cf!important}}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wrap>.pin .brand{margin-right:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(#inj77,#sheetSet) .pin.i77top .bt2 .sub{top:-1px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(#inj77,#sheetSet) .pin.i77top .brand{margin-bottom:-6px!important}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
 <div class="side"><div class="mi">
-      <button class="iconbtn" id="btnProg" aria-label="Progress charts" title="Progress">📈</button>
-            <button class="iconbtn" id="btnSet" aria-label="Settings" title="Settings">⚙</button></div>
+      <button class="iconbtn" id="btnProg" aria-label="Progress charts" title="Progress"><svg class="ic123" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 5-7"/></svg></button>
+            <button class="iconbtn" id="btnSet" aria-label="Settings" title="Settings"><svg class="ic123" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
       <div class="mt"><span id="mastW"></span></div></div>
   </div>
   <header class="top">
@@ -1935,6 +2031,11 @@ function exCard(ex,wi,painNow){
    else if(box){let lk=null,lw='';for(let q=wi-1;q>=0;q--){const v=S.kg[q+'|'+ex.id];if(v){lk=v;lw=PLAN.weeks[q].label;break}}
     h+=`<div class="kgr">${lk?`<span class="lastk" title="${esc(lw)}">Last ${esc(lk)}${/^[\d.,]+$/.test(String(lk).trim())?' kg':''}</span>`:''}<input class="kg" inputmode="decimal" placeholder="${bwl0?esc(lab0):(((!sw||swl)&&/^\d/.test(kt))?esc(kt.replace(' kg','')):'kg')}" value="${esc(kv)}" aria-label="Weight used"></div>`}}
   h+=`</div>`;
+  try{if(!sw&&!ov&&wi>0&&ex.w&&ex.w[wi]&&ex.w[wi-1]){const pk=ex.w[wi].kg,lk0=ex.w[wi-1].kg;
+    if(typeof pk==='number'&&typeof lk0==='number'){const pkey=(wi-1)+'|'+ex.id,pn=nSets(ex,wi-1),pd=S.done[pkey]||[];
+     if(pn>0&&pd.slice(0,pn).filter(Boolean).length===pn){const lg=parseFloat(String(S.kg[pkey]||'').replace(',','.'));const last=isNaN(lg)?lk0:lg;const cur=parseFloat(String(S.kg[key]||'').replace(',','.'));
+      if(pk>last&&!(cur>=pk))h+=`<div class="upr"><b>↑ Time to go up</b> · every set done at ${last} kg last time, now ${pk} kg</div>`;
+      else if(pk<=last&&String(ex.w[wi].s)!==String(ex.w[wi-1].s))h+=`<div class="upr"><b>↑ Add reps</b> · every set done last time, now ${esc(String(ex.w[wi].s))}</div>`}}}}catch(e){}
   if(isTest){const ti=((PLAN.tjt&&PLAN.tjt.tests)||[0,3]).indexOf(wi);const f='t'+(ti<0?1:ti+1);h+=`<div class="tjt"><label>Reps in 2 min<br><input type="number" inputmode="numeric" data-tjt="${f}" value="${esc(S.tjt[f])}"></label>`+(tjtBase(wi)!=null?`<div><div class="emom">${tjtBase(wi)}</div><div class="small muted">reps / min this week</div></div>`:'')+`</div>`}
   if(isTjt){const hd=/(\d+)\s*cm/.exec(nm.std||nm.title+' '+(nm.std||''));let ph=(/(\d+)\s*cm/.exec(ex.name)||[])[1]||'cm';for(let q=wi-1;q>=0;q--){const pv=S.th[q+'|'+ex.id];if(pv){ph=pv;break}}
     h+=boxHtml(ex,wi,key)}
@@ -2626,7 +2727,8 @@ function safetyCard(){
   try{loadCal();const used=Object.keys(CAL.days).length||PORDER.some(id=>{if(id==='protocol')return false;const x=getState(id);return Object.keys(x.days||{}).length||Object.keys(x.hist||{}).length});if(!used)return '';
     const d=lastSafeDays();if(d!=null&&d<7)return '';
     let sn=null;try{sn=localStorage.getItem('trn.bkSnooze')}catch(e){}if(sn&&sn>localToday())return '';
-    return `<div class="banner bkb" id="safeB">${d==null?'Your log has never been backed up or sent to the sheet.':'No backup or sheet sync for '+d+' days.'}<div class="mrow">${G.syncUrl?'<button id="safeSend" style="flex:1.4">Send to sheet now</button>':'<button id="safeSet" style="flex:1.4">Back up now</button>'}<button id="safeLater">Later</button></div></div>`}catch(e){return ''}}
+    const big=d!=null&&d>30;
+    return `<div class="banner bkb${big?'':' bk123'}" id="safeB"><span class="bt123">${d==null?'No backup yet':'No backup for '+d+' days'}</span><div class="mrow">${G.syncUrl?'<button id="safeSend">Send to sheet</button>':'<button id="safeSet">Back up</button>'}<button id="safeLater">Later</button></div></div>`}catch(e){return ''}}
 function safetyWire(){
   const a=document.getElementById('safeSend');if(a)a.onclick=async()=>{a.textContent='Sending...';await syncNow(true);renderHome()};
   const b=document.getElementById('safeSet');if(b)b.onclick=()=>$('btnSet').click();
@@ -3264,7 +3366,7 @@ renderMain=function(){_rm21();
 /*V21 automatic warm-up sets*/
 function warmupLines(){const wi=S.week;document.querySelectorAll('#main .ex[data-k]').forEach(card=>{const key=card.dataset.k,id=key.split('|').slice(1).join('|');
   let it=null;PLAN.sessions.forEach(s=>s.items.forEach(x=>{if(x.id===id)it=x}));if(!it||it.t!=='ex'||!hasKg(it))return;
-  const nm=(S.swap&&S.swap[key])?S.swap[key].name:it.name;if(!BARISH.test(nm))return;
+  const nm=(S.swap&&S.swap[key])?S.swap[key].name:it.name;if(!BARISH.test(nm)||/dumbbell|\bDB\b|bulgarian|rear-foot/i.test(nm))return;
   let kg=parseFloat(String(S.kg[key]||'').replace(',','.'));if(!(kg>0)){const k0=it.w[wi]&&it.w[wi].kg;kg=typeof k0==='number'?k0:0}
   if(!(kg>=40))return;const bar=barKg();const r=x=>Math.max(bar,Math.round(x/2.5)*2.5);
   const txt=`${bar} kg × 10 · ${r(kg*.5)} kg × 5 · ${r(kg*.7)} kg × 3 · ${r(kg*.85)} kg × 1`;
@@ -3502,7 +3604,7 @@ function injSel(){return (PROF&&Array.isArray(PROF.inj)?PROF.inj:[]).filter(k=>I
 const INJS=k=>k==='knee'?'Knee':INJD[k].n;
 function INJN(){const a=injSel();return !a.length?'Knee':a.length===1?INJS(a[0]):a.length===2?INJS(a[0])+' / '+INJS(a[1]):'Injury'}
 const INJP={
- knee:{d:['Single-Leg Box Squat','Slow Step-Down — forward reach','Short Foot — arch doming','Terminal Knee Extension — band','Knee-to-Wall Ankle Mobilisation'],r:[['Spanish Squat — isometric hold','Isometric Hip Abduction — ball on wall','Banded Pogo Jumps — forefoot'],['Single-Leg Pallof Press','Pole-Band Knee Extension','Banded Tibial Rotation'],['Loaded Single-Leg Reach & Drag','Knee Extension Isometric — seated hold','Couch Stretch'],['Lateral Band Walk','Seated Leg Curl']]},
+ knee:{d:['Single-Leg Box Squat','Slow Step-Down — forward reach','Short Foot — arch doming','Terminal Knee Extension — band','Knee-to-Wall Ankle Mobilisation'],r:[['Spanish Squat — isometric hold','Isometric Hip Abduction — ball on wall','Banded Pogo Jumps — forefoot'],['Single-Leg Pallof Press','Pole-Band Knee Extension','Banded Tibial Rotation'],['Loaded Single-Leg Reach & Drag','Knee Extension Isometric — seated hold','Couch Stretch'],['Lateral Band Walk','Lying Leg Curl — light']]},
  shoulder:{d:['Band External Rotation','Scapular Wall Slide'],r:[['Band Pull-Apart','Thoracic Extension over Roller'],['Prone Y-T Raise','Band Pull-Apart']]},
  back:{d:['Cat–Camel','Bird Dog'],r:[['Dead Bug','Side Plank'],['Glute Bridge','Couch Stretch']]},
  ankle:{d:['Banded Ankle Mobilisation','Single-Leg Balance — eyes open'],r:[['Calf Raise — slow','Tibialis Raise — wall'],['Loaded Single-Leg Reach & Drag','Ankle Alphabet']]},
@@ -4238,7 +4340,7 @@ function sugYear(y){
 // ---- v40: injury work at the START and END of every session, lower volume on the loading exercises
 try{
 INJD.knee.ex.push(['Pole-Band Knee Extension','3×12','reps/side','band','Isolation','REHAB · Quad & knee control','Band anchored to a pole at knee height, loop behind the knee. Start with the knee slightly bent, straighten the leg fully against the band, squeeze the quad 2 s, return in 3 s. Pain under 3/10.']);
-const INJF={kcomp:["Mini Squat — to 30°","Touch-Down Single-Leg Squat — 4 in box","Single-Leg Bridge — 10 s hold","Lacrosse Ball — outer quad release","Squat to Box — 60°, narrow stance"],itb:["Side-Lying Leg Lift","Clamshell — band","Lateral Band Walk","Lateral Thigh Foam Roll","Single-Leg RDL — dumbbell"],lathip:["Band Wall Sit — knees out","Single-Leg Lateral Wall Press","Squat Stance Hold — belt on knees","Lateral Band Walk","Squat — knees out against band"],hipflex:["Half-Kneeling Hip Flexor Stretch","Isometric Hip Flexion — band","Prone Leg Lift — knee bent","Bracing Practice — 10 s holds","Marching Resisted Bridge"],hipimp:["Hip Airplane — assisted","Glute Bridge — 5 s squeeze","Kettlebell Weight Shift — hip","Band Hip Joint Mobilisation","Hip Hinge Squat — pain-free depth"],wrist:['Wrist Extension — dumbbell','Wrist Flexion — dumbbell','Hammer Pronation–Supination','Prayer Stretch Hold'],elbow:['Isometric Wrist Extension','Eccentric Wrist Extension — dumbbell','Tyler Twist — flex bar','Forearm Extensor Stretch'],groin:['Adductor Squeeze — ball','Copenhagen Plank — short lever','Side-Lying Hip Adduction','Adductor Rock-Back'],hamstring:['Isometric Heel-Dig Bridge','Hamstring Bridge Walkout','Slider Hamstring Curl','Hamstring Floss — strap'],neck:['Chin Tuck','Deep Neck Flexor Lift','Levator Scapulae Stretch','Wall Angel'],knee:['Pole-Band Knee Extension','Spanish Squat — isometric hold','Lateral Band Walk','Short Foot — arch doming','Single-Leg Stance — band press-out','Seated Leg Curl','Banded Tibial Rotation','Couch Stretch'],
+const INJF={kcomp:["Mini Squat — to 30°","Touch-Down Single-Leg Squat — 4 in box","Single-Leg Bridge — 10 s hold","Lacrosse Ball — outer quad release","Squat to Box — 60°, narrow stance"],itb:["Side-Lying Leg Lift","Clamshell — band","Lateral Band Walk","Lateral Thigh Foam Roll","Single-Leg RDL — dumbbell"],lathip:["Band Wall Sit — knees out","Single-Leg Lateral Wall Press","Squat Stance Hold — belt on knees","Lateral Band Walk","Squat — knees out against band"],hipflex:["Half-Kneeling Hip Flexor Stretch","Isometric Hip Flexion — band","Prone Leg Lift — knee bent","Bracing Practice — 10 s holds","Marching Resisted Bridge"],hipimp:["Hip Airplane — assisted","Glute Bridge — 5 s squeeze","Kettlebell Weight Shift — hip","Band Hip Joint Mobilisation","Hip Hinge Squat — pain-free depth"],wrist:['Wrist Extension — dumbbell','Wrist Flexion — dumbbell','Hammer Pronation–Supination','Prayer Stretch Hold'],elbow:['Isometric Wrist Extension','Eccentric Wrist Extension — dumbbell','Tyler Twist — flex bar','Forearm Extensor Stretch'],groin:['Adductor Squeeze — ball','Copenhagen Plank — short lever','Side-Lying Hip Adduction','Adductor Rock-Back'],hamstring:['Isometric Heel-Dig Bridge','Hamstring Bridge Walkout','Slider Hamstring Curl','Hamstring Floss — strap'],neck:['Chin Tuck','Deep Neck Flexor Lift','Levator Scapulae Stretch','Wall Angel'],knee:['Pole-Band Knee Extension','Spanish Squat — isometric hold','Lateral Band Walk','Short Foot — arch doming','Single-Leg Stance — band press-out','Lying Leg Curl — light','Banded Tibial Rotation','Couch Stretch'],
  shoulder:['Band Pull-Apart','Band External Rotation','Scapular Wall Slide','Prone Y-T Raise'],
  back:['Dead Bug','Side Plank','Bird Dog','Cat–Camel'],
  ankle:['Tibialis Raise — wall','Single-Leg Balance — eyes open','Banded Ankle Mobilisation','Calf Raise — slow'],
@@ -4446,7 +4548,7 @@ INJD.knee.ex.push(
  ['Heel-Elevated Squat — 3 s tempo','3×10','reps','BW','Bilateral Lower','REHAB · Patellar tendon load','Heels on a 2–3 cm plate or board, feet shoulder width. Sit down for 3 s, knees over the 2nd toes, arches up, stand up smoothly. Pain under 3/10.'],
  ['Slider Reverse Lunge — controlled','2×10','reps/side','BW','Unilateral Lower','REHAB · Quad & knee control','Front foot flat, back foot on a slider or towel. Slide back for 3 s, keep the front knee over the 2nd toe, drive back up through the front heel. Hold a rail if needed.'],
  ['Single-Leg RDL — bodyweight','2×10','reps/side','BW','Lower Hinge','REHAB · Hamstrings & balance','Soft standing knee, hinge at the hips with the free leg reaching back, flat back, hips level. Return by squeezing the glute. Weaker leg first.'],
- ['Seated Leg Curl','2×10','reps','find','Lower Hinge','REHAB · Hamstrings (knee support)','Seated leg-curl machine: pad just above the heels, hips pinned back, curl in 2 s, pause 1 s, lower for 3 s. Light enough that the knee stays quiet.']);
+ ['Lying Leg Curl — light','2×10','reps · both legs',20,'Lower Hinge','REHAB · Hamstrings (knee support)','Lying leg-curl machine: pad just above the heels, hips down, curl in 2 s, pause 1 s, lower for 3 s. Light enough that the knee stays quiet.']);
 INJD.knee.ex.push(
  ['Banded Pogo Jumps — forefoot','3×15','reps','band','Plyometric','REHAB · Calf & landing control','Elastic anchored high (rack or pull-up bar) and held in both hands so it takes some of your body weight. Small, fast hops on the balls of the feet, heels never touch the floor, knees soft over the 2nd toes, arches up, quiet landings. 15 hops per set. Pain under 3/10.','banded assisted pogo jumps landing'],
  ['Couch Stretch','2×45','s/side','','Mobility','REHAB · Quad & hip flexor length','Back knee on a pad against a wall or sofa, foot up behind you. Tuck the tailbone, squeeze the glute of the back leg and lean up tall until the front of the thigh stretches. Breathe, no pain in the knee.','couch stretch'],
@@ -4456,7 +4558,7 @@ INJD.knee.ex.push(
  ['Knee-to-Wall Ankle Mobilisation','2×12','reps/side','BW','Mobility','REHAB · Ankle dorsiflexion','Foot a hand-width from a wall, heel down. Drive the knee over the 2nd toe to touch the wall, arch up. Step the foot back as it gets easy. Add a band pulling the ankle back for more.','knee to wall ankle dorsiflexion mobilisation'],
  ['Banded Ankle Mobilisation','2×10','reps/side','band','Mobility','REHAB · Ankle mobility','Band pulling the ankle back, knee glides over the toes, heel down.']);
 const PNM='Single-Leg Stance — band press-out';
-const KB=si=>{const R=['Spanish Squat — isometric hold','Terminal Knee Extension — band','Short Foot — arch doming','Heel-Elevated Squat — 3 s tempo','Lateral Band Walk','Slider Reverse Lunge — controlled','Pole-Band Knee Extension','Single-Leg Kettlebell Orbit','Seated Leg Curl','Single-Leg RDL — bodyweight','Wall Sit — isometric hold',PNM,'Single-Leg Balance — soft knee','Step-Up — fast knee drive','Banded Pogo Jumps — forefoot','Isometric Hip Abduction — ball on wall','Knee Extension Isometric — seated hold','Banded Tibial Rotation','Knee-to-Wall Ankle Mobilisation','Couch Stretch'];const o=(si*3)%R.length;return [si%2?'Single-Leg Box Squat — sandbag 10 kg':'Single-Leg Box Squat','Eccentric Step-Down — forward reach'].concat([0,1,2].map(k=>R[(o+k)%R.length]))};
+const KB=si=>{const R=['Spanish Squat — isometric hold','Terminal Knee Extension — band','Short Foot — arch doming','Heel-Elevated Squat — 3 s tempo','Lateral Band Walk','Slider Reverse Lunge — controlled','Pole-Band Knee Extension','Single-Leg Kettlebell Orbit','Lying Leg Curl — light','Single-Leg RDL — bodyweight','Wall Sit — isometric hold',PNM,'Single-Leg Balance — soft knee','Step-Up — fast knee drive','Banded Pogo Jumps — forefoot','Isometric Hip Abduction — ball on wall','Knee Extension Isometric — seated hold','Banded Tibial Rotation','Knee-to-Wall Ankle Mobilisation','Couch Stretch'];const o=(si*3)%R.length;return [si%2?'Single-Leg Box Squat — sandbag 10 kg':'Single-Leg Box Squat','Eccentric Step-Down — forward reach'].concat([0,1,2].map(k=>R[(o+k)%R.length]))};
 // merge Ankle + Achilles into one injury type
 try{
 const AK=INJD.achilles;if(AK&&INJD.ankle){AK.ex.forEach(e=>{if(!INJD.ankle.ex.some(x=>x[0]===e[0]))INJD.ankle.ex.push(e)});INJD.ankle.n='Ankle & Achilles';INJP.ankle={d:['Banded Ankle Mobilisation','Isometric Calf Hold'],r:[['Slow Calf Raise — 3 s down','Tibialis Raise — wall'],['Single-Leg Balance — eyes open','Ankle Alphabet'],['Soleus Raise — bent knee','Calf Stretch — wall']]}}
@@ -4789,7 +4891,7 @@ try{
  try{const P=PROGS.athletic;P.sessions.forEach(s=>s.items.forEach(x=>{if(x.name==='Landmine Y-Raise'&&x.unit==='RIR 2')x.unit='RIR 2 · one arm at a time, each side'}))}catch(e){}
  const EACH=/^(Scotty Bob|Mr\. Spectacular|Renegade Man Maker|Dumbbell Crawl|Renegade Row|Dumbbell Lateral Raise)\b/i,
   ONE=/^(Standing Single-Arm Dumbbell Press|One-Arm Dumbbell Snatch|Single Arm DB Row|Suitcase Carry|Single Leg RDL|Single-Leg Reach|One Arm Dumbbell Overhead Press|Dumbbell Pass Through|Kneeling Slasher|Side-Lying External Rotation)\b/i,
-  TOT=/^(Incline Dumbbell Press|Farmer Carry)\b/i;
+  TOT=/^(Incline Dumbbell Press|Farmer Carry|Dumbbell Bench Press|Dumbbell Floor Press|Reverse Lunge — slow, dumbbells|Bulgarian Split Squat|Rear-Foot-Elevated Split Squat|Bent-Knee Calf Raise)/i;
  const _ec75=exCard;exCard=function(ex,wi){let h=_ec75.apply(this,arguments);
   try{if(!['athletic','strength','ski','ski8'].includes(PLAN.id))return h;const nm=String(ex.name||'');let lab='';
    if(EACH.test(nm))lab='kg in each hand';else if(/^Kneeling Slasher/i.test(nm))lab='kg one weight, held with both hands';else if(ONE.test(nm))lab='kg one dumbbell, one hand';
@@ -5480,7 +5582,7 @@ try{let _lc160=null,_lk160='';const _li160=libItems;
   ['Push-up','Plank','Side plank','Dead bug','Hollow body hold','Glute bridge','Hip thrust','Goblet squat','Romanian deadlift','Calf raise','Tibialis raise','Pull-up','Chin-up','Dumbbell row','Farmer carry','Foam roll'].forEach(t=>{if(!seen[t]){seen[t]=1;out.push(t)}});
   return out.sort((a,b)=>a.localeCompare(b))};
 }catch(e){console.error('v160',e)}
-const _bx=()=>{try{document.querySelectorAll('#main .blk').forEach(b=>{const h=b.querySelector(':scope>.sec');if(!h)return;const c=getComputedStyle(h).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'){b.style.setProperty('--bcx',c);const m=c.match(/\d+(\.\d+)?/g)||[];const al=m[3]==null?1:+m[3];const f=v=>v*al+255*(1-al);const L=(0.299*f(+m[0])+0.587*f(+m[1])+0.114*f(+m[2]))/255;b.style.setProperty('--bct',L>0.62?'#173a3c':'#fff')}else{b.style.setProperty('--bct','#173a3c')}})}catch(e){}};
+const _bx=()=>{try{document.querySelectorAll('#main .blk').forEach(b=>{const h=b.querySelector(':scope>.sec');if(!h)return;const c=getComputedStyle(h).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'){b.style.setProperty('--bcx',c);const m=c.match(/\d+(\.\d+)?/g)||[];const al=m[3]==null?1:+m[3];const f=v=>v*al+255*(1-al);const L=(0.299*f(+m[0])+0.587*f(+m[1])+0.114*f(+m[2]))/255;b.style.setProperty('--bct',L>0.62?'#173a3c':'#fff');b.classList.toggle('pale123',L>0.72||(document.documentElement.dataset.theme==='dark'&&L<0.35))}else{b.style.setProperty('--bct','#173a3c')}})}catch(e){}};
 try{const _ra=renderAll;renderAll=function(){const r=_ra.apply(this,arguments);_bx();return r};_bx()}catch(e){}
 
 // ---- V164: two gyms (full / work) with a one-tap switch
@@ -5499,7 +5601,7 @@ try{
   [/^Barbell Hip Thrust/i,'Smith Machine Hip Thrust',{f:.9,u:SM}],
   [/^Trap Bar Jump/i,'Box Jump',{kg:'BW',u:''}],
   [/^Hang Power Clean/i,'Kettlebell Swing — hip snap',{kg:24,u:KB}],
-  [/^Landmine T-Bar Row/i,'Chest-Supported Dumbbell Row',{kg:22,u:DB}],
+  [/^Landmine T-Bar Row/i,'Single Arm DB Row — Unsupported',{kg:26,u:D1,sd:1}],
   [/^Single-Arm Landmine Row/i,'Single Arm DB Row — Unsupported',{kg:26,u:D1}],
   [/^(Standing|Split-Stance) Landmine Press/i,'Standing Single-Arm Dumbbell Press — leg drive',{kg:20,u:D1}],
   [/^Landmine Rotation/i,'Kettlebell Russian Twist',{kg:12,u:KB}],
@@ -5517,10 +5619,20 @@ try{
   [/^Heavy Cable Crunch/i,'Dumbbell Crunch — on the bench',{kg:12,u:'kg one dumbbell held on the chest, both hands'}],
   [/^High-to-Low Cable Fly/i,'Incline Dumbbell Fly',{kg:10,u:DB}],
   [/^One-Arm Cable Lat Raise/i,'One-Arm Dumbbell Lateral Raise',{kg:6,u:D1}],
-  [/^Seated Cable Row/i,'Chest-Supported Dumbbell Row — incline bench',{kg:20,u:DB}],
+  [/^Seated Cable Row/i,'Single Arm DB Row — Unsupported',{kg:24,u:D1,sd:1}],
   [/^Single-Arm Cable Press/i,'Single-Arm Dumbbell Press — staggered stance',{kg:16,u:D1}],
   [/^Standing Single-Leg Curl/i,'Banded Standing Single-Leg Curl',{kg:'band',u:'reps/leg · medium band anchored low'}],
-  [/^Face Pulls?$/i,'Banded Face Pull',{kg:'band',u:'reps · light-medium band, anchored at head height'}],
+  [/^Sandbag Shouldering/i,'Kettlebell Clean — alternating',{kg:20,u:KB}],
+  [/^Sandbag Burpee/i,'Dumbbell Burpee',{kg:10,u:DB}],
+  [/^Sandbag Get-Up & Run/i,'Kettlebell Get-Up & Run',{kg:16,u:KB}],
+  [/^Sandbag Getup/i,'Kettlebell Get-Up',{kg:16,u:KB}],
+  [/^Sandbag Toss/i,'Kettlebell Swing into Broad Jump',{kg:20,u:KB}],
+  [/^Med Ball Rotational Scoop/i,'Banded Rotational Chop — fast',{kg:'band',u:'reps/side · medium band, explosive'}],
+  [/^Med Ball Rotational Shot/i,'Banded Rotational Punch — fast',{kg:'band',u:'reps/side · medium band, explosive'}],
+  [/^Med Ball Chest Pass/i,'Explosive Push-Up — hands on the bench',{kg:'BW',u:'reps · bodyweight'}],
+  [/^Medicine Ball Dead Bug/i,'Dumbbell Dead Bug',{kg:6,u:'kg one dumbbell, held with both hands'}],
+  [/^Pallof Press/i,'Banded Pallof Press',{kg:'band',u:'reps/side · medium band at chest height'}],
+  [/^Face Pulls?( —|$)/i,'Banded Face Pull',{kg:'band',u:'reps · light-medium band, anchored at head height'}],
   [/^Lying Leg Curl — single leg/i,'Banded Single-Leg Curl — lying',{kg:'band',u:'reps/leg · heavy band anchored to the Smith base'}],
   [/^Lying Leg Curl/i,'Dumbbell Leg Curl — lying on the bench',{kg:12,u:'kg one dumbbell held between the feet'}],
   [/^Standing Calf Raise/i,'Smith Machine Calf Raise',{kg:60,u:SM}],
@@ -5538,7 +5650,7 @@ try{
    return Object.assign({},ex,{name:n2,_orig:nm,_txt:1,video:YT(n2)})}
   const o=m[2];const w=ex.w.map(c=>{if(!c)return c;let kg=c.kg;
    if(o.kg!=null)kg=o.kg;else if(typeof kg==='number')kg=Math.max(o.st?4:10,rnd(kg*o.f,o.st||2.5));else if(/^\d+(\.\d+)?$/.test(String(kg)))kg=Math.max(o.st?4:10,rnd(parseFloat(kg)*o.f,o.st||2.5));
-   try{const G=window.__gymApi;if(G&&typeof kg==='number'){const mx=o.u===DB||o.u===D1?G.max(GYM,'dumbbells'):o.u===KB?G.max(GYM,'kettlebells'):0;if(mx>0&&kg>mx)kg=mx}}catch(e){}return Object.assign({},c,{kg})});
+   try{const G=window.__gymApi;if(G&&typeof kg==='number'){const mx=o.u===DB||o.u===D1?G.max(GYM,'dumbbells'):o.u===KB?G.max(GYM,'kettlebells'):0;if(mx>0&&kg>mx)kg=mx}}catch(e){}return Object.assign({},c,{kg},o.sd&&c.s&&!/side|leg/.test(c.s)?{s:c.s+'/side'}:{})});
   let nt='';try{const li=libItems().find(z=>parseName(z.name).title===m[1]||z.name===m[1]);if(li)nt=li.note||''}catch(e){}
   return Object.assign({},ex,{name:m[1],unit:o.u||ex.unit,w,_orig:nm,note:nt,video:YT(m[1])})}catch(e){return null}};
  const _ecg=exCard;exCard=function(ex,wi){const sub=window.__gymSub(ex,wi);if(!sub)return _ecg.apply(this,arguments);if(sub._noteOnly){const a2=Array.prototype.slice.call(arguments);a2[0]=sub;return _ecg.apply(this,a2)}
@@ -6734,7 +6846,7 @@ const RP=[
  ['rhpfp','Knee · Patellofemoral Pain','PFP','#b8456a','knee','Squat University order: free up the ankle and hip, wake up and stabilise the hips, then load the knee with squats and single-leg work. Hip plus quad work at high volume, as often as tolerated (APTA guideline).',[
   ['Mobility & release (9 min)',['Knee-to-Wall Ankle Mobilisation','Banded Ankle Mobilisation','Quad & Hip Flexor Foam Roll','Assisted Hip Airplane — mobility','Couch Stretch']],
   ['Hip & quad activation (12 min)',['Terminal Knee Extension — band','Isometric Hip Abduction — ball on wall','Lateral Band Walk','Side Plank Clamshell','Single-Leg Bridge — knee to chest']],
-  ['Strength (18 min)',['Wall Sit — isometric hold','Step-Up — fast knee drive','Split Squat — front foot elevated','Slider Reverse Lunge — controlled','Slider Hamstring Curl — eccentric','Seated Leg Curl']],
+  ['Strength (18 min)',['Wall Sit — isometric hold','Step-Up — fast knee drive','Split Squat — front foot elevated','Slider Reverse Lunge — controlled','Slider Hamstring Curl — eccentric','Lying Leg Curl — light']],
   ['Integration & control (14 min)',['Goblet Squat — pain-free depth','Single-Leg Box Squat','Slow Step-Down — lateral','Single-Leg Squat Reach','Hip Airplane — control','Single-Leg RDL — dumbbell']]]],
  ['rhsh','Shoulder','SHO','#c9604a','shoulder','Squat University order: find what provokes it, calm it with the rotator cuff and shoulder-blade work, then load it again with banded and slow pressing. Pain under 3/10.',[
   ['Cuff and blade (10 min)',['Band External Rotation','Side-Lying External Rotation — roller','Scapular Wall Slide','Band Pull-Apart']],
@@ -6801,7 +6913,7 @@ rhval:[['Foot & ankle (8 min)',['Short Foot — arch doming','Knee-to-Wall Ankle
  ['Control under load (18 min)',['Eccentric Step-Down — forward reach','Single-Leg Box Squat','Slider Reverse Lunge — controlled','Goblet Squat — pain-free depth','Single-Leg Squat Reach','Single-Leg Balance — soft knee','Single-Leg Stance — band press-out']]],
 rhpfp:[['Mobility & release (9 min)',['Knee-to-Wall Ankle Mobilisation','Banded Ankle Mobilisation','Quad & Hip Flexor Foam Roll','Assisted Hip Airplane — mobility','Couch Stretch']],
  ['Hip & quad activation (12 min)',['Terminal Knee Extension — band','Isometric Hip Abduction — ball on wall','Lateral Band Walk','Side Plank Clamshell','Single-Leg Bridge — knee to chest']],
- ['Strength (18 min)',['Wall Sit — isometric hold','Step-Up — fast knee drive','Split Squat — front foot elevated','Slider Reverse Lunge — controlled','Slider Hamstring Curl — eccentric','Seated Leg Curl']],
+ ['Strength (18 min)',['Wall Sit — isometric hold','Step-Up — fast knee drive','Split Squat — front foot elevated','Slider Reverse Lunge — controlled','Slider Hamstring Curl — eccentric','Lying Leg Curl — light']],
  ['Loaded integration (14 min)',['Goblet Squat — pain-free depth','Single-Leg Box Squat','Slow Step-Down — lateral','Single-Leg Squat Reach','Hip Airplane — control','Single-Leg RDL — dumbbell']]],
 rhcmp:[['Soft tissue & mobility (6 min)',['Lacrosse Ball — outer quad release','Quad & Hip Flexor Foam Roll','Knee-to-Wall Ankle Mobilisation']],
  ['Shallow strength (14 min)',['Mini Squat — to 30°','Squat to Box — 60°, narrow stance','Terminal Knee Extension — band','Single-Leg Bridge — 10 s hold','Single-Leg Bridge — knee to chest']],
@@ -7260,7 +7372,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v122</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v123</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7410,11 +7522,12 @@ function xrec(){try{if(!PLAN||!PLAN.id)return;const o=xload();o.k=o.k||{};o.n=o.
  xrecFrom(o,PLAN.id,PLAN.short||PLAN.name,PLAN,S,null);xsv(o)}catch(e){}}
 try{const _sv90=save;save=function(){try{xrec()}catch(e){}return _sv90.apply(this,arguments)}}catch(e){console.error('x90',e)}
 sugKg=function(ex,wi){const pl=ex.w[wi]&&ex.w[wi].kg;if(typeof pl!=='number')return null;
- let base=pl,why=[],set=false;
+ let base=pl,why=[],set=false,lastLg=0;
  for(let q=wi-1;q>=0;q--){const lg=parseFloat(String(S.kg[q+'|'+ex.id]||'').replace(',','.')),pq=ex.w[q]&&ex.w[q].kg;
-  if(lg>0&&typeof pq==='number'&&pq>0){base=pl*(lg/pq);set=true;if(Math.abs(lg/pq-1)>0.01)why.push('from your '+PLAN.weeks[q].label+' '+lg+' kg');
+  if(lg>0&&typeof pq==='number'&&pq>0){base=pl*(lg/pq);set=true;lastLg=lg;if(Math.abs(lg/pq-1)>0.01)why.push('from your '+PLAN.weeks[q].label+' '+lg+' kg');
    const nq=nSets(ex,q),c=(S.done[q+'|'+ex.id]||[]).slice(0,nq).filter(Boolean).length;
-   if(nq>0&&c>=nq&&pl>=pq*0.99){const inc=lg<20?1:2.5;if(lg+inc>base){base=lg+inc;why.length=0;why.push('all sets done at '+lg+' kg in '+PLAN.weeks[q].label+' · +'+inc+' kg')}}
+   const r1=v=>+((/×(\d+)/.exec(String(v&&v.s||''))||[])[1]||0),moreReps=Math.abs(pl-pq)<0.01&&r1(ex.w[wi])>r1(ex.w[q]);
+   if(nq>0&&c>=nq&&pl>=pq*0.99&&!moreReps){const inc=lg<20?1:2.5;if(lg+inc>base){base=lg+inc;why.length=0;why.push('all sets done at '+lg+' kg in '+PLAN.weeks[q].label+' · +'+inc+' kg')}}
    else if(c>0&&c<nq){const b2=lg*0.95;if(b2<base){base=b2;why.length=0;why.push('missed sets at '+lg+' kg in '+PLAN.weeks[q].label+' · −5%')}}
    break}}
  if(!set){const x=xload().n&&xload().n[xnorm(ex.name)];if(x&&x.p!==PLAN.id&&x.kg>0&&x.kg/pl>=0.6&&x.kg/pl<=1.5){base=x.kg;why.push('last '+x.kg+' kg in '+x.pn)}}
@@ -7422,7 +7535,10 @@ sugKg=function(ex,wi){const pl=ex.w[wi]&&ex.w[wi].kg;if(typeof pl!=='number')ret
  if(g!=null){if(g>=43){f=.8;gl='−20% after '+g+' days off · retest'}else if(g>=22){f=.88;gl='−12% after '+g+' days off'}else if(g>=10){f=.95;gl='−5% after '+g+' days off'}}
  if(readyToday()==='low'){f*=0.95;gl=gl?gl+' · low readiness −5%':'low readiness today −5%'}
  if(gl)why.push(gl);
- const v=Math.round(base*f*2)/2;if(why.length===0)return null;if(Math.abs(v-pl)<.25&&!gl&&!set)return null;
+ const nm=String(ex.name||''),pair=/^(Incline Dumbbell Press|Farmer Carry|Dumbbell Bench Press|Dumbbell Floor Press|Reverse Lunge|Bulgarian Split Squat|Rear-Foot-Elevated)/i.test(nm)&&!/each hand/i.test(ex.unit||''),single=/dumbbell|\bDB\b|suitcase|single leg rdl|goblet|lateral raise|get-up|kettlebell/i.test(nm)&&!/cable|smith/i.test(nm);
+ const st=pair?4:single?2:BARISH.test(nm)?2.5:.5;let v=Math.round(base*f/st)*st;
+ if(!gl&&lastLg&&base>lastLg&&v<=lastLg)return null;
+ if(why.length===0)return null;if(Math.abs(v-pl)<.25&&!gl)return null;
  return {v,why:why.join(' · ')}};
 
 /* v92 preview: This week merged into Weekly sets */
@@ -7617,7 +7733,7 @@ const save=o=>{try{localStorage.setItem('trn.gyms',JSON.stringify(o))}catch(e){}
 const EQ=[[/^(Barbell |Back Squat|Tempo Back Squat|Bench Press|Rest-Pause Bench|Conventional Deadlift|Paused Deadlift|Romanian Deadlift$|Hang Power Clean|Overcoming Isometric)/i,['barbell']],[/^Trap Bar/i,['trapbar']],[/Landmine/i,['landmine']],[/Cable|Face Pull|Lat Pulldown/i,['cable']],[/Pull-Ups?|Chin-Up|Hanging Leg Raise/i,['pullup']],[/^Sled/i,['sled']],[/^Sandbag/i,['sandbag']],[/Leg Curl|Calf Raise|Reverse Crunch/i,['other']]];
 const TG=[[/^Smith/i,'smith'],[/Dumbbell|^DB\b/i,'dumbbells'],[/Kettlebell/i,'kettlebells'],[/Banded/i,'bands'],[/Treadmill/i,'treadmill'],[/Box Jump/i,'box'],[/Bench|Incline/i,'bench']];
 window.__gymApi={has:(g,k)=>{const o=load();return !!(o[g]||o.full).eq[k]},max:(g,k)=>{const o=load();return +((o[g]||o.full).max[k])||0},
- req:n=>{n=String(n||'');const r=[];EQ.forEach(e=>{if(e[0].test(n))e[1].forEach(x=>{if(r.indexOf(x)<0)r.push(x)})});TG.forEach(e=>{if(e[0].test(n)&&r.indexOf(e[1])<0)r.push(e[1])});return r}};
+ req:n=>{n=String(n||'');const r=[];const own=/^(Banded|Dumbbell|Kettlebell|Smith Machine)\b/i.test(n)||/Poor Man|Single-Leg Calf Raise|Bent-Knee Calf|— band\b/i.test(n);if(/^(Med(icine)? Ball|Pallof Press)/i.test(n)&&!own)r.push(/^Med/i.test(n)?'other':'cable');if(!own)EQ.forEach(e=>{if(e[0].test(n))e[1].forEach(x=>{if(r.indexOf(x)<0)r.push(x)})});TG.forEach(e=>{if(e[0].test(n)&&r.indexOf(e[1])<0)r.push(e[1])});return r}};
 const countSwaps=g=>{let n=0;try{const gm=window.__gym&&window.__gym();const seen={};Object.keys(PROGS).forEach(p=>{const P=PROGS[p];(P.sessions||[]).forEach(z=>(z.items||[]).forEach(it=>{if(!it||it.t!=='ex')return;const nm=String(it.name||'');if(seen[nm])return;seen[nm]=1;let need=__gymApi.req(nm);if(!need.length)return;if(need.every(r=>__gymApi.has(g,r)))return;n++}))})}catch(e){}return n};
 let tab='work';
 let GT108=null;window.__gymBuild=el=>{GT108=el;if(el)build()};
@@ -8098,4 +8214,68 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
  (P.__o||[]).forEach(a=>(a||[]).forEach(fix));
 }catch(e){console.error('v119 athletic',e)}})();
 </script>
-</body></html>
+<script>
+/* v123: give overlay headers the same Settings gear as the main header */
+(function(){try{
+ const add=o=>{const top=o.querySelector&&o.querySelector('.pin.i77top');if(!top||top.querySelector('.side'))return;
+  const s=document.createElement('div');s.className='side';s.innerHTML='<div class="mi"><button class="iconbtn" type="button" aria-label="Settings" title="Settings"><svg class="ic123" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>';
+  s.querySelector('button').onclick=()=>{const b=document.getElementById('btnSet');if(b)b.click()};top.appendChild(s)};
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.id==='inj77')add(n)}))).observe(document.body,{childList:true});
+}catch(e){console.error('v123 hdr',e)}})();
+</script><script>
+/* v123b: Settings strip + status-bar colour follows the header */
+(function(){try{
+ const sh=document.getElementById('sheetSet'),pn=sh.querySelector('.panel');
+ const st=document.createElement('div');st.className='pin i77top';st.innerHTML='<button type="button" class="i77bk" aria-label="Back">‹</button><div class="brand"><h1><span class="ski">Settings</span></h1><div class="bt2"><span class="sub"></span></div></div>';
+ pn.insertBefore(st,pn.firstChild);st.querySelector('button').onclick=()=>closeSheet('sheetSet');
+ const cv=document.createElement('canvas');cv.width=cv.height=1;const cx=cv.getContext('2d',{willReadFrequently:true});
+ const hex=c=>{cx.clearRect(0,0,1,1);cx.fillStyle='#000';cx.fillStyle=c;cx.fillRect(0,0,1,1);const d=cx.getImageData(0,0,1,1).data;return '#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join('')};
+ const meta=document.querySelector('meta[name="theme-color"]');let q=0;
+ const sync=()=>{q=0;try{const lb=document.getElementById('lastBk');if(lb)st.querySelector('.sub').textContent=lb.textContent;
+  const o=document.getElementById('inj77');const p=sh.classList.contains('on')?st:o?o.querySelector('.pin'):document.querySelector('.wrap>.pin');if(!p)return;const h=hex(getComputedStyle(p).backgroundColor);
+  if(meta&&meta.content!==h)meta.content=h;document.documentElement.style.setProperty('background-color',h,'important')}catch(e){}};
+ const ask=()=>{if(!q)q=requestAnimationFrame(()=>requestAnimationFrame(sync))};
+ const mo=new MutationObserver(ask);mo.observe(document.body,{childList:true,attributes:true});mo.observe(sh,{attributes:true,attributeFilter:['class']});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ const m=document.getElementById('main');if(m)mo.observe(m,{childList:true});
+ try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',ask)}catch(e){}ask();
+}catch(e){console.error('v123 set',e)}})();
+/* v123b: workout review */
+(function(){try{
+ const each=(pid,id,f)=>{const P=PROGS[pid];if(!P)return;const seen=new Set();const go=a=>(a||[]).forEach(x=>{if(x&&x.id===id&&!seen.has(x)){seen.add(x);f(x)}});P.sessions.forEach(s=>{go(s.items);go(s._all)});(P.__o||[]).forEach(go);if(!seen.size)console.error('v123 missing',pid,id)};
+ const kg=(pid,id,a)=>each(pid,id,x=>x.w.forEach((w,i)=>{if(w&&a[i]!=null)w.kg=a[i]}));
+ const s=(pid,id,a)=>each(pid,id,x=>x.w.forEach((w,i)=>{if(w&&a[i]!=null)w.s=a[i]}));
+ const from=(n,a)=>Array(n).fill(null).concat(a);const R=(k,a,u)=>a.map(r=>k+'×'+r+(u||''));
+ // Power & Stability: loads that 2 kg dumbbells and 1.25 kg plates can make (pairs = total of both hands)
+ kg('athletic','A-20',[48,48,48,52,52,52,56,56]);kg('athletic','D-90',[40,40,40,44,44,44,48,48]);
+ ['A-20','D-90'].forEach(id=>each('athletic',id,x=>{x.note=String(x.note||'').replace('Load is each hand.','Kg is the total of both hands.')}));
+ kg('athletic','C-70',[20,20,20,24,24,24,28,28]);kg('athletic','F-132',[44,44,48,48,48,52,52,56]);kg('athletic','F-133',[52,56,56,60,60,60,64,64]);
+ kg('athletic','D-97',[48,48,52,52,56,56,60,60]);kg('athletic','C-73',[40,42,44,44,46,48,50,52]);
+ kg('athletic','B-41',[5,6.25,7.5,7.5,8.75,10,11.25,12.5]);kg('athletic','E-110',[5,6.25,7.5,7.5,8.75,10,11.25,12.5]);kg('athletic','C-hpc',[40,42.5,45,45,47.5,50,52.5,55]);
+ // bodyweight moves climb over all 8 rotations instead of stopping halfway
+ [['A-27',8,12],['B-45',12,15,'/side'],['C-68',6,8],['C-fin1',3,4],['E-114',8,12,'/side'],['E-119',6,8,'/side'],['E-120',10,12],['F-136',10,15],['F-139',8,10,'/side'],['F-142',8,12]].forEach(r=>s('athletic',r[0],[0,1,2,3,4,5,6,7].map(k=>'3×'+(r[1]+Math.round(k*(r[2]-r[1])/7))+(r[3]||''))));
+ s('athletic','F-137',R(3,[12,13,14,15,12,13,14,15]));kg('athletic','F-137',[40,40,40,40,44,44,44,44]);
+ each('athletic','F-137',x=>{x.note='Seated on a bench, balls of the feet on a plate, a dumbbell upright on each knee. Full stretch, 1 s pause at the bottom, press up tall. Kg is the total of both dumbbells. Progression: add reps first, then load.'});
+ // Heavy Strength: loadable numbers, and reps climb where the load stops
+ kg('strength','A-19',[10,10,11.25,11.25,12.5,12.5,12.5,13.75,15,15,16.25,16.25]);
+ kg('strength','A-21',[48,52,52,52,56,56,56,56,60,60,60,60]);s('strength','A-21',from(8,R(4,[8,9,10,12])));
+ kg('strength','B-44',[20,20,22,22,22,22,24,24,24,26,26,28]);kg('strength','B-51',[8,8,8,8,8,8,10,10,10,10,12,12]);
+ kg('strength','C-67',[44,48,48,48,48,52,52,52,52,56,56,56]);kg('strength','C-72',[40,40,42.5,42.5,45,45,45,45,45,45,45,45]);
+ s('strength','C-64',from(8,R(4,[6,7,7,8])));s('strength','C-65',from(8,R(3,[8,9,9,10])));
+ s('strength','A-27',from(5,R(3,[10,11,12,13,14,15,15])));s('strength','A-28',from(5,R(3,[12,12,13,13,14,14,15])));
+ s('strength','C-72',from(5,R(3,[10,11,12,13,14,15,15])));s('strength','B-48',from(5,R(3,[12,12,13,13,14,14,15])));
+ const span=(lo,hi,u,st)=>Array.from({length:12},(_,k)=>'3×'+(Math.round((lo+k*(hi-lo)/11)/(st||1))*(st||1))+(u||''));
+ s('strength','A-24',span(10,15));s('strength','A-25',span(8,12));s('strength','C-70',span(15,20));s('strength','C-71',span(30,45,'s',5));
+ // Ski: 2 kg dumbbells, missing kg, correct week numbers
+ kg('ski8','D2-93',[44,44,48,48,52,52,44]);
+ ['ski','ski8'].forEach(p=>{['D1-71','D2-113','D1-71-d3'].forEach(id=>each(p,id,x=>x.w.forEach(w=>{if(w&&w.s!=='—')w.kg='BW'})));
+  each(p,'D1-73',x=>{let k=0;const n=x.w.filter(w=>w&&w.s!=='—').length;x.w.forEach(w=>{if(w&&w.s!=='—')w.kg=(k++)<n/2?10:12.5});x.note=String(x.note).replace('(W4, W7)',p==='ski8'?'(W4, W6)':'(W4)')});
+  each(p,'D4-203',x=>x.w.forEach(w=>{if(w&&w.s!=='—')w.kg='band'}));
+  PROGS[p].sessions.forEach(z=>z.items.forEach(x=>{if(x.t==='ex'||!x.text)return;if(p==='ski8')x.text=x.text.replace('weeks 1, 4 and 7 only','weeks 1, 4 and 6 only').replace('weeks 1, 4, 7:','weeks 1, 4, 6:').replace(' (none in W8: three days before skiing)','').replace('4 in W5-6, 3 in W7, none in W8','4 in W5-6, none in W7')}))});
+ each('ski','D1-172',x=>{x.note=String(x.note).replace('4 in weeks 5-6, 3 in week 7','4 in weeks 3-4, 3 in week 5')});
+ // Cardio: Zone 2 and Threshold sessions are 45-60 min in total
+ const C=PROGS.cardio;C.sessions.forEach(z=>{if(z.id==='Z2')z.meta=String(z.meta).replace(/\d+-\d+ min/,'45-60 min');if(z.id==='TH')z.meta=String(z.meta).replace(/\d+-\d+ min/,'45-60 min')});
+ s('cardio','Z2-72',['35-45 min']);s('cardio','Z2-73',['35-45 min']);s('cardio','TH-99',['25-35 min']);s('cardio','TH-100',['25-35 min']);
+ try{LIBC=null;PLANC=null}catch(e){}
+ try{renderAll()}catch(e){}
+}catch(e){console.error('v123 prog',e)}})();
+</script></body></html>
