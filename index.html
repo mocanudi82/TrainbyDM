@@ -2101,7 +2101,7 @@ function snap(wi,sid){
     const nm=S.swap[key]?S.swap[key].name:it.name;const ov=S.ov[key];
     if(c>0||S.kg[key])items.push({n:parseName(nm).title,spec:ov?ov.sets+'×'+ov.reps:specText(it,wi).main,done:c,of:n,kg:S.kg[key]||''})}
   (S.extra[k]||[]).forEach(x=>{const c=(x.done||[]).filter(Boolean).length;if(c||x.kg)items.push({n:x.name+' (added)',spec:x.sets+'×'+(x.reps||''),done:c,of:x.sets,kg:x.kg||''})});
-  {const sd=S.sdate&&S.sdate[k];const td=sd||localToday();S.days=S.days||{};if(sd&&d>0&&!/^rh/.test(PLAN.id)&&!(S.nodel94&&S.nodel94[k]===td))Object.keys(S.days).forEach(dd=>{if(dd!==td&&S.days[dd][k]){delete S.days[dd][k];if(!Object.keys(S.days[dd]).length)delete S.days[dd]}});const L=S.days[td]||(S.days[td]={});if(d>0)L[k]={done:d,of:t,dur:durNow(k),fin:!!S.fin[k],mode:(S.mode&&S.mode[k])||'',cmin:(S.cmin&&S.cmin[k])||'',q:(S.cq&&S.cq[k])?JSON.parse(JSON.stringify(S.cq[k])):undefined};else if(!window.__keepLog)delete L[k];if(!Object.keys(L).length)delete S.days[td]}
+  const oh133=S.hist&&S.hist[k];if(!(d>0&&!(S.sdate&&S.sdate[k])&&oh133&&oh133.date&&oh133.date<localToday()&&(oh133.done>=d||oh133.fin)&&!(((S.days||{})[localToday()]||{})[k]))){const sd=S.sdate&&S.sdate[k];const td=sd||localToday();S.days=S.days||{};if(sd&&d>0&&!/^rh/.test(PLAN.id)&&!(S.nodel94&&S.nodel94[k]===td))Object.keys(S.days).forEach(dd=>{if(dd!==td&&S.days[dd][k]){delete S.days[dd][k];if(!Object.keys(S.days[dd]).length)delete S.days[dd]}});const L=S.days[td]||(S.days[td]={});if(d>0)L[k]={done:d,of:t,dur:durNow(k),fin:!!S.fin[k],mode:(S.mode&&S.mode[k])||'',cmin:(S.cmin&&S.cmin[k])||'',q:(S.cq&&S.cq[k])?JSON.parse(JSON.stringify(S.cq[k])):undefined};else if(!window.__keepLog)delete L[k];if(!Object.keys(L).length)delete S.days[td]}
   if(!items.length&&S.pain[k]==null&&!(S.notes[k]||'')){delete S.hist[k];return}
   S.hist[k]={dur:durNow(k),date:(S.sdate&&S.sdate[k])||(S.hist[k]&&S.hist[k].date)||localToday(),pain:S.pain[k]==null?null:S.pain[k],notes:S.notes[k]||'',items,done:d,of:t,fin:!!S.fin[k]};
 }
@@ -2475,8 +2475,9 @@ function openPlanned94(x,d){useProg(x.p);S.week=x.wi;S.sess=x.sid;
  }catch(e){console.error('openPlanned94',e)}
  save();window.__keepLog=0;renderAll();window.scrollTo(0,0)}
 function loggedIn(p,wi,sid,mon){const st=getState(p),P=PROGS[p],k=wi+'|'+sid;let hit=false;
-  Object.entries(st.days||{}).forEach(([d,L])=>{if(L[k]&&L[k].done>0&&(!P.single||(d>=mon&&d<=addD(mon,6))))hit=true});
-  const h=st.hist&&st.hist[k];if(!hit&&h&&h.done>0&&h.date&&(!P.single||(h.date>=mon&&h.date<=addD(mon,6))))hit=true;return hit}
+  Object.entries(st.days||{}).forEach(([d,L])=>{if(L[k]&&L[k].done>0&&(P.single?d>=mon&&d<=addD(mon,6):run133(d,mon)))hit=true});
+  const h=st.hist&&st.hist[k];if(!hit&&h&&h.done>0&&h.date&&(P.single?h.date>=mon&&h.date<=addD(mon,6):run133(h.date,mon)))hit=true;return hit}
+function run133(d,mon){return !mon||(d>=addD(mon,-21)&&d<=addD(mon,62))}
 let PLANC=null;
 function planItems(){loadCal();const cache=JSON.stringify([CALY,CAL.trips,CAL.blocks,CAL.cfg,CAL.moves,CAL.skip,CAL.adel,CAL.noPre,CAL.noPost]);if(PLANC&&PLANC.k===cache)return PLANC.v;
   const out={},weeks=planWeeks();
@@ -7397,7 +7398,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v132</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v133</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -8170,8 +8171,8 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 (function(){try{
  const _pi=planItems;window.__planRaw=_pi;
  const logDates=(it)=>{const out=[];try{const st=getState(it.p),P=PROGS[it.p],k=it.wi+'|'+it.sid,lo=it.mon,hi=addD(it.mon,6);
-  Object.entries(st.days||{}).forEach(([d,L])=>{if(L&&L[k]&&L[k].done>0&&(!P.single||(d>=lo&&d<=hi)))out.push(d)});
-  const h=st.hist&&st.hist[k];if(h&&h.done>0&&h.date&&(!P.single||(h.date>=lo&&h.date<=hi)))out.push(h.date)}catch(e){}return out};
+  Object.entries(st.days||{}).forEach(([d,L])=>{if(L&&L[k]&&L[k].done>0&&(P.single?d>=lo&&d<=hi:run133(d,lo)))out.push(d)});
+  const h=st.hist&&st.hist[k];if(h&&h.done>0&&h.date&&(P.single?h.date>=lo&&h.date<=hi:run133(h.date,lo)))out.push(h.date)}catch(e){}return out};
  planItems=function(){const o=_pi.apply(this,arguments);try{const r={};Object.keys(o).forEach(d=>{r[d]=o[d].filter(it=>{if(!it.done)return true;const ds=logDates(it);return !ds.length||ds.indexOf(d)>=0})});return r}catch(e){return o}};
  const plannedMin=sid=>{try{const s=PROGS.cardio.sessions.find(x=>x.id===sid);const m=s&&(s.meta||'').match(/(\d+)\s*[-–]\s*\d+\s*min|(\d+)\s*min/);return m?(+(m[1]||m[2])):30}catch(e){return 30}};
  cardioWeek=function(mon){const st=getState('cardio');const o={easy:0,mod:0,hard:0,n:0};
@@ -8631,10 +8632,12 @@ window.__wk130=function(end){const m=monOf(end),it=planItems();let n=0,d=0;for(l
    return out}catch(e){console.error('v131 pw',e);return r}};
  const types=()=>{const r={};for(const y of [CALY]){planWeeks().forEach(w=>{r[w.mon]=w})}return r};
  // put a program on the weeks from..to; b = the block being changed, weeks it leaves become free
+ const fresh=m=>['moves','skip','gone'].forEach(q=>Object.keys(CAL[q]||{}).forEach(k=>{if(k.indexOf(m+'|')===0&&k.indexOf('#a')<0)delete CAL[q][k]}));
  window.__put131=function(b,from,to,type,k0){loadCal();CAL.wk=CAL.wk||{};PLANC=null;const W=types();
   const a=monOf(from),z=monOf(to);
   if(b)for(let m=monOf(b.start);m<=b.end;m=addD(m,7))if(m<a||m>z)CAL.wk[m]={t:'empty'};
   let first=true;for(let m=a;m<=z;m=addD(m,7)){CAL.wk[m]={t:type};if(off(W[m])&&(m===a||m===z)&&type!=='empty')CAL.wk[m].o=1;if(first&&!off(W[m])&&k0){CAL.wk[m].k=k0}if(!off(W[m]))first=false}
+  for(let m=a;m<=z;m=addD(m,7))if(!b||b.t!==type||m<monOf(b.start)||m>b.end)fresh(m);
   PLANC=null;const N=types();Object.keys(N).forEach(m=>{const o=W[m];if(o&&o.t!==N[m].t)['moves','skip'].forEach(q=>Object.keys(CAL[q]||{}).forEach(k=>{if(k.indexOf(m+'|')===0&&k.indexOf('#a')<0)delete CAL[q][k]}))});
   saveCal();PLANC=null;const d=document.getElementById('planD'),op=d&&d.open;renderCal();const e=document.getElementById('planD');if(op&&e)e.open=true};
  window.__runs131=()=>{const K=CAL.wk||{},r=[];Object.keys(K).sort().forEach(m=>{if(K[m].t==='empty')return;const l=r[r.length-1];if(l&&l.type===K[m].t&&addD(l.from,7*l.weeks)===m)l.weeks++;else r.push({type:K[m].t,from:m,weeks:1})});return r};
@@ -8646,7 +8649,7 @@ window.__wk130=function(end){const m=monOf(end),it=planItems();let n=0,d=0;for(l
  // blocks added from other places (train for a trip, easy week, duplicate, fill a gap) are fixed too
  const id=b=>b.type+'|'+monOf(b.from)+'|'+(+b.weeks||1);loadCal();let snap=(CAL.blocks||[]).map(id);const tk=t=>[t.id,t.from,t.to,t.kind].join('|');let ts=(CAL.trips||[]).map(tk);
  const _sv=saveCal;saveCal=function(){try{if(CAL){(CAL.trips||[]).forEach(t=>{if(!ts.includes(tk(t)))Object.keys(CAL.wk||{}).forEach(m=>{if(CAL.wk[m].o&&m<=(t.to||t.from)&&addD(m,6)>=t.from)delete CAL.wk[m]})});const now=(CAL.blocks||[]),add=now.filter(b=>!snap.includes(id(b)));
-    if(add.length){CAL.wk=CAL.wk||{};add.forEach(b=>{const n=+b.weeks||1;for(let i=0;i<n;i++)CAL.wk[addD(monOf(b.from),7*i)]={t:b.type}});PLANC=null}}}catch(e){console.error('v131 sv',e)}
+    if(add.length){CAL.wk=CAL.wk||{};add.forEach(b=>{const n=+b.weeks||1;for(let i=0;i<n;i++){const m=addD(monOf(b.from),7*i);CAL.wk[m]={t:b.type};fresh(m)}});PLANC=null}}}catch(e){console.error('v131 sv',e)}
    const r=_sv.apply(this,arguments);try{snap=(CAL.blocks||[]).map(id);ts=(CAL.trips||[]).map(tk)}catch(e){}return r};
  // delete: only this block goes, the others stay where they are
  const _rk=rowDelKey;rowDelKey=function(r){const b=r&&r.b;if(!r||r.t||!b||b.tid||b.t==='trip'||b.t==='rest')return _rk.apply(this,arguments);return 'w:'+b.start+':'+b.end};
@@ -8676,10 +8679,10 @@ window.__wk130=function(end){const m=monOf(end),it=planItems();let n=0,d=0;for(l
  // sheet for one week
  function openWeek(m){loadCal();const w=planWeeks().find(x=>x.mon===m)||{t:'empty'},P=document.getElementById('calPanel');if(!P)return;openDay(m);
   const sel=P.querySelector('#wkSel');if(!sel)return;const h=P.querySelector('h2');h.textContent=near(m)+' – '+near(addD(m,6));
-  const pick=sel.onchange,box=document.createElement('div');box.className='wk132';
+  const pick=sel.onchange,trip0=sel.value==='trip',box=document.createElement('div');box.className='wk132';
   box.innerHTML=[...sel.options].map(o=>'<button type="button" data-v="'+o.value+'"'+(o.selected?' class="on" aria-pressed="true"':' aria-pressed="false"')+'><i style="background:'+(o.value==='trip'?col(w):BCOL[o.value]||(o.value==='cond6'?BCOL.cond:'transparent'))+'"></i>'+esc(short(o.text))+'</button>').join('');
   [...P.children].forEach(c=>{if(c!==h&&!c.classList.contains('grab')&&!(c.compareDocumentPosition(h)&4))c.remove()});h.after(box);
-  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('on')){closeSheet('sheetCal');return}pick({target:{value:b.dataset.v}})})}
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('on')&&(trip0||b.dataset.v==='empty')){closeSheet('sheetCal');return}pick({target:{value:b.dataset.v}})})}
  window.__openWeek=openWeek;
  function deco(){if(CUR!=='cal')return;const M=document.getElementById('main'),g=M&&M.querySelector('.cg');if(!g)return;const td=localToday();
   // month fills its card
@@ -8705,6 +8708,7 @@ window.__wk130=function(end){const m=monOf(end),it=planItems();let n=0,d=0;for(l
    let h=line('Now',col(c),[short(c.tx),n>1?'week '+wk+' of '+n:'to '+near(c.end)]);
    if(nx){const tr=isTrip(nx.t)&&T;h+=line('Next',tr?TKC[T.kind]||BCOL.trip:col(nx),[tr?T.name||'Trip':short(nx.tx),near(tr?T.from:nx.start)])}
    pn.className='pl132';pn.innerHTML=h}
+  else{const f=B.find(b=>b.start>td&&b.t!=='empty');if(f){const tr=isTrip(f.t)&&T,n=Math.round((dDiff(f.start,f.end)+1)/7);pn.className='pl132';pn.innerHTML='<div class="nw132"><small>First</small><i style="background:'+col(f)+'"></i><b>'+esc(tr?T.name||'Trip':short(f.tx))+'</b><span>'+near(f.start)+'</span></div>'}}
   const cd=D.querySelector('.cdn');if(cd&&c)cd.remove();
   const st=D.querySelector('.wkst');if(st)sum.after(st);
   // list
@@ -8720,6 +8724,24 @@ window.__wk130=function(end){const m=monOf(end),it=planItems();let n=0,d=0;for(l
  const _r=renderCal;renderCal=function(){const r=_r.apply(this,arguments);try{deco()}catch(e){console.error('v132',e)}return r};
  const _a=renderAll;renderAll=function(){const r=_a.apply(this,arguments);try{deco()}catch(e){console.error('v132',e)}return r};
 }catch(e){console.error('v132',e)}})();
+</script><script>
+/* v133 */
+(function(){try{
+ // ski weeks follow the cardio protocol: Zone 2 on Tuesday, VO2 on Thursday; the last week before the trip stays easy
+ const _w=weekSess;weekSess=function(w){const r=_w.apply(this,arguments);if(!w||(w.t!=='ski'&&w.t!=='ski8'))return r;const last=PROGS[w.t].weeks.length-1;if((w.k||0)>=last)return r;return r.map(x=>x[1]==='cardio'&&x[0]===3&&x[2]==='Z2'?[3,'cardio','VO2',0]:x)};
+ // opening a session of a later run starts it empty; the earlier one stays in the log
+ const fresh=(x,d)=>{try{const P=PROGS[x.p];if(!P||P.single||x.done||CUR!==x.p)return false;const k=x.wi+'|'+x.sid,h=S.hist&&S.hist[k];if(!h||!h.date||!(h.date<addD(d,-21)))return false;
+   S.days=S.days||{};const L=S.days[h.date]=S.days[h.date]||{};if(!L[k]||!(L[k].items&&L[k].items.length))L[k]=Object.assign({},h,L[k]||{},{items:h.items||[]});
+   const ss=PLAN.sessions.find(z=>z.id===x.sid),pk=painKey(x.wi,x.sid);window.__keepLog=1;
+   ((ss&&ss._all)||[]).concat((ss&&ss.items)||[]).forEach(it=>{if(it.t==='ex')['done','kg','th'].forEach(q=>{if(S[q]){delete S[q][x.wi+'|'+it.id];delete S[q][x.wi+'|'+it.id+'|r']}})});
+   ['ord','extra','notes','fin','hist','sdate','cmin','cq','mode','nodel94'].forEach(q=>{if(S[q])delete S[q][k]});['pain','morn','dur','t0'].forEach(q=>{if(S[q])delete S[q][pk]});if(S.done)delete S.done[k+'-ALL'];
+   S.nodel94=S.nodel94||{};S.nodel94[k]=d;save();window.__keepLog=0;return true}catch(e){window.__keepLog=0;console.error('v133 fresh',e);return false}};
+ const _op=openPlanned94;openPlanned94=function(x,d){if(x&&PROGS[x.p]&&!PROGS[x.p].single&&!x.done){useProg(x.p);fresh(x,d)}return _op.apply(this,arguments)};
+ const _og=openProg;openProg=function(id){const r=_og.apply(this,arguments);try{if(CUR===id&&PROGS[id]&&!PROGS[id].single){const td=localToday(),o=planItems();for(const d of [td,addD(td,1)]){const x=(o[d]||[]).find(z=>z.p===id&&!z.done&&z.wi===S.week&&z.sid===S.sess);if(x){if(fresh(x,td)){renderAll();scrollTo(0,0)}break}}}}catch(e){}return r};
+ // once: weeks already set by hand get their missing sessions back
+ loadCal();PLANC=null;if(CAL.wk&&!CAL.fx133){const m0=monOf(localToday());Object.keys(CAL.wk).forEach(m=>{if(m>m0&&CAL.wk[m].t!=='empty')['moves','skip','gone'].forEach(q=>Object.keys(CAL[q]||{}).forEach(k=>{if(k.indexOf(m+'|')===0&&k.indexOf('#a')<0)delete CAL[q][k]}))});CAL.fx133=1;saveCal();PLANC=null}
+ renderAll();
+}catch(e){console.error('v133',e)}})();
 </script><script>
 (function(){var go=function(){requestAnimationFrame(function(){requestAnimationFrame(window.__show)})};
  try{var f=document.fonts,w=[f.load('500 16px Oswald'),f.load('700 16px Oswald'),f.load('700 16px CavDM')];
