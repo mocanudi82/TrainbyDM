@@ -2511,7 +2511,7 @@ function renderCal(){loadCal();const ev=calEvents();const today=localToday();if(
     const ms=calSummary(ev,dsF(CALY,m,1),dsF(CALY,m,nd));
     h+=`<div class="cnav"><button class="iconbtn" id="mP" aria-label="Previous month">‹</button><div><h3>${MN[m]} ${CALY}</h3><small>${ms.ses-ms.cardio} workouts · ${ms.cardio} cardio · ${calMins(ev,dsF(CALY,m,1),dsF(CALY,m,nd))} min · ${ms.mob} mobility · ${ms.tan} dance · ${ms.trip} trip days</small></div><button class="iconbtn" id="mN" aria-label="Next month">›</button></div><div class="cg">`+['M','T','W','T','F','S','S'].map(x=>`<div class="cw">${x}</div>`).join('')+'<div class="cw">wk</div>';
     for(let i=0;i<off;i++)h+='<div class="cd e"></div>';let wP=0,wD=0,wEnd='';
-    const scoreCell=()=>{const past=wEnd&&wEnd<today;const c=wP?(past?(wD>=wP?'#3a9b5c':wD===0?'#d9482b':'#f39120'):'var(--muted)'):'transparent';return `<div class="wsc" style="color:${c}">${wP?wD+'/'+wP:''}</div>`};
+    const scoreCell=()=>{if(wEnd){const q=window.__wk130(wEnd);wP=q[0];wD=q[1]}const past=wEnd&&wEnd<today;const c=wP?(past?(wD>=wP?'#3a9b5c':wD===0?'#d9482b':'#f39120'):'var(--muted)'):'transparent';return `<div class="wsc" style="color:${c}">${wP?wD+'/'+wP:''}</div>`};
     for(let d=1;d<=nd;d++){const ds=dsF(CALY,m,d),i=dayInfo(ds,ev),tr=tripsOn(ds);
       const pend=(PL[ds]||[]).filter(x=>!x.done);const dots=[...new Set(i.train.map(x=>x.p))].map(p=>`<i style="background:${DC(p)}"></i>`).join('')+[...new Set(pend.map(x=>x.p))].filter(p=>!i.train.some(x=>x.p===p)).map(p=>`<i class="pl${addD(ds,6-((new Date(ds+'T12:00:00').getDay()+6)%7))<today?' x':''}" style="border-color:${DC(p)};--c:${DC(p)}"></i>`).join('');
       const mk=(i.am?'☀':'')+(i.pm?'☾':'')+(i.tango?'♪':'');
@@ -2558,10 +2558,7 @@ function openDay(d){loadCal();const ev=calEvents(),i=dayInfo(d,ev),tr=tripsOn(d)
      withProg(p,()=>{S.days=S.days||{};S.hist=S.hist||{};(S.days[d]=S.days[d]||{})[k]={done:1,of:1,dur:0,fin:true,mode:'',cmin:'',manual:1};
       if(!S.hist[k])S.hist[k]={dur:0,date:d,pain:null,notes:'',items:[],done:1,of:1,fin:true,manual:1};try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}});
      PLANC=null;closeSheet('sheetCal');renderCal()};
-   $('lgGo').onclick=()=>{const p=lp.value,P=PROGS[p],wi=P.single?0:+lw.value,sid=ls.value;
-     try{loadCal();CAL.skip=CAL.skip||{};CAL.moves=CAL.moves||{};const mo=monOf(d),pre=mo+'|'+p+'|'+sid;let ch=0;Object.keys(CAL.skip).forEach(k=>{if(k===pre||k.indexOf(pre+'#')===0){delete CAL.skip[k];CAL.moves[k]=d;ch=1}});if(ch){saveCal();PLANC=null}}catch(e){}
-     withProg(p,()=>{S.sdate=S.sdate||{};S.sdate[wi+'|'+sid]=d;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}});
-     closeSheet('sheetCal');if(P.single){openPlanned94({p,wi,sid,done:false},d);return}useProg(p);S.week=wi;S.sess=sid;save();renderAll();window.scrollTo(0,0)}}
+      $('lgGo').onclick=()=>{const p=lp.value,P=PROGS[p],wi=P.single?0:+lw.value,sid=ls.value;window.__add129(d,p,wi,sid);withProg(p,()=>{S.sdate=S.sdate||{};S.sdate[wi+'|'+sid]=d;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}});closeSheet('sheetCal');PLANC=null;if(p==='custom'){useProg(p);S.week=wi;S.sess=sid;save();renderAll();window.scrollTo(0,0);return}renderCal()}}
   tg('cAm','am');tg('cPm','pm');tg('cTg','tango');
   $('cNote').oninput=()=>{const v=$('cNote').value.trim();const c=CAL.days[d]||(CAL.days[d]={});if(v)c.note=v;else delete c.note;if(!Object.keys(c).length)delete CAL.days[d];saveCal()};
   $('cNote').onblur=()=>renderCal();
@@ -2877,14 +2874,15 @@ function planWeeks(){loadCal();const cfg=CAL.cfg||{};const ath0=cfg['ath'+CALY]|
     if(!wk.length){const mx=ov.reduce((a,b)=>b[1]>a[1]?b:a,[null,0]);if(mx[0]&&mx[1]>0)wk=[mx[0]]}
     wk.forEach(m=>{if(!T[m])T[m]={t:t.kind==='rest'?'rest':'trip',name:t.name||(t.kind==='rest'?'Rest':'Trip'),kind:t.kind,tid:t.id}})});
   const nonOther=allTrips.filter(t=>t.kind!=='other'&&t.kind!=='rest');
+  const WIN=new Set();(CAL.blocks||[]).forEach(b=>{if(!b.win)return;let m=monOf(b.from),n=+b.weeks||1;for(let g=0;g<80&&n>0;g++,m=addD(m,7)){if(T[m])continue;WIN.add(m);n--}});
   nonOther.filter(t=>t.kind==='ski').sort((a,b)=>a.from.localeCompare(b.from)).forEach(sk=>{
     const m0=monOf(sk.from);let lim='0000';nonOther.forEach(t=>{if(t!==sk&&t.to<sk.from){const e=addD(monOf(t.to),14);if(e>lim)lim=e}});
-    const NP=sk.pre||5;let st=m0,cnt=0;for(let m=m0,g=0;m>=lim&&g++<60&&cnt<NP;m=addD(m,-7)){if(!ws.includes(m)||!T[m])cnt++;st=m}if(st<lim)st=lim;const lst=[];for(let m=st;m<=m0;m=addD(m,7))if(ws.includes(m)&&!T[m]&&!(CAL.noPre||[]).includes(sk.id))lst.push(m);
+    const NP=sk.pre||5;let st=m0,cnt=0;for(let m=m0,g=0;m>=lim&&g++<60&&cnt<NP;m=addD(m,-7)){if(!ws.includes(m)||!T[m])cnt++;st=m}if(st<lim)st=lim;const lst=[];for(let m=st;m<=m0;m=addD(m,7))if(ws.includes(m)&&!T[m]&&!WIN.has(m)&&!(CAL.noPre||[]).includes(sk.id))lst.push(m);
     lst.forEach((m,i)=>{T[m]={t:NP>=7?'ski8':'ski',k:NP-lst.length+i,name:sk.name,short:lst.length<NP}})});
   nonOther.filter(t=>t.kind==='ski'&&!(CAL.noPost||[]).includes(t.id)).forEach(sk=>{const wk=ws.filter(m=>T[m]&&T[m].tid===sk.id);if(!wk.length)return;const m=addD(wk[wk.length-1],7);if(ws.includes(m)&&!T[m])T[m]={t:'easy',k:0,post:sk.id,name:'After '+(sk.name||'ski trip')}});
   {const occ=new Set(Object.keys(T));(CAL.blocks||[]).map((b,bi)=>[b,bi]).sort((x,y)=>x[0].from.localeCompare(y[0].from)).forEach(([b,bi])=>{let m=monOf(b.from),n=+b.weeks||1,k=0;const last=ws[ws.length-1];while(k<n&&m<=last){if(m<ws[0])k++;else if(ws.includes(m)&&!occ.has(m)){T[m]={t:b.type,k:k,manual:true,bi};occ.add(m);k++}m=addD(m,7)}})}
   let ak=0,sk=0,ck=0;
-  {const seq=[];const free=ws.filter(m=>!T[m]);free.forEach(m=>{if(m<ath0)seq.push({t:'cond',k:ck++});else if(ak<16)seq.push({t:'athletic',k:ak++});else seq.push({t:'strength',k:sk++})});const del=CAL.adel||[];const keep=seq.filter(q=>!del.some(d=>d.t===q.t&&q.k>=d.k0&&q.k<=d.k1));free.forEach((m,i)=>{T[m]=keep[i]||{t:'empty',k:0}})}
+  {const seq=[];const free=ws.filter(m=>!T[m]);free.forEach(m=>{if(m<ath0)seq.push({t:'cond',k:ck++});else if(ak<16)seq.push({t:'athletic',k:ak++});else if(sk<12||CALY<2027)seq.push({t:'strength',k:sk++});else seq.push({t:'cond',k:(sk++)-12})});const del=CAL.adel||[];const keep=seq.filter(q=>!del.some(d=>d.t===q.t&&q.k>=d.k0&&q.k<=d.k1));free.forEach((m,i)=>{T[m]=keep[i]||{t:'empty',k:0}})}
   let run=0;return ws.map(m=>{const w=Object.assign({mon:m},T[m]);if(w.t==='trip'||w.t==='easy'||w.t==='rest')run++;else{if(run>=3)w.retest=true;run=0}/*no deload*/;return w})}
 function weekSess(w){const k=w.k||0;const NG=[[0,'nogym','A',0],[2,'nogym','B',0],[4,'nogym','C',0]];
   if(w.t==='athletic'){const o=k%2?['D','E','F']:['A','B','C'],r=Math.floor(k/2);return [[0,'athletic',o[0],r],[2,'athletic',o[1],r],[4,'athletic',o[2],r],[1,'cardio','Z2',0],[3,'cardio','VO2',0],[5,'cardio','Z2',0,1]]}
@@ -2896,12 +2894,13 @@ function weekSess(w){const k=w.k||0;const NG=[[0,'nogym','A',0],[2,'nogym','B',0
   if(w.t==='easy')return [[1,'cardio','Z2',0],[3,'cardio','Z2',0],[5,'cardio','Z2',0]];
   if(w.t==='trip')return w.kind==='other'?NG:[];
   return []}
-function planItems(){loadCal();const cache=JSON.stringify([CALY,CAL.trips,CAL.blocks,CAL.cfg,CAL.moves,CAL.skip,CAL.adel,CAL.noPre,CAL.noPost]);if(PLANC&&PLANC.k===cache)return PLANC.v;
+function planItems(){loadCal();const cache=JSON.stringify([CALY,CAL.trips,CAL.blocks,CAL.cfg,CAL.moves,CAL.skip,CAL.adel,CAL.noPre,CAL.noPost,CAL.adds]);if(PLANC&&PLANC.k===cache)return PLANC.v;
   const out={},weeks=planWeeks();
   weeks.forEach(w=>{const seen={};weekSess(w).forEach(([dow,p,sid,wi,opt])=>{const sk=p+'|'+sid;seen[sk]=(seen[sk]||0)+1;const key=w.mon+'|'+sk+(seen[sk]>1?'#'+dow:'');if((CAL.skip||{})[key])return;
-    const date=(CAL.moves||{})[key]||addD(w.mon,dow);if(tripsOn(date).some(t=>!['other','easyw','cardio'].includes(t.kind)))return;
+    const date=(CAL.moves||{})[key]||addD(w.mon,dow);if(!(CAL.moves||{})[key]&&tripsOn(date).some(t=>!['other','easyw','cardio'].includes(t.kind)))return;
     (out[date]=out[date]||[]).push({key,p,sid,wi,mon:w.mon,opt:!!opt,label:sessLabel(PROGS[p],wi,sid)+(opt?' · optional':'')+((w.deload&&p==='cardio')?' · half volume':''),name:PROGS[p].name,done:loggedIn(p,wi,sid,w.mon),block:w.t})})});
-  try{const g={};Object.keys(out).forEach(dt=>out[dt].forEach(it=>{const gk=it.mon+'|'+it.p+'|'+it.sid;(g[gk]=g[gk]||[]).push({dt,it})}));
+  (CAL.adds||[]).forEach(a=>{try{const P=PROGS[a.p];if(!P||!P.sessions.some(z=>z.id===a.sid))return;const mon=monOf(a.d),key=mon+'|'+a.p+'|'+a.sid+'#a'+a.id;if((CAL.skip||{})[key])return;const date=(CAL.moves||{})[key]||a.d;(out[date]=out[date]||[]).push({key,p:a.p,sid:a.sid,wi:a.wi,mon:monOf(date),opt:false,added:1,label:sessLabel(P,a.wi,a.sid),name:P.name,done:loggedIn(a.p,a.wi,a.sid,monOf(date)),block:'add'})}catch(e){}});
+try{const g={};Object.keys(out).forEach(dt=>out[dt].forEach(it=>{const gk=it.mon+'|'+it.p+'|'+it.sid;(g[gk]=g[gk]||[]).push({dt,it})}));
    Object.values(g).forEach(a=>{if(a.length<2)return;a.sort((u,v)=>u.dt<v.dt?-1:1);const f=a[0].it,st=getState(f.p),k=f.wi+'|'+f.sid,mon=f.mon,end=addD(mon,6);
     const ld=new Set();Object.entries(st.days||{}).forEach(([dd,L])=>{if(dd>=mon&&dd<=end&&L[k]&&L[k].done>0)ld.add(dd)});
     const h=st.hist&&st.hist[k];if(h&&h.done>0&&h.date&&h.date>=mon&&h.date<=end)ld.add(h.date);
@@ -3957,7 +3956,7 @@ const _rc=renderCal;renderCal=function(){const was=open;_rc.apply(this,arguments
 // ---- block before a trip: changing the weeks keeps the end fixed, the start moves
 (function(){const _ob=openBlock;openBlock=function(i){_ob.apply(this,arguments);
   try{if(i==null)return;loadCal();const b=planBlocks()[i];if(!b||!b.manual)return;
-    const trip=(CAL.trips||[]).some(t=>t.from>b.end&&t.from<=addD(b.end,7));if(!trip)return;
+    const trip=(CAL.trips||[]).some(t=>t.from>b.end&&t.from<=addD(b.end,4));if(!trip)return;
     const f=document.getElementById('bF'),w=document.getElementById('bW');if(!f||!w)return;const end=b.end;
     w.addEventListener('input',()=>{const n=Math.max(1,+w.value||1);f.value=addD(end,1-7*n);if(f.onchange)f.onchange()})}catch(e){}};})();
 
@@ -5449,7 +5448,7 @@ const _pi118=planItems;planItems=function(){const o=_pi118.apply(this,arguments)
     if(to){o[d]=o[d].filter(y=>y!==x);x.mv118=1;(o[to]=o[to]||[]).push(x)}})});
   // 3) sessions of this week that were missed roll forward into the free days that are left (never onto a busy day)
   {const mw=monOf(td);const vac=new Set();try{Object.keys(CAL.moves||{}).forEach(key=>{const pr=key.split('|'),mon=pr[0],sk=pr[1]+'|'+(pr[2]||'').split('#')[0],dw=(pr[2]||'').split('#')[1];const w=(PLANC.weeks||planWeeks()).find(q=>q.mon===mon);if(!w)return;const seen={};weekSess(w).forEach(([dow,p2,sid])=>{const k2=p2+'|'+sid;seen[k2]=(seen[k2]||0)+1;if(k2===sk&&(dw==null?seen[k2]===1:String(dow)===dw))vac.add(addD(mon,dow))})})}catch(e){}
-  [1,0].forEach(ps=>Object.keys(o).sort().forEach(d=>{if(d>=td||monOf(d)!==mw)return;o[d].filter(x=>(FAM.includes(x.p)?1:0)===ps&&!x.done&&!x.opt&&!(CAL.moves||{})[x.key]).forEach(x=>{let to=null;const hard=!(PROGS[x.p]&&PROGS[x.p].single&&x.sid==='Z2'),lift=z=>(o[z]||[]).some(y=>FAM.includes(y.p)&&!y.opt);
+  [1,0].forEach(ps=>Object.keys(o).sort().forEach(d=>{if(d>=td||monOf(d)!==mw)return;o[d].filter(x=>(FAM.includes(x.p)?1:0)===ps&&!x.done&&!x.opt&&!(CAL.moves||{})[x.key]).forEach(x=>{let to=null;const hard=true,lift=z=>(o[z]||[]).some(y=>FAM.includes(y.p)&&!y.opt);
     if(hard)for(let n=0;n<7&&!to;n++){const t=addD(td,n);if(t>addD(mw,6))break;const L=o[t]||[];if(L.length&&!busy(t)&&L.every(y=>y.opt&&!y.done&&PROGS[y.p]&&PROGS[y.p].single)){to=t;o[t]=[]}}
     for(let n=0;n<7&&!to;n++){const t=addD(td,n);if(t>addD(mw,6))break;if(free(t)&&!vac.has(t)&&!(hard&&lift(addD(t,1))))to=t}
     if(to){o[d]=o[d].filter(y=>y!==x);x.mv118=1;x.rolled=1;(o[to]=o[to]||[]).push(x)}})}))}}}catch(e){console.error('v118',e)}
@@ -7374,7 +7373,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v128</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v130</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7700,7 +7699,7 @@ window.des101=function(){try{
 /*v101b: a planned cardio session today or later is only ticked if it was logged on that very day*/
 (function(){const _pi=planItems;planItems=function(){const o=_pi.apply(this,arguments);try{if(PLANC&&!PLANC.fx101){PLANC.fx101=1;const td=localToday();Object.keys(o).forEach(d=>{if(d<td)return;o[d].forEach(x=>{if(!x.done||!PROGS[x.p]||!PROGS[x.p].single)return;const st=getState(x.p),k=x.wi+'|'+x.sid;const L=st.days&&st.days[d]&&st.days[d][k];const h=st.hist&&st.hist[k];if(!((L&&L.done>0)||(h&&h.done>0&&h.date===d)))x.done=false})})}}catch(e){console.error('v101b',e)}return o}})();
 /*v101c: Calendar card right after Today, before Body map*/
-window.calFirst101=function(){try{const m=document.getElementById('main'),td=document.getElementById('todayC');if(!m||!td)return;const cal=[...m.children].find(e=>e.classList&&e.classList.contains('pcard')&&/^\s*CALCalendar/.test(e.textContent));if(cal&&td.nextElementSibling!==cal)td.after(cal)}catch(e){}};
+window.calFirst101=function(){return;try{const m=document.getElementById('main'),td=document.getElementById('todayC');if(!m||!td)return;const cal=[...m.children].find(e=>e.classList&&e.classList.contains('pcard')&&/^\s*CALCalendar/.test(e.textContent));if(cal&&td.nextElementSibling!==cal)td.after(cal)}catch(e){}};
 (function(){const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);calFirst101();setTimeout(calFirst101,60);setTimeout(calFirst101,400);return r}})();
 (function(){try{const m=document.getElementById('main');if(!m)return;new MutationObserver(()=>calFirst101()).observe(m,{childList:true});calFirst101()}catch(e){}})();
 /*v102: rehab minutes (incl. rehab done inside workouts), labelled rehab blocks, levels*/
@@ -8442,7 +8441,7 @@ window.__slot125=function(x,commit){loadCal();const FAM=['athletic','strength','
  Object.keys(BT19).forEach(k=>{if(typeof BT19[k]==='string')BT19[k]=fix(BT19[k])});
  if(typeof TKN!=='undefined')Object.keys(TKN).forEach(k=>{TKN[k]=fix(TKN[k])});
  const _wk=wkText;wkText=function(){return fix(String(_wk.apply(this,arguments)||''))};
- const walk=r=>{if(!r)return;const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode()){if(/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))continue;const v=n.nodeValue,u=fix(v);if(u!==v)n.nodeValue=u}};
+ const walk=r=>{if(!r)return;const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode()){if(/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))continue;if(n.parentNode.closest&&n.parentNode.closest('.ex'))continue;const v=n.nodeValue,u=fix(v);if(u!==v)n.nodeValue=u}};
  window.__dk126=()=>(document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark';
  const cur=()=>{try{return document.documentElement.getAttribute('data-theme')||''}catch(e){return ''}};
  const go=()=>{try{
@@ -8537,4 +8536,57 @@ document.addEventListener('click',()=>{setTimeout(go,30);setTimeout(go,450)});go
  document.addEventListener('click',e=>{try{const m=e.target.closest&&e.target.closest('#main .ex[data-k] .nm');if(!m||e.target.closest('a,button,input')||document.body.classList.contains('dnd'))return;const x=m.closest('.ex');if(x.classList.contains('cfin'))return;const b=x.querySelector('[data-note]');if(b)b.click()}catch(z){}});
  renderAll();
 }catch(e){console.error('v128b',e)}})();
+</script><script>
+/* v129: "Add to this day" really puts the session in the calendar */
+window.__add129=function(d,p,wi,sid){loadCal();CAL.skip=CAL.skip||{};CAL.moves=CAL.moves||{};CAL.adds=CAL.adds||[];
+ CAL.adds=CAL.adds.filter(a=>{const k=monOf(a.d)+'|'+a.p+'|'+a.sid+'#a'+a.id;if(!CAL.skip[k])return true;delete CAL.skip[k];delete CAL.moves[k];return false});
+ const here=()=>{PLANC=null;return (planItems()[d]||[]).some(x=>x.p===p&&x.sid===sid&&x.wi===wi)};
+ if(here())return;const mo=monOf(d);
+ // the same session is planned this week but was deleted, or hidden by a trip: bring it back on this day
+ try{const y=CALY;CALY=+mo.slice(0,4);const w=planWeeks().find(q=>q.mon===mo);const seen={};let key=null;const vis=Object.values(planItems()).flat().filter(x=>x.done).map(x=>x.key);
+  if(w)weekSess(w).forEach(([dow,q,s,k])=>{const sk=q+'|'+s;seen[sk]=(seen[sk]||0)+1;const ky=mo+'|'+sk+(seen[sk]>1?'#'+dow:'');if(!key&&q===p&&s===sid&&k===wi&&(CAL.skip[ky]||!vis.includes(ky)))key=ky});CALY=y;
+  if(key){delete CAL.skip[key];CAL.moves[key]=d;saveCal();if(here())return}}catch(e){console.error('v129',e)}
+ CAL.adds.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),d,p,wi,sid});saveCal();PLANC=null};
+/* block editor: set the end date directly */
+(function(){const _ob=openBlock;openBlock=function(i){_ob.apply(this,arguments);try{
+ const f=document.getElementById('bF'),w=document.getElementById('bW'),sv=document.getElementById('bS'),h=document.getElementById('bHint');if(!f||!w||!sv)return;
+ const b=i==null?null:planBlocks()[i],weeks=()=>{PLANC=null;planItems();return PLANC.weeks||[]},off=m=>{const x=W0.find(q=>q.mon===m);return x&&(x.t==='trip'||x.t==='rest')};const W0=weeks();
+ const endOf=()=>{let m=monOf(f.value),n=Math.max(1,+w.value||1),g=0;while(g++<80){if(!off(m)&&--n<=0)break;m=addD(m,7)}return addD(m,6)};
+ const L=document.createElement('label');L.className='field';L.innerHTML='<span>Ends (Sunday)</span><input type="date" id="bE">';w.closest('.crow').after(L);const e=L.querySelector('input');
+ const show=()=>{e.value=endOf();if(h)h.textContent='Monday '+fmtDate(monOf(f.value))+' to Sunday '+fmtDate(e.value)};
+ e.onchange=()=>{if(!e.value)return;const last=monOf(e.value);let n=0;for(let m=monOf(f.value);m<=last;m=addD(m,7))if(!off(m))n++;w.value=Math.max(1,n);show()};
+ w.addEventListener('input',show);f.addEventListener('change',()=>setTimeout(show,0));const T=document.getElementById('bT');T&&T.addEventListener('change',()=>setTimeout(show,0));show();
+ document.getElementById('calPanel').addEventListener('click',z=>{if(z.target.closest&&z.target.closest('[data-rd]')&&L.isConnected)setTimeout(show,30)});
+ const go=sv.onclick;if(typeof go!=='function')return;sv.onclick=function(){show();const n0=(CAL.blocks||[]).length,from=monOf(f.value),end=e.value;const r=go.apply(this,arguments);
+  try{const nb=(CAL.blocks||[]).find((x,k)=>x.from===from&&(k>=n0||(b&&b.manual&&k===b.bi)));if(nb){if(W0.some(x=>x.mon>=from&&x.mon<=end&&/^ski/.test(x.t)&&!x.manual)&&!/^ski/.test(nb.type))nb.win=1;
+    const now=weeks();now.forEach(x=>{const o=W0.find(q=>q.mon===x.mon);if(o&&o.t!==x.t&&x.mon>=monOf(localToday()))['moves','skip'].forEach(z=>Object.keys(CAL[z]||{}).forEach(k=>{if(k.indexOf(x.mon+'|')===0&&k.indexOf('#a')<0)delete CAL[z][k]}))});
+    saveCal();PLANC=null;renderCal()}}catch(z){console.error('v129b',z)}return r}
+ }catch(z){console.error('v129e',z)}}})();
+</script><script>
+/* v130: 90/90 hip lift and hip shift */
+(function(){try{const P=PROGS.mobility,yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+ const HL={name:'90/90 Hip Lift — roller between knees',w:[{s:'2×5 breaths',kg:null}],kind:'Core Bracing',video:yt('90/90 hip lift foam roller between knees feet on wall'),
+  note:'Lie on your back, feet flat on the wall, hips and knees at 90°, foam roller between the knees.\nPull the heels down into the wall and lift only the tailbone 2–3 cm. The lower back stays flat on the floor.\nSqueeze the roller lightly. Breathe in through the nose, then out slowly through the mouth until the ribs drop, and pause 2–3 s.\nYou should feel hamstrings, inner thighs and abs, not the lower back.'};
+ const HS={name:'Kneeling Hip Shift',w:[{s:'2×6 reps/side',kg:null}],kind:'Strength',video:yt('quadruped kneeling hip shift exercise'),
+  note:'On hands and knees, lower back flat. Shift the hips slowly back and to one side until you feel that glute, stay for one long breath out, then come back.\nKeep both knees and both hands on the floor.'};
+ const sw=(sid,old,N,id,focus)=>{const i=P.sessions.findIndex(z=>z.id===sid),z=P.sessions[i];const L=[...new Set([z.items,z._all,(P.__o||[])[i]].filter(Boolean))];let k=0;const nw={};L.forEach(l=>{const j=l.findIndex(x=>x.t==='ex'&&x.name===old);if(j<0)return;const o=l[j];if(!nw.x)nw.x=Object.assign({},o,N,{id,focus:o.focus?focus:o.focus,w:N.w.map(q=>Object.assign({},q))});l[j]=nw.x;k++});if(!k)console.error('v130 missing',sid,old)};
+ sw('HP','Glute Bridge',HL,'HP-hl','REHAB · Hamstrings, deep core');sw('HP','Fire Hydrant',HS,'HP-hs','REHAB · Hip rotation');
+ sw('LB','Glute Bridge',HL,'LB-hl','REHAB · Hamstrings, deep core');sw('PST','Glute Bridge',HL,'PST-hl','');
+ // Heavy Strength: 3 min rest on the conventional deadlift
+ {const Q=PROGS.strength,seen=new Set();Q.sessions.forEach((z,i)=>[z.items,z._all,(Q.__o||[])[i]].filter(Boolean).forEach(l=>l.forEach(x=>{if(x.id==='B-41')seen.add(x)})));if(!seen.size)console.error('v130 B-41');seen.forEach(x=>{x.rest='180s'})}
+ try{LIBC=null}catch(e){}renderAll();
+}catch(e){console.error('v130',e)}})();
+window.__wk130=function(end){const m=monOf(end),it=planItems();let n=0,d=0;for(let i=0;i<7;i++)(it[addD(m,i)]||[]).forEach(x=>{n++;if(x.done)d++});return [n,d]};
+/* home: this week first, nothing hidden */
+(function(){try{const ord=()=>{try{if(CUR!==null)return;const M=document.getElementById('main');if(!M)return;const q=s=>M.querySelector(':scope>'+s);
+  const sec=q('.sec0:not(.h130):not(.sup90)'),td=q('#todayC');if(!sec||!td)return;
+  const H=(k,t)=>{let h=q('.h130[data-h="'+k+'"]');if(!h){h=document.createElement('div');h.className='sec0 h130';h.dataset.h=k;h.textContent=t}return h};
+  const now=[...M.querySelectorAll(':scope>.pcard[data-p]')].find(c=>c.querySelector('.now126'));
+  const L=[td,H('w','This week'),now,q('.pcard[data-p="cardio"]'),q('.pcard[data-p="mobility"]'),[...M.children].find(e=>e.classList&&e.classList.contains('pcard')&&/Calendar/i.test((e.querySelector('b')||e).textContent)),H('p','Progress'),q('#v20'),sec].filter((e,i,a)=>e&&a.indexOf(e)===i);
+  if(/^Your programs/i.test(sec.textContent))sec.textContent='Other programs';
+  let prev=L[0];for(const e of L.slice(1)){if(prev.nextElementSibling!==e)prev.after(e);prev=e}}catch(e){console.error('v130 o',e)}};
+ const _h=renderHome;renderHome=function(){const r=_h.apply(this,arguments);ord();return r};
+ const _a=renderAll;renderAll=function(){const r=_a.apply(this,arguments);ord();return r};
+ new MutationObserver(ord).observe(document.getElementById('main'),{childList:true});ord();
+}catch(e){console.error('v130h',e)}})();
 </script></body></html>
