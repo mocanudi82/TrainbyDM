@@ -1801,7 +1801,7 @@ function painKey(wi,sid){return wi+'|'+sid}
 function painOrder(){const o=[];PLAN.weeks.forEach((_,wi)=>PLAN.sessions.forEach(s=>{const v=S.pain[painKey(wi,s.id)];if(v!=null)o.push({wi,sid:s.id,v})}));return o}
 // ---- render
 function lvl(p){return p<=0?0:p>=1?5:p<.25?1:p<.5?2:p<.75?3:4}
-function logP103(k){let b=0;try{if(S.fin&&S.fin[k])return 1;const q=h=>{if(h&&h.done>0){const f=h.of>0?Math.min(1,h.done/h.of):1;if(f>b)b=f}};Object.keys(S.days||{}).forEach(d=>q((S.days[d]||{})[k]));q((S.hist||{})[k])}catch(e){}return b}
+function logP103(k){let b=0;try{if(S.fin&&S.fin[k])return 1;if(PLAN&&/^(mobility$|rh)/.test(PLAN.id))return 0;const q=h=>{if(h&&h.done>0){const f=h.of>0?Math.min(1,h.done/h.of):1;if(f>b)b=f}};Object.keys(S.days||{}).forEach(d=>q((S.days[d]||{})[k]));q((S.hist||{})[k])}catch(e){}return b}
 function weekP(wi){let d=0,t=0;PLAN.sessions.forEach(s=>{const x=totals(s,wi);if(!x.t)return;t+=x.t;d+=Math.max(x.d,logP103(wi+'|'+s.id)*x.t)});return t?d/t:0}
 function renderWeeks(){
   $('weeks').innerHTML=PLAN.weeks.map((w,i)=>`<button class="wk ${i===S.week?'on':''} l${lvl(weekP(i))}" data-w="${i}"><b>${w.label}</b><span>${fmtDate(w.date)}</span></button>`).join('');
@@ -1819,11 +1819,12 @@ function renderBanner(){
   else if(cur!=null&&cur>5)msg='Pain above 5/10 today: skip the jumps and the blasters. Keep the bike, the isometrics and the slow strength work.';
   else if(last.length===2&&last[0].v>3&&last[1].v>3&&PLAN.id!=='ski'&&PLAN.id!=='athletic')msg='Two sessions in a row above 3/10: reduce the load or the range for the rest of the week.';
   else if(last.length===2&&last[0].v>3&&last[1].v>3)msg='Two sessions in a row above 3/10: no jumps (landings, box jumps, TJT, blasters) for the rest of this week. Keep the bike, the isometrics and the slow strength work, then restart one level lower.';
+  if(!injSel().length)msg='';
   let bk='';{const t=todayStr();const has=Object.keys(S.hist).length>0;const age=S.lastBk?Math.floor((new Date(t)-new Date(S.lastBk))/864e5):null;
     if(false)bk=`<div class="banner bkb">${age==null?'You have not saved a backup yet.':'Last backup: '+age+' days ago.'}<div class="mrow"><button id="bkNow" style="flex:1.4">Back up now</button><button id="bkLater">Later</button></div></div>`}
   $('banner').innerHTML=(msg?`<div class="banner">${esc(msg)}</div>`:'')+bk+mornHtml();
   const bn=$('bkNow');if(bn)bn.onclick=()=>$('btnSet').click();const bl=$('bkLater');if(bl)bl.onclick=()=>{S.bkSnooze=todayStr();save();renderBanner()};
-  $('banner').querySelectorAll('[data-mq]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.morn[k]=+b.dataset.mq;save();renderBanner()});
+  $('banner').querySelectorAll('[data-mq]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.morn[k]=+b.dataset.mq;if(window.__mq141)__mq141(k,+b.dataset.mq);save();renderBanner()});
 }
 function secTitle(t){let x=t.split(/\. /)[0].replace(/\.$/,'');if(x.length>80)x=x.slice(0,78)+'…';return x}
 function simScore(a,b){
@@ -2145,7 +2146,7 @@ function snap(wi,sid){
   S.hist[k]={dur:durNow(k),date:(S.sdate&&S.sdate[k])||(S.hist[k]&&S.hist[k].date)||localToday(),pain:S.pain[k]==null?null:S.pain[k],notes:S.notes[k]||'',items,done:d,of:t,fin:!!S.fin[k]};
 }
 function histHtml(){
-  const e=Object.entries(S.hist).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||'')||b[0].localeCompare(a[0]));
+  const e=(window.__arc141?__arc141(1):Object.entries(S.hist)).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||'')||b[0].localeCompare(a[0]));
   if(!e.length)return '<div class="small muted">Nothing saved yet. Every set you tick is saved here automatically, and it is kept when you update the app.</div>';
   return '<div class="hist">'+e.map(([k,h])=>{const [wi,sid]=k.split('|');return `<details><summary>${esc(PLAN.weeks[+wi].label)} · ${esc(sid)} · ${esc(fmtDate(h.date))} · ${h.done}/${h.of} sets${h.pain!=null?' · pain '+h.pain:''}${S.morn[k]!=null&&S.morn[k]>=0?' · next day '+S.morn[k]:''}${h.dur?' · '+Math.round(h.dur/60)+' min':''}${h.fin?' · ✓ finished':''}</summary>`+
     h.items.map(i=>`<div class="li">${esc(i.n)} — ${esc(i.spec)}: ${i.done}/${i.of} sets${i.kg?' · '+esc(i.kg)+' kg':''}</div>`).join('')+(h.notes?`<div class="li muted">Note: ${esc(h.notes)}</div>`:'')+`</details>`}).join('')+'</div>'}
@@ -2339,10 +2340,11 @@ function drawClock(k){
 }
 // ---- next-morning knee check
 function todayStr(){return new Date().toISOString().slice(0,10)}
+function injQ141(){const a=injSel();if(!a.length)return '';if(!PLAN||!/^rh/.test(PLAN.id))return INJN();const F={rhpt:'knee',rhval:'knee',rhpfp:'knee',rhcmp:'knee',rhitb:'knee',rhsh:'shoulder',rhbk:'back',rhan:'ankle',rhhip:'hip',rhlh:'hip',rhhf:'hip',rhfai:'hip',rhwr:'wrist',rhel:'elbow',rhgr:'groin',rhhm:'hamstring',rhnk:'neck',rhpo:'neck'}[PLAN.id],G={kcomp:'knee',itb:'knee',lathip:'hip',hipflex:'hip',hipimp:'hip'};const b=a.filter(k=>(G[k]||k)===F);return b.length?(b.length>1?(F==='knee'?'Knee':'Hip'):INJS(b[0])):''}
 function mornHtml(){
-  const t=todayStr();const ks=Object.entries(S.hist).filter(([k,h])=>h.date&&h.date<t&&h.done>0&&S.morn[k]==null&&(new Date(t)-new Date(h.date))/864e5<=2).sort((a,b)=>b[1].date.localeCompare(a[1].date));
+  const iq=injQ141();if(!iq)return '';const t=todayStr();const ks=(window.__arc141?__arc141():Object.entries(S.hist)).filter(([k,h])=>h.date&&h.date<t&&h.done>0&&S.morn[k]==null&&(new Date(t)-new Date(h.date))/864e5<=2).sort((a,b)=>b[1].date.localeCompare(a[1].date));
   if(!ks.length)return '';const [k,h]=ks[0];const [wi,sid]=k.split('|');
-  return `<div class="banner mq"><div class="mqt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${INJN()} after ${esc(sid)} · ${esc(fmtDate(h.date))} · 0 none, 10 worst</div><div class="mrow">${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<button data-mq="${i}" data-k="${esc(k)}">${i}</button>`).join('')}<button data-mq="-1" data-k="${esc(k)}" style="flex:1.6">Skip</button></div></div>`;
+  return `<div class="banner mq"><div class="mqt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${iq} after ${esc(sid)} · ${esc(fmtDate(h.date))} · 0 none, 10 worst</div><div class="mrow">${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<button data-mq="${i}" data-k="${esc(k)}">${i}</button>`).join('')}<button data-mq="-1" data-k="${esc(k)}" style="flex:1.6">Skip</button></div></div>`;
 }
 // ---- charts (inline SVG, no library)
 const CC={pain:'#ec4624',morn:'#222a2a',ok:'#f39120',cap:'#ec4624'};
@@ -2624,7 +2626,7 @@ function openDay(d){loadCal();const ev=calEvents(),i=dayInfo(d,ev),tr=tripsOn(d)
      withProg(p,()=>{S.days=S.days||{};S.hist=S.hist||{};(S.days[d]=S.days[d]||{})[k]={done:1,of:1,dur:0,fin:true,mode:'',cmin:'',manual:1};
       if(!S.hist[k])S.hist[k]={dur:0,date:d,pain:null,notes:'',items:[],done:1,of:1,fin:true,manual:1};try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}});
      PLANC=null;closeSheet('sheetCal');renderCal()};
-      $('lgGo').onclick=()=>{const p=lp.value,P=PROGS[p],wi=P.single?0:+lw.value,sid=ls.value;window.__add129(d,p,wi,sid);withProg(p,()=>{S.sdate=S.sdate||{};S.sdate[wi+'|'+sid]=d;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}});closeSheet('sheetCal');PLANC=null;if(p==='custom'){useProg(p);S.week=wi;S.sess=sid;save();renderAll();window.scrollTo(0,0);return}renderCal()}}
+      $('lgGo').onclick=()=>{const p=lp.value,P=PROGS[p],wi=P.single?0:+lw.value,sid=ls.value;window.__add129(d,p,wi,sid);withProg(p,()=>{S.sdate=S.sdate||{};if(!(d>localToday()&&/^(mobility$|rh)/.test(p)))S.sdate[wi+'|'+sid]=d;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}});closeSheet('sheetCal');PLANC=null;if(p==='custom'){useProg(p);S.week=wi;S.sess=sid;save();renderAll();window.scrollTo(0,0);return}renderCal()}}
   tg('cAm','am');tg('cPm','pm');tg('cTg','tango');
   $('cNote').oninput=()=>{const v=$('cNote').value.trim();const c=CAL.days[d]||(CAL.days[d]={});if(v)c.note=v;else delete c.note;if(!Object.keys(c).length)delete CAL.days[d];saveCal()};
   $('cNote').onblur=()=>renderCal();
@@ -2703,9 +2705,9 @@ function closeSheet(id){$(id).classList.remove('on')}
 window.weekHtml98=()=>{
   const w=PLAN.weeks[S.week],COL=['#ec4624','#f39120','#4fbbbc','#222a2a'];
   const rows=PLAN.sessions.map((se,ix)=>{const k=S.week+'|'+se.id,t=totals(se,S.week);if(!t.t)return '';const m=durNow(k)?Math.round(durNow(k)/60)+' min':'– min';const p=S.pain[k]==null?'–':S.pain[k];const nm=PLAN.single?(se.tab||se.id):((se.pre||('Day '+se.id.replace(/\D/g,'')+' · ')).replace(/\s*·\s*$/,''));
-    return `<div class="rw98"><i style="background:${COL[ix%4]}"></i><span class="mid"><b>${esc(nm)}</b><small>${t.d}/${t.t} sets · ${m}${PLAN.knee?' · knee '+p+'/10':''}</small></span><span class="ck${S.fin[k]?' on':''}">${S.fin[k]?'✓':''}</span></div>`}).join('');
+    return `<div class="rw98"><i style="background:${COL[ix%4]}"></i><span class="mid"><b>${esc(nm)}</b><small>${t.d}/${t.t} sets · ${m}${PLAN.knee?' · '+INJN().toLowerCase()+' '+p+'/10':''}</small></span><span class="ck${S.fin[k]?' on':''}">${S.fin[k]?'✓':''}</span></div>`}).join('');
   let d=0,t=0,mn=0,mp=null;PLAN.sessions.forEach(se=>{const k=S.week+'|'+se.id,x=totals(se,S.week);d+=x.d;t+=x.t;mn+=Math.round(durNow(k)/60);if(S.pain[k]!=null)mp=Math.max(mp==null?0:mp,S.pain[k])});
-  const tot=`<div class="rw98 tot"><i style="background:#173a3c"></i><span class="mid"><b>Total</b><small>${d}/${t} sets · ${mn} min${PLAN.knee?' · highest knee '+(mp==null?'–':mp)+'/10':''}</small></span></div>`;
+  const tot=`<div class="rw98 tot"><i style="background:#173a3c"></i><span class="mid"><b>Total</b><small>${d}/${t} sets · ${mn} min${PLAN.knee?' · highest '+INJN().toLowerCase()+' '+(mp==null?'–':mp)+'/10':''}</small></span></div>`;
   return `<h2 class="ph98">Progress &amp; week</h2><div class="gl98">${[w.label,w.phase,w.date?'week of '+fmtDate(w.date):''].filter(Boolean).map(esc).join(' · ')}</div>
   ${w.emom!=null?`<div class="gl98">Week targets</div><div class="card wkcard"><dl><dt>TJT EMOM</dt><dd>${esc(w.emom)} min (D1 / D3)</dd><dt>Landings</dt><dd>${esc(w.landing)}</dd><dt>Blasters (D2)</dt><dd>${esc(w.blasters)}</dd><dt>Chassis grind</dt><dd>${esc(w.chassis)}</dd><dt>D4 circuit</dt><dd>${esc(w.circuit)}</dd></dl></div>`:''}
   <div class="gl98">This week</div><div class="ls98">${rows}${tot}</div>`;
@@ -2735,8 +2737,8 @@ function syncPayload(){
   PORDER.forEach(id=>{if(id==='protocol')return;withProg(id,()=>{
     const dm={};Object.keys(S.days||{}).forEach(d=>Object.keys(S.days[d]).forEach(k=>(dm[k]=dm[k]||[]).push(d)));
     Object.keys(S.hist||{}).forEach(k=>{if(!dm[k]&&S.hist[k].date)dm[k]=[S.hist[k].date]});
-    Object.keys(dm).forEach(k=>{const sp=k.split('|'),wi=+sp[0],sid=sp[1],w=PLAN.weeks[wi];if(!w)return;const h=S.hist[k]||{};
-      dm[k].forEach(d=>{const dd=(S.days&&S.days[d]&&S.days[d][k])||{};const sec=dd.dur||h.dur||0,cmn=+(dd.cmin||(S.cmin&&S.cmin[k])||0),min=(id==='cardio'&&cmn)?cmn:(sec?Math.round(sec/60):'');const rd=(CAL.days[d]||{}).r||'';
+    Object.keys(dm).forEach(k=>{const sp=k.split('|'),wi=+sp[0],sid=sp[1],w=PLAN.weeks[wi];if(!w)return;const h0=S.hist[k]||{};
+      dm[k].forEach(d=>{const dd=(S.days&&S.days[d]&&S.days[d][k])||{};const h=(h0.date!==d&&dd.items&&dd.items.length)?Object.assign({},dd,{date:d}):h0;const sec=dd.dur||h.dur||0,cmn=+(dd.cmin||(S.cmin&&S.cmin[k])||0),min=(id==='cardio'&&cmn)?cmn:(sec?Math.round(sec/60):'');const rd=(CAL.days[d]||{}).r||'';
         const se=PLAN.sessions.find(z=>z.id===sid),di=PLAN.sessions.findIndex(z=>z.id===sid)+1;
         const lab=PLAN.single?((se&&se.tab)||sid):(PLAN.name+' '+w.label+' D'+di);
         ent.push({d,id,lab,min:+min||0,name:PLAN.name,wd:w.label+' D'+di,mode:dd.mode||(S.mode&&S.mode[k])||(id==='cardio'&&lab==='Swim'?'Swim':'')});
@@ -4900,7 +4902,7 @@ const _od66=openDay;openDay=function(d){_od66.apply(this,arguments);try{
 }catch(e){console.error('v66',e)}
 
 // ---- v67: tell the Sheet how many sessions are finished, so it saves a Drive backup after each one
-try{const _sp67=syncPayload;syncPayload=function(){const p=_sp67.apply(this,arguments);try{let n=0;PORDER.forEach(id=>{if(id==='protocol')return;withProg(id,()=>{Object.keys(S.hist||{}).forEach(k=>{const h=S.hist[k];if(h&&(h.fin||h.manual)&&h.done>0)n++})})});p.sessFin=n}catch(e){}return p};}catch(e){console.error('v67',e)}
+try{const _sp67=syncPayload;syncPayload=function(){const p=_sp67.apply(this,arguments);try{let n=0;PORDER.forEach(id=>{if(id==='protocol')return;withProg(id,()=>{Object.keys(S.hist||{}).forEach(k=>{const h=S.hist[k];if(h&&(h.fin||h.manual)&&h.done>0)n++});if(/^(mobility$|rh)/.test(id))Object.keys(S.days||{}).forEach(d=>Object.keys(S.days[d]).forEach(k=>{const h=S.days[d][k],q=(S.hist||{})[k];if(h&&h.items&&h.fin&&h.done>0&&!(q&&q.date===d))n++}))})});p.sessFin=n}catch(e){}return p};}catch(e){console.error('v67',e)}
 
 // ---- v68: Plan <year> lists only that year's blocks and trips (dates clipped to the year)
 try{const _pr68=planRows;planRows=function(){const y=String(CALY),a=y+'-01-01',z=y+'-12-31';const bl=planBlocks();const rows=[];
@@ -7450,7 +7452,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v140</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v141</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7792,7 +7794,7 @@ rhInit102();
 /*v102b: rehab level suggestions from pain, PR tag, easy-week hint*/
 window.rhPain102=function(){try{const o=JSON.parse(localStorage.getItem('rhpain102')||'{}');if(CUR&&/^rh/.test(CUR)){const a=o[CUR]=o[CUR]||{};Object.keys(S.hist||{}).forEach(k=>{const h=S.hist[k];if(h&&h.pain!=null&&h.date)a[h.date]=h.pain});localStorage.setItem('rhpain102',JSON.stringify(o))}return (o[CUR]||{})}catch(e){return {}}};
 const _rc=window.rhChooser102;window.rhChooser102=function(){_rc();try{const m=document.getElementById('main');if(!m||!CUR||!/^rh/.test(CUR)||rhProgs102().indexOf(CUR)<0)return;m.querySelectorAll('.rhsg102').forEach(e=>e.remove());const a=rhPain102();const ds=Object.keys(a).sort();const td=localToday();const N=PROGS[CUR].sessions[0]._all.filter(i=>i.t==='sec').length;const l=rhLevel102(CUR)||N;let msg='',to=0;const last=ds[ds.length-1];const rec=ds.filter(d=>d>=addD(td,-14));
- if(last&&a[last]>=4&&last>=addD(td,-3)&&l>1){msg='Knee pain was '+a[last]+'/10 on '+last.slice(5).replace('-','/')+'. Do Block 1 only today?';to=1}
+ if(last&&a[last]>=4&&last>=addD(td,-3)&&l>1){msg='Pain was '+a[last]+'/10 on '+last.slice(5).replace('-','/')+'. Do Block 1 only today?';to=1}
  else if(l<N&&rec.length>=3&&rec.every(d=>a[d]<=3)){msg='Pain stayed at 3 or below on your last '+rec.length+' sessions. Move up to Blocks 1–'+(l+1)+'?';to=l+1}
  if(!msg)return;const d=document.createElement('div');d.className='rhsg102';d.innerHTML='<span>'+esc(msg)+'</span><button>'+(to===1?'Block 1 only':'Move up')+'</button>';d.querySelector('button').onclick=()=>{rhSetLevel102(CUR,to);renderMain()};const lv=m.querySelector('.rhlv102');if(lv)lv.after(d)}catch(e){}};
 window.pr102=function(){try{document.querySelectorAll('.ex[data-k]').forEach(c=>{c.querySelectorAll('.pr102').forEach(e=>e.remove());const k=c.dataset.k,pr=k.split('|'),wi=+pr[0],id=pr.slice(1).join('|');const v=parseFloat(S.kg&&S.kg[k]);if(!(v>0)||wi<1)return;let best=0;for(let j=0;j<wi;j++){const x=parseFloat(S.kg[j+'|'+id]);if(x>best)best=x}if(best>0&&v>best){const n=c.querySelector('.nm');if(n){const s=document.createElement('span');s.className='pr102';s.textContent='PR';n.appendChild(s)}}})}catch(e){}};
@@ -8914,6 +8916,42 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  E('pushjerk',/^Medicine Ball Russian Twist/,i=>{i.w.forEach(w=>{if(w&&!w.kg)w.kg=6});if(!/kg/.test(i.unit||''))i.unit=(i.unit||'')+' · kg ball, both hands'});
  E('athletic',/^Single-Arm Overhead Carry/,i=>{i.unit='RIR 2 · kg one dumbbell, one hand'});
 }catch(e){console.error('v140',e)}})();
+</script><script>
+/* v141: mobility and rehab start fresh every day; each day stays in the log under its own date */
+(function(){try{const is=id=>/^(mobility$|rh)/.test(id||'');
+ const load=id=>{try{return JSON.parse(localStorage.getItem(keyFor(id))||'null')}catch(e){return null}};
+ const put=(id,j)=>{localStorage.setItem(keyFor(id),JSON.stringify(j));if(PLAN&&PLAN.id===id)S=getState(id)};
+ const last=(j,k)=>Object.keys(j.days||{}).filter(d=>j.days[d]&&j.days[d][k]&&j.days[d][k].done>0).sort().pop();
+ const arch=(id,j,k)=>{const h=(j.hist||{})[k];if(!h)return;const sd=(j.sdate||{})[k];
+  if(/^rh/.test(id)&&h.pain!=null&&h.date)try{const o=JSON.parse(localStorage.getItem('rhpain102')||'{}');(o[id]=o[id]||{})[h.date]=h.pain;localStorage.setItem('rhpain102',JSON.stringify(o))}catch(e){}
+  if(!(h.done>0))return;const d=(sd&&j.days&&j.days[sd]&&j.days[sd][k]&&sd)||last(j,k)||h.date;if(!d)return;
+  j.days=j.days||{};const L=j.days[d]=j.days[d]||{},o=L[k]||{};
+  L[k]=Object.assign({},h,o,{items:(h.items&&h.items.length)?h.items:(o.items||[]),notes:h.notes||o.notes||'',pain:h.pain!=null?h.pain:(o.pain==null?null:o.pain)});
+  const m=(j.morn||{})[k];if(m!=null)L[k].morn=m;delete L[k].date};
+ const wipe=(id,j,s)=>{const k='0|'+s.id;['done','th'].forEach(q=>{const M=j[q];if(!M)return;new Set([].concat(s.items||[],s._all||[])).forEach(it=>{if(it&&it.id){delete M['0|'+it.id];delete M['0|'+it.id+'|r']}});delete M[k+'-ALL']});
+  ['notes','fin','hist','sdate','cmin','cq','mode','nodel94','pain','morn','dur','t0'].forEach(q=>{if(j[q])delete j[q][k]});
+  if(j.extra&&j.extra[k])j.extra[k].forEach(x=>{x.done=[]})};
+ const fill=(id,k,d)=>withProg(id,()=>{const L=((S.days||{})[d]||{})[k],s=PLAN.sessions.find(z=>'0|'+z.id===k);if(!L||!(L.done>0)||!s)return;let left=L.done;const by={};(L.items||[]).forEach(i=>{by[i.n]=i.done});const has=(L.items||[]).length>0;
+   visibleEx(s,0).filter(x=>x.t==='ex').forEach(x=>{const key='0|'+x.id,n=nSets(x,0),nm=S.swap[key]?S.swap[key].name:x.name,t=parseName(nm).title;const c=Math.min(n,has?(by[t]||0):left);if(!has)left-=c;S.done[key]=Array.from({length:n},(_,i)=>i<c?1:0)});
+   S.notes[k]=L.notes||'';if(!S.notes[k])delete S.notes[k];if(L.pain!=null)S.pain[k]=L.pain;if(L.dur)S.dur[k]=L.dur;if(L.fin)S.fin[k]=1;
+   S.hist[k]={dur:L.dur||0,date:d,pain:L.pain==null?null:L.pain,notes:L.notes||'',items:L.items||[],done:L.done,of:L.of,fin:!!L.fin};localStorage.setItem(SKEY,JSON.stringify(S))});
+ const roll=()=>{const td=localToday();let ch=false;Object.keys(PROGS).filter(is).forEach(id=>{const j=load(id);if(!j||j.r141===td)return;let wait=false;
+   PROGS[id].sessions.forEach(s=>{const k='0|'+s.id,t=((j.days||{})[td]||{})[k];if(t&&t.done>0)return;if(j.t0&&j.t0[k]&&Date.now()-j.t0[k]<3*36e5){wait=true;return}arch(id,j,k);wipe(id,j,s)});
+   if(!wait)j.r141=td;put(id,j);ch=true});return ch};
+ window.__roll141=roll;
+ // archived days next to the last session: for the next-morning question (latest day) and the history list (all)
+ window.__arc141=all=>{const e=Object.entries(S.hist||{});if(!PLAN||!is(PLAN.id))return e;const seen={};e.forEach(([k,h])=>{seen[k+h.date]=1});
+  const o=[];Object.keys(S.days||{}).forEach(d=>Object.keys(S.days[d]).forEach(k=>{const h=S.days[d][k];if(!h||!h.items||seen[k+d]||(!all&&h.morn!=null))return;o.push([k,Object.assign({},h,{date:d})])}));return e.concat(o)};
+ window.__mq141=(k,v)=>{if(!PLAN||!is(PLAN.id)||(S.hist||{})[k]&&S.hist[k].date<localToday())return;const d=Object.keys(S.days||{}).filter(x=>x<localToday()&&S.days[x][k]&&S.days[x][k].items&&S.days[x][k].morn==null).sort().pop();if(d)S.days[d][k].morn=v;delete S.morn[k]};
+ // back from a past day opened in the calendar: today's own state again
+ const back=id=>{const td=localToday(),j=load(id);if(!j||!j.sdate)return;const ks=PROGS[id].sessions.filter(s=>{const d=j.sdate['0|'+s.id];return d&&d!==td});if(!ks.length)return;ks.forEach(s=>{arch(id,j,'0|'+s.id);wipe(id,j,s)});put(id,j);ks.forEach(s=>fill(id,'0|'+s.id,td));if(PLAN&&PLAN.id===id)S=getState(id)};
+ const _op=openProg;openProg=function(id){if(is(id)){roll();back(id)}return _op.apply(this,arguments)};
+ const _pl=openPlanned94;openPlanned94=function(x,d){try{if(x&&is(x.p)){roll();const k='0|'+x.sid,j=load(x.p),td=localToday();if(j&&d!==td&&j.days&&j.days[d]&&j.days[d][k]&&j.days[d][k].done>0&&(j.sdate||{})[k]!==d){arch(x.p,j,k);wipe(x.p,j,PROGS[x.p].sessions.find(s=>s.id===x.sid));put(x.p,j);fill(x.p,k,d)}else if(d===td)back(x.p);else if(j&&(j.hist||{})[k]){arch(x.p,j,k);put(x.p,j)}}}catch(e){console.error('v141 p',e)}return _pl.apply(this,arguments)};
+ // the app left open overnight: the new day when you come back to it
+ let day=localToday();const wake=()=>{if(document.hidden)return;const n=localToday();if(n===day)return;day=n;roll();PLANC=null;if(CUR===null||CUR==='cal'||is(CUR))renderAll()};
+ document.addEventListener('visibilitychange',wake);addEventListener('pageshow',wake);addEventListener('focus',wake);
+ roll();
+}catch(e){console.error('v141',e)}})();
 </script><script>
 window.__ld=0;try{PLANC=null;renderAll()}catch(e){console.error('v139',e)}
 (function(){var go=function(){requestAnimationFrame(function(){requestAnimationFrame(window.__show)})};
