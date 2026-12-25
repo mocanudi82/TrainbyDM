@@ -2458,7 +2458,7 @@ function dayInfo(d,ev){const c=CAL.days[d]||{};const e=ev[d]||[];
   return {c,e,am,pm,tango:!!c.tango,train:e.filter(x=>x.p!=='mobility'),mobAny:am||pm||kn}}
 function calSummary(ev,from,to){let ses=0,mob=0,tan=0,trip=0,cardio=0,act=0;
   for(let d=new Date(from+'T12:00:00');;d.setDate(d.getDate()+1)){const ds=dsF(d.getFullYear(),d.getMonth(),d.getDate());if(ds>to)break;
-    const i=dayInfo(ds,ev);ses+=i.train.length;cardio+=i.train.filter(x=>x.p==='cardio').length;if(i.mobAny)mob++;if(i.tango)tan++;if(tripsOn(ds).length)trip++;if(i.train.length)act++}
+    const i=dayInfo(ds,ev);ses+=i.train.filter(x=>!/^rh/.test(x.p)).length;cardio+=i.train.filter(x=>x.p==='cardio').length;if(i.mobAny)mob++;if(i.tango)tan++;if(tripsOn(ds).length)trip++;if(i.train.length)act++}
   return {ses,mob,tan,trip,cardio,act}}
 function calCard(){loadCal();const ev=calEvents();const t=calSummary(ev,CALY+'-01-01',CALY+'-12-31');
   return `<button class="pcard" data-p="cal"><span class="pdot" style="background:#222a2a;color:#f39120">CAL</span><span class="pmid"><b>Calendar</b><small>${esc(wkText(planNow())||t.ses+' sessions')}</small></span><span class="pgo">›</span></button>`}
@@ -2581,7 +2581,7 @@ function renderCal(){loadCal();const ev=calEvents();const today=localToday();if(
     for(let d=1;d<=nd;d++){const ds=dsF(CALY,m,d),i=dayInfo(ds,ev),tr=tripsOn(ds);
       const pend=(PL[ds]||[]).filter(x=>!x.done);const mk5=window.__mk135(ds,ev,PL);const dots=mk5.filter(x=>x.d).map(x=>x.p).map(p=>`<i style="background:${DC(p)}"></i>`).join('')+mk5.filter(x=>!x.d).map(x=>x.p).map(p=>`<i class="pl${addD(ds,6-((new Date(ds+'T12:00:00').getDay()+6)%7))<today?' x':''}" style="border-color:${DC(p)};--c:${DC(p)}"></i>`).join('');
       const mk=(i.am?'☀':'')+(i.pm?'☾':'')+(i.tango?'♪':'');
-      const allP=(PL[ds]||[]);const cmp=(ds<today&&mk5.length)?(mk5.every(x=>x.d)?'cok':mk5.some(x=>x.d)?'cpa':'cmis'):'';wP+=allP.length;wD+=allP.filter(x=>x.done).length;wEnd=ds;
+      const allP=(PL[ds]||[]);const mk6=mk5.filter(x=>!/^rh/.test(x.p));const cmp=(ds<today&&mk6.length)?(mk6.every(x=>x.d)?'cok':mk6.some(x=>x.d)?'cpa':'cmis'):'';wP+=allP.length;wD+=allP.filter(x=>x.done).length;wEnd=ds;
       h+=`<button class="cd ${cmp} ${ds===today?'td':''} ${tr.length?(tr[0].kind==='other'?'to':'ts'):''} ${tr.length&&tr[0].maybe?'tm':''}" data-d="${ds}">${d}${i.c.note?'<span class="cm">✎</span>':''}<div class="dt">${dots}</div><div class="mk">${mk}</div></button>`;if((off+d)%7===0){h+=scoreCell();wP=0;wD=0}}
     {const rem=(off+nd)%7;if(rem){for(let i=rem;i<7;i++)h+='<div class="cd e"></div>';h+=scoreCell()}}
     h+='</div>'}
@@ -4779,7 +4779,7 @@ exCard=function(ex,wi){let h=_ec60.apply(this,arguments);
     if(ladder){tg='of 45 (21-15-9)';ph='45'}
     else if(sg){const rr=hi(R);if(sg.u==='s'){tg=sg.n+' s each round';ph=''}else if(rr&&!/AMRAP/i.test(txt)){ph=String(hi(sg.n)*rr);tg=sg.n+' × '+rr;tot=1}else{tg=sg.n+(/AMRAP/i.test(txt)?' / round':'');ph=String(hi(sg.n))}}
     if(!tot)box.push(fld('m'+i,n,tg,ph));
-    if(/hang|dirty clean/i.test(n)){let rk=0,bw=0;try{rk=+PROF.rm.squat||0;const lb=lastOf(PROF.bw);bw=lb?numv(lb.v)||0:0}catch(x){};const rec=rk?Math.round(rk*0.4/2.5)*2.5:(bw?Math.round(bw*0.35/2.5)*2.5:0);kgf.push(fld('m'+i+'kg','Hang/Dirty Clean kg',rec?'rec. '+rec+(rk?' (40% of squat 1RM)':' (35% of body weight)'):'',rec?String(rec):''))}});box.push(...kgf)}
+    if(/\bhang (?:power )?clean|hang\/|dirty clean/i.test(n)){let rk=0,bw=0;try{rk=+PROF.rm.squat||0;const lb=lastOf(PROF.bw);bw=lb?numv(lb.v)||0:0}catch(x){};const rec=rk?Math.round(rk*0.4/2.5)*2.5:(bw?Math.round(bw*0.35/2.5)*2.5:0);kgf.push(fld('m'+i+'kg','Hang/Dirty Clean kg',rec?'rec. '+rec+(rk?' (40% of squat 1RM)':' (35% of body weight)'):'',rec?String(rec):''))}});box.push(...kgf)}
   else{const mm=/(\d+(?:\s*[-–]\s*\d+)?)\s*(?:x\s*)?(?:reps\b|[A-Z])/.exec(txt);const sg=segs[0];}
   if(!box.length)return h;
   h=h.replace(/(<div class="links">)/,`<div class="f4l">${box.join('')}</div>$1`)}catch(e){console.error('v60b',e)}
@@ -5537,14 +5537,21 @@ try{const _ec124=exCard;exCard=function(ex,wi){let h=_ec124.apply(this,arguments
   else if(/goblet/i.test(nm))lab='kg in each hand (goblet squat: one dumbbell, both hands)';
   h=h.replace(/(<div class="nm">[\s\S]*?<\/div>)/,'$1<div class="kgu2 muted" style="font-size:13px;margin:2px 0 0">'+lab+'</div>')}catch(e){}
  return h}}catch(e){console.error('v124',e)}
+const LD140=[["DB incline 2x22-26kg | Deadlift 100-117.5kg","Dumbbell incline 22–26 kg in each hand · Deadlift 100–117.5 kg"],["Bodyweight (DB 10-14kg on curtsey squat)","Curtsey squat: one dumbbell 10–14 kg, both hands"],["DB bench 2x22-26kg | KB rows 2x18-22kg","Dumbbell bench 22–26 kg in each hand · Kettlebell row 16–20 kg in each hand"],["RDL 65-70kg | Front Squat 50-62.5kg","Romanian deadlift 65–70 kg · Front squat 50–62.5 kg"],["DB 2x18-22kg floor press | Med ball","Floor press: dumbbell 18–22 kg in each hand · Slam ball 8–10 kg"],["Wall ball 9kg / med ball 8-10kg","Wall ball 9 kg · Med ball 8–10 kg"],["Bench 60-70kg | Squat 60-77.5kg","Barbell bench 60–70 kg · Back squat 60–77.5 kg"],["DB 2x14-18kg | Med ball 8-10kg","Dumbbell 14–18 kg in each hand · Slam ball 8–10 kg"],["KB 2x17-21kg / med ball 8-10kg","Kettlebell 16–20 kg in each hand · Slam ball 8–10 kg"],["DB 2x14-18kg / med ball 6-9kg","Dumbbell 14–18 kg in each hand · Med ball 6–9 kg"],["DB 2x14-16kg / med ball 6-9kg","Dumbbell 14–16 kg in each hand · Med ball 6–9 kg"],["DB/KB 1x16-20kg for RFESS","Split squat: one dumbbell 16–20 kg, both hands"],["DB 2x14-18kg / box 60cm","Dumbbell 14–18 kg in each hand"],["Wall ball 9kg / KB 21kg","Wall ball 9 kg · Kettlebell 20 kg"],["Light DB/med ball 6-8kg","Med ball or one dumbbell 6–8 kg, both hands"],["Back Squat 62.5–72.5 kg","Back squat 62.5–72.5 kg"],["Light-mod KB/DB 12-16kg","One kettlebell or dumbbell 12–16 kg, one hand"],["Deadlift 92.5–107.5 kg","Deadlift 92.5–107.5 kg"],["Deadlift 122.5–130 kg","Deadlift 122.5–130 kg"],["Light med ball 6-8kg","Med ball 6–8 kg"],["DB 12-16kg for press","Dumbbell 12–16 kg in each hand"],["1x KB 21-26kg / band","Carry: kettlebell 24 kg, one hand · Band press"],["1x KB 23-30kg / band","Carry: kettlebell 24–32 kg, one hand · Band press"],["Clean bar 45–47.5 kg","Barbell 45–47.5 kg"],["Bench Press 52.5 kg","Barbell bench 52.5 kg"],["Bench Press 57.5 kg","Barbell bench 57.5 kg"],["Light KB/DB 12-16kg","One kettlebell or dumbbell 12–16 kg, one hand"],["DB/KB 19-26kg / box","Dumbbell 10–12 kg in each hand"],["DB bench 2x18–22 kg","Dumbbell bench 18–22 kg in each hand · Deadlift 92.5–100 kg"],["DB 4-6kg for raises","Raises: dumbbell 4–6 kg in each hand"],["Back Squat 72.5 kg","Back squat 72.5 kg"],["Back Squat 67.5 kg","Back squat 67.5 kg"],["Bar 20-30kg / box","Barbell 20–30 kg"],["DB 10-14kg / band","Dumbbell 10–14 kg in each hand"],["Bench Press 60 kg","Barbell bench 60 kg"],["Deadlift 107.5 kg","Deadlift 107.5 kg"],["Deadlift 112.5 kg","Deadlift 112.5 kg"],["KB 26-30kg / box","Goblet 28 kg, one dumbbell, both hands"],["Back Squat 75 kg","Back squat 75 kg"],["1x DB/KB 20-24kg","Goblet 20–24 kg, one dumbbell, both hands"],["1x DB/KB 21-26kg","Goblet 24–26 kg, one dumbbell, both hands"],["DB 20-24kg (row)","Row: dumbbell 20–24 kg, one hand"],["Pull-up + 7.5 kg","Pull-up +7.5 kg"],["Med ball 8-10kg","Slam ball 8–10 kg"],["Bar 62.5-72.5kg","Barbell 62.5–72.5 kg"],["Bar 32.5-37.5kg","Barbell 32.5–37.5 kg"],["Deadlift 115 kg","Deadlift 115 kg"],["Clean bar 40 kg","Barbell clean 40 kg"],["Bar 32.5–35 kg","Barbell 32.5–35 kg"],["Light DB 5-8kg","Raises: dumbbell 5–8 kg in each hand"],["2x KB 17-21kg","Kettlebell 2 × 16 kg"],["Wall ball 9kg","Wall ball 9 kg"],["Bar 50-62.5kg","Barbell 50–62.5 kg"],["1x KB 21-26kg","Kettlebell 24 kg"],["DB 2x14-18kg","Dumbbell 14–18 kg in each hand"],["DB 2x14-16kg","Dumbbell 14–16 kg in each hand"],["DB 2x12-16kg","Dumbbell 12–16 kg in each hand"],["DB 2x16-20kg","Dumbbell 16–20 kg in each hand"],["Plate 5-10kg","Plate 5–10 kg on the back"],["Bar 30-35kg","Barbell 30–35 kg"],["Bar 35-40kg","Barbell 35–40 kg"],["KB 21-26kg","Kettlebell 24 kg"],["KB 17-21kg","Kettlebell 16–20 kg"],["DB 12-16kg","Dumbbell 12–16 kg in each hand · Goblet squat: one dumbbell, both hands"],["Empty bar","Empty bar 20 kg"],["80kg","Back squat 80 kg"]];
 // ---- v125: a suggested load on every loaded move (F4R metcons, sandbag work, anything without a kg box)
 try{const _ec125=exCard;exCard=function(ex,wi){let h=_ec125.apply(this,arguments);
  try{const nm=String(ex&&ex.name||'');
-  const hasNum=/class="kg"[^>]*placeholder="[0-9.]+/.test(h)||/class="kg"[^>]*value="[0-9.]+/.test(h);
+  const pid=PLAN&&PLAN.id;if(/^(nogym|mobility)$|^rh/.test(pid)||/leg swing|arm circle/i.test(nm))return h;
+  const h0=h.replace(/<input class="kg"[^>]*data-f4[^>]*>/g,'');
+  const hasNum=/class="kg"[^>]*placeholder="[0-9.]+/.test(h0)||/class="kg"[^>]*value="[0-9.]+/.test(h0);
   if(hasNum)return h;
+  if(pid==='conditioning'){const lm=/Load:\s*([^\n]+)/.exec(ex.note||'');if(lm){const q=lm[1].replace(/×/g,'x').trim(),f=/banded kb/i.test(nm)?['','Kettlebell 12 kg, one hand, light band']:LD140.find(x=>q.indexOf(x[0])===0);
+    h=h.replace(/<div class="kgu2 muted"[^>]*>[^<]*<\/div>/,'');if(!f)return h;let tx=f[1];if(tx==='Kettlebell 24 kg'){if(/suitcase|front-rack|single-arm/i.test(nm))tx+=', one hand';else if(/swing|goblet/i.test(nm))tx+=', both hands'}
+    return h.replace(/(<div class="nm">[\s\S]*?<\/div>)/,'$1<div class="kgu2 muted" style="font-size:14px;margin:2px 0 0;font-weight:600">Suggested · '+tx+'</div>')}
+   if(/^S[4-9]$/.test(S.sess))return h}
   const R=[[/dumbbell crawl/i,()=>'Dumbbell 10 kg in each hand'],[/dumbbell pass/i,()=>'Dumbbell 8 kg (one, passed between hands)'],[/pallof/i,()=>'Cable 16 kg'],[/banded kb/i,()=>'Kettlebell 12 kg'],[/gorilla row/i,()=>'Kettlebell 16 kg in each hand'],[/med-?ball slam|ball slam|wallball|wall ball/i,()=>'Ball 9 kg (or a 10 kg sandbag)'],[/lateral raise/i,()=>'Dumbbell 8 kg in each hand'],[/floor press/i,()=>'Dumbbell 22 kg in each hand'],[/push press|front squat/i,()=>'Barbell 40 kg'],[/single-arm row/i,()=>'Dumbbell 24 kg in one hand'],[/single-leg curl/i,()=>'Cable 20 kg'],[/drop lunge/i,()=>'Dumbbell 10 kg in each hand'],
    [/deadlift[^%]*\((\d+)-(\d+)%/i,m=>'Deadlift '+r25(150*m[1]/100)+'–'+r25(150*m[2]/100)+' kg'],
-   [/deadlift/i,()=>'Deadlift 100 kg'],
+   [/single-leg.*deadlift/i,()=>''],[/deadlift/i,()=>'Deadlift 100 kg'],[/medicine ball/i,()=>'Ball 6 kg'],
    [/tempo back squat/i,()=>'Back squat 65 kg'],[/back squat/i,()=>'Back squat 75 kg'],
    [/heavy goblet/i,()=>'Goblet 28 kg (one dumbbell)'],[/goblet/i,()=>'Goblet 24 kg (one dumbbell)'],
    [/bench press.*(heavy)|heavy.*bench/i,()=>'Barbell bench 65 kg'],[/\bbench press/i,()=>/\bDB\b|dumbbell/i.test(nm)?'Dumbbell 24 kg in each hand':'Barbell bench 55 kg'],
@@ -5564,7 +5571,7 @@ try{const _ec125=exCard;exCard=function(ex,wi){let h=_ec125.apply(this,arguments
   if(!out.length)return h;
   const txt='Suggested · '+out.slice(0,3).join(' · ');
   h=h.replace(/<div class="kgu2 muted"[^>]*>[^<]*<\/div>/,'');
-  if(/class="kg"/.test(h)&&/class="kg"[^>]*placeholder="(kg)?"/.test(h)){const n=(out[0].match(/(\d+(?:\.\d+)?)\s*kg/)||[])[1];if(n)h=h.replace(/(class="kg"[^>]*)placeholder="(kg)?"/,'$1placeholder="'+n+'"')}
+  if(/class="kg"/.test(h)&&/class="kg"[^>]*placeholder="(kg)?"/.test(h)){const n=(out[0].match(/(\d+(?:\.\d+)?)\s*kg/)||[])[1];if(n)h=h.replace(/(class="kg"(?![^>]*data-f4)[^>]*)placeholder="(kg)?"/,'$1placeholder="'+n+'"')}
   h=h.replace(/(<div class="nm">[\s\S]*?<\/div>)/,'$1<div class="kgu2 muted" style="font-size:14px;margin:2px 0 0;font-weight:600">'+txt+'</div>')}catch(e){}
  return h}}catch(e){console.error('v125',e)}
 /*V126*/
@@ -5580,10 +5587,14 @@ try{const _pw134=planWeeks;let _g134=0;planWeeks=function(){const r=_pw134.apply
    const w=p.find(x=>x.mon===lastMon);if(w)return [w].concat(r)}}catch(e){}
  return r}}catch(e){console.error('v134',e)}
 /*V135*/
-const wd135=x=>{try{const P=PROGS[x.p];if(x.p==='cardio')return x.sid==='VO2'?'VO₂':x.sid;if(!P||x.p==='protocol'||x.p==='mobility')return '';const i=P.sessions.findIndex(z=>z.id===x.sid);let w,d;
+const wd135=x=>{try{const P=PROGS[x.p];if(x.p==='cardio')return x.sid==='VO2'?'VO₂':x.sid;if(/^rh/.test(x.p))return 'Rehab';if(!P||x.p==='protocol'||x.p==='mobility')return '';const i=P.sessions.findIndex(z=>z.id===x.sid);let w,d;
  if(x.p==='athletic'){w=x.wi*2+(i>=3?2:1);d=(i%3)+1}else{w=x.wi+1;const n=parseInt(String(x.sid).replace(/\D/g,''),10);d=isFinite(n)&&n>0?n:i+1}
  return 'W'+w+' '+(/^(athletic|strength)$/.test(x.p)?x.sid:'D'+d)}catch(e){return ''}};
-const _rc135=renderCal;renderCal=function(){_rc135.apply(this,arguments);try{const it=planItems(),ev5=calEvents();document.querySelectorAll('#main .cd[data-d]').forEach(c=>{const o=c.querySelector('.wd135');if(o)o.remove();const L=(window.__mk135?__mk135(c.dataset.d,ev5,it):(it[c.dataset.d]||[])).map(wd135).filter(Boolean);if(!L.length)return;const e=document.createElement('div');e.className='wd135';L.slice(0,2).forEach(t=>{const r=document.createElement('div');r.textContent=t;e.appendChild(r)});c.appendChild(e)})}catch(e){}};
+const _rc135=renderCal;renderCal=function(){_rc135.apply(this,arguments);try{const it=planItems(),ev5=calEvents();document.querySelectorAll('#main .cd[data-d]').forEach(c=>{const o=c.querySelector('.wd135');if(o)o.remove();const L=(window.__mk135?__mk135(c.dataset.d,ev5,it):(it[c.dataset.d]||[])).map(wd135).filter(Boolean);
+ const mb={};(ev5[c.dataset.d]||[]).forEach(x=>{if(x.p==='mobility'&&!/^(AM|PM)$/.test(x.sid))mb[x.sid]=1});(it[c.dataset.d]||[]).forEach(x=>{if(x.p==='mobility'&&!mb[x.sid]&&!(x.done&&/^(AM|PM)$/.test(x.sid)))mb[x.sid]=x.done?1:0});
+ const dt=c.querySelector('.dt');if(dt&&!dt.querySelector('.mb140'))Object.keys(mb).slice(0,2).forEach(k=>{const i=document.createElement('i');i.className='mb140'+(mb[k]?'':' pl');if(mb[k])i.style.background=DC('mobility');else{i.style.borderColor=DC('mobility');i.style.setProperty('--c',DC('mobility'))}dt.appendChild(i)});
+ if(Object.keys(mb).length&&L.length<2)L.push('Mob');
+ if(!L.length)return;const e=document.createElement('div');e.className='wd135';L.slice(0,2).forEach(t=>{const r=document.createElement('div');r.textContent=t;e.appendChild(r)});c.appendChild(e)})}catch(e){}};
 /*V136*/
 (function(){const m=document.getElementById('main');if(!m)return;let x0=0,y0=0,t0=0,on=false,h=false,busy=false;
  const els=()=>[...m.querySelectorAll(':scope > .cnav, :scope > .cg, :scope > .ckey126')];
@@ -7439,7 +7450,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v139</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v140</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7830,7 +7841,7 @@ const p=document.getElementById('setPanel');if(p)void 0;
 (function(){const _r=renderCal;renderCal=function(){const r=_r.apply(this,arguments);try{const ev=calEvents(),pl=planItems();document.querySelectorAll('#main .cd[data-d]').forEach(c=>{const o=c.querySelector('.wd135');if(o)o.remove();const d=c.dataset.d,L=[];
  (ev[d]||[]).forEach(x=>{const t=wd135(x);if(t&&L.indexOf(t)<0)L.push(t)});
  (pl[d]||[]).forEach(x=>{if(x.done&&(ev[d]||[]).length)return;if(x.done&&!(ev[d]||[]).length)return;const t=wd135(x);if(t&&L.indexOf(t)<0)L.push(t)});
- if(!L.length)return;const e=document.createElement('div');e.className='wd135';L.slice(0,2).forEach(t=>{const q=document.createElement('div');q.textContent=t;e.appendChild(q)});c.appendChild(e)})}catch(e){}return r}})();
+  if(c.querySelector('.mb140')&&L.length<2)L.push('Mob');if(!L.length)return;const e=document.createElement('div');e.className='wd135';L.slice(0,2).forEach(t=>{const q=document.createElement('div');q.textContent=t;e.appendChild(q)});c.appendChild(e)})}catch(e){}return r}})();
 /*v103e: Protocol — drop the Cardio & VO2 block and Rest rows*/
 (function(){const strip=()=>{try{const P=PROGS.protocol;if(!P||!P.blocks)return;P.blocks.forEach(b=>{if(b.rows)b.rows=b.rows.filter(r=>!(r&&(/^Cardio & VO₂ block$/.test(r[0])||/^Rest$/.test(r[0]))))})}catch(e){}};strip();
 const _m=renderMain;renderMain=function(){strip();return _m.apply(this,arguments)};const _a=renderAll;renderAll=function(){strip();return _a.apply(this,arguments)}})();
@@ -8645,7 +8656,7 @@ window.__add129=function(d,p,wi,sid){loadCal();CAL.skip=CAL.skip||{};CAL.moves=C
 window.__mk135=function(ds,ev,PL){const o=[],seen={};((ev||{})[ds]||[]).forEach(x=>{if(x.p==='mobility'||x.p==='protocol')return;const k=x.p+'|'+x.wi+'|'+x.sid;if(!seen[k]){seen[k]=1;o.push({p:x.p,wi:x.wi,sid:x.sid,d:1})}});
  ((PL||{})[ds]||[]).forEach(x=>{const k=x.p+'|'+x.wi+'|'+x.sid;if(seen[k]||x.p==='mobility')return;if(x.done&&Object.keys(ev||{}).some(e=>e!==ds&&Math.abs(dDiff(e,ds))<=21&&ev[e].some(y=>y.p+'|'+y.wi+'|'+y.sid===k)))return;seen[k]=1;o.push({p:x.p,wi:x.wi,sid:x.sid,d:x.done?1:0})});return o};
 window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let ev=calEvents();if(m.slice(0,4)!==z.slice(0,4)){const y=CALY;try{CALY=+(m.slice(0,4)===String(y)?z:m).slice(0,4);ev=Object.assign({},calEvents(),ev)}finally{CALY=y}}
- let n=0,d=0;for(let i=0;i<7;i++)__mk135(addD(m,i),ev,it).forEach(x=>{n++;if(x.d)d++});return [n,d]};
+ let n=0,d=0;for(let i=0;i<7;i++)__mk135(addD(m,i),ev,it).forEach(x=>{if(/^rh/.test(x.p))return;n++;if(x.d)d++});return [n,d]};
 /* home: this week first, nothing hidden */
 (function(){try{const ord=()=>{try{if(CUR!==null)return;const M=document.getElementById('main');if(!M)return;const q=s=>M.querySelector(':scope>'+s);
   const sec=q('.sec0:not(.h130):not(.sup90)'),td=q('#todayC');if(!sec||!td)return;
@@ -8749,7 +8760,7 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
   const T=(CAL.trips||[]).filter(t=>t.from>td).sort((a,b)=>a.from.localeCompare(b.from))[0];
   if(c){const wk=Math.floor(dDiff(c.start,td)/7)+1,n=Math.round((dDiff(c.start,c.end)+1)/7);let nx=B[ci+1];
    const line=(l,b,x)=>'<div class="nw132"><small>'+l+'</small><i style="background:'+b+'"></i><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';
-   let h=line('Now',col(c),[short(c.tx),n>1?'week '+wk+' of '+n:'to '+near(c.end)]);
+   let h=line('Now',col(c),[short(c.tx),n>1?(()=>{const N={strength:12,cond:11,athletic:16}[c.t];if(N&&n>N){const w=(PLANC.weeks||[]).find(x=>x.mon<=td&&addD(x.mon,6)>=td);if(w)return 'week '+((w.k||0)%N+1)+' of '+N}return 'week '+wk+' of '+n})():'to '+near(c.end)]);
    if(nx){const tr=isTrip(nx.t)&&T;h+=line('Next',tr?TKC[T.kind]||BCOL.trip:col(nx),[tr?T.name||'Trip':short(nx.tx),near(tr?T.from:nx.start)])}
    pn.className='pl132';pn.innerHTML=h}
   else{const f=B.find(b=>b.start>td&&b.t!=='empty');if(f){const tr=isTrip(f.t)&&T,n=Math.round((dDiff(f.start,f.end)+1)/7);pn.className='pl132';pn.innerHTML='<div class="nw132"><small>First</small><i style="background:'+col(f)+'"></i><b>'+esc(tr?T.name||'Trip':short(f.tx))+'</b><span>'+near(f.start)+'</span></div>'}}
@@ -8893,6 +8904,16 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  const _rm=renderMain;renderMain=function(){const r=_rm.apply(this,arguments);try{document.body.classList.toggle('mob138',CUR==='mobility')}catch(e){}return r};
  window.__ld||renderAll();
 }catch(e){console.error('v138',e)}})();
+</script><script>
+/* v140: loads and hands that were missing */
+(function(){try{const E=(p,re,f)=>{const P=PROGS[p];if(P)P.sessions.forEach(s=>new Set([].concat(s.items||[],s._all||[])).forEach(i=>{if(i&&i.t==='ex'&&re.test(i.name))f(i)}))};
+ E('rhhip',/^Loaded Single-Leg Reach/,i=>{i.unit='reps/side · kg sandbag';i.w.forEach(w=>{if(w&&w.kg==='sandbag')w.kg=10})});
+ E('rhfai',/^Kettlebell Weight Shift/,i=>{i.unit='reps/side (5 s) · kg one kettlebell, one hand'});
+ ['ski','ski8'].forEach(p=>{E(p,/^Single-Leg Romanian Deadlift$/,i=>{i.unit='reps/side · kg one dumbbell, one hand'});E(p,/^Lateral Step-Up — 30 cm/,i=>{i.unit='reps/side · kg each hand'})});
+ E('mobility',/^Pallof press/i,i=>{i.w.forEach(w=>{if(w)w.kg='band'})});
+ E('pushjerk',/^Medicine Ball Russian Twist/,i=>{i.w.forEach(w=>{if(w&&!w.kg)w.kg=6});if(!/kg/.test(i.unit||''))i.unit=(i.unit||'')+' · kg ball, both hands'});
+ E('athletic',/^Single-Arm Overhead Carry/,i=>{i.unit='RIR 2 · kg one dumbbell, one hand'});
+}catch(e){console.error('v140',e)}})();
 </script><script>
 window.__ld=0;try{PLANC=null;renderAll()}catch(e){console.error('v139',e)}
 (function(){var go=function(){requestAnimationFrame(function(){requestAnimationFrame(window.__show)})};
