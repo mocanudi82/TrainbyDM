@@ -2714,10 +2714,11 @@ window.weekHtml98=()=>{
   };window.savedHtml98=()=>`<div class="gl98">Saved days</div><div class="card sv98">${histHtml()}</div>`;
 
 const FIELDS=['done','kg','pain','tjt','extra','notes','ov','swap','hist','days','fin','morn','dur','th','mode','cmin','sdate','cq','sym','tcar'];
-function exportAll(){try{localStorage.setItem('trn.lastBk',localToday())}catch(e){}return exportRaw()}
+function exportAll(){try{localStorage.setItem('trn.lastBk',localToday())}catch(e){}try{const o=JSON.parse(exportRaw()),own=new Set(PORDER.map(keyFor).concat([PROFK,'trn.cal']));o.ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(own.has(k)||/^sat143_|^trn\.pj/.test(k))continue;o.ls[k]=localStorage.getItem(k)}return JSON.stringify(o)}catch(e){return exportRaw()}}
 function exportRaw(){loadCal();const o={v:2,programs:{},cal:CAL,prof:PROF};PORDER.forEach(id=>{if(id==='protocol')return;const st=getState(id),x={};FIELDS.forEach(f=>x[f]=st[f]);o.programs[id]=x});return JSON.stringify(o)}
 function importAll(txt){const j=JSON.parse(txt);if(!j||typeof j!=='object')throw 0;if(j.cal&&j.cal.days){CAL=Object.assign({days:{},trips:[]},j.cal);saveCal()}if(j.prof&&typeof j.prof==='object'){Object.assign(PROF,j.prof);['bw','bf','rh'].forEach(k=>{if(!Array.isArray(PROF[k]))PROF[k]=[]});try{localStorage.setItem(PROFK,JSON.stringify(PROF))}catch(e){}}const progs=j.programs||{ski:j};
-  Object.keys(progs).forEach(id=>{if(!PROGS[id]||id==='protocol')return;const st=getState(id),x=progs[id];FIELDS.forEach(f=>{if(x[f]!=null)st[f]=x[f]});st.t0={};localStorage.setItem(keyFor(id),JSON.stringify(st))})}
+  Object.keys(progs).forEach(id=>{if(!PROGS[id]||id==='protocol')return;const st=getState(id),x=progs[id];FIELDS.forEach(f=>{if(x[f]!=null)st[f]=x[f]});st.t0={};localStorage.setItem(keyFor(id),JSON.stringify(st))});
+  if(j.ls&&typeof j.ls==='object'){Object.keys(j.ls).forEach(k=>{try{localStorage.setItem(k,j.ls[k])}catch(e){}});setTimeout(()=>location.reload(),900)}}
 function csvAll(){
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const rows=[['Program','Week','Day','Exercise','Planned','Sets done','Sets planned','kg','Height cm']],cs=[];
   PORDER.forEach(id=>{if(id==='protocol')return;withProg(id,()=>{
@@ -2820,7 +2821,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 143</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 144</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7453,7 +7454,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v143</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v144</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
