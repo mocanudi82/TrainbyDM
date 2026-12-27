@@ -1876,6 +1876,9 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #up160{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:12px;white-space:nowrap;background:#17363a;color:#fff;border:2px solid #4fbbbc;border-radius:999px;padding:7px 8px 7px 18px;font:600 17px Oswald,sans-serif;box-shadow:0 8px 24px #0004}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #up160 button{min-height:40px;border:0;border-radius:999px;background:#f39120;color:#17262a;-webkit-text-fill-color:#17262a;font:600 17px Oswald,sans-serif;padding:0 18px}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .rest128 #up160,.rest128 #up160{display:none}
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #calPanel i.mb161{border-radius:2px!important;transform:rotate(45deg) scale(.86)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #calPanel i.rh161{border-radius:0!important;border:0!important;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%);transform:scale(1.15)!important}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
@@ -2921,7 +2924,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 160</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 161</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7541,7 +7544,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v160</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v161</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -9447,6 +9450,14 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  const show=()=>{if(on||!had||document.getElementById('up160'))return;on=1;const d=document.createElement('div');d.id='up160';const b=document.createElement('button');b.type='button';b.textContent='Update';b.onclick=()=>{try{save()}catch(e){}location.reload()};d.append('New version',b);document.body.appendChild(d)};
  window.__upd160=r=>{const w=x=>{if(!x)return;if(x.state==='activated')show();else x.addEventListener('statechange',()=>{if(x.state==='activated')show()})};w(r.installing);w(r.waiting);r.addEventListener('updatefound',()=>w(r.installing))};
 }catch(e){console.error('v160',e)}})();
+</script><script>
+/* v161: mobility diamond and rehab plus in the day window and its add buttons */
+(function(){try{const P=document.getElementById('calPanel');if(!P)return;let M=null,R=null;
+ const rgb=h=>{const d=document.createElement('i');d.style.backgroundColor=h;return d.style.backgroundColor};
+ const cols=()=>{if(M)return;const K=Object.keys(PROGS),o=new Set(K.filter(k=>!/^rh/.test(k)).map(k=>rgb(DC(k))));M=rgb(DC('mobility'));R=new Set(K.filter(k=>/^rh/.test(k)).map(k=>rgb(DC(k))).filter(c=>!o.has(c)))};
+ const go=()=>{try{cols();P.querySelectorAll('i').forEach(i=>{const b=i.style.backgroundColor||'',tx=(i.parentElement.textContent||'').trim();const A=i.closest('.a77c');if(i.children.length||(!b&&!A))return;const mo=A?/^Mobility$/.test(tx):b===M&&/^Mobility/.test(tx),re=!mo&&(A?/^Rehab/.test(tx):R.has(b));if(i.classList.contains('mb161')!==mo)i.classList.toggle('mb161',mo);if(i.classList.contains('rh161')!==re)i.classList.toggle('rh161',re)})}catch(e){console.error('v161',e)}};
+ new MutationObserver(go).observe(P,{childList:true,subtree:true});
+}catch(e){console.error('v161',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
