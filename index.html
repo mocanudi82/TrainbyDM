@@ -1795,6 +1795,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #planD .pbw .st151 button[disabled]{opacity:.28}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #planD .pbw .st151 em{font-style:normal;font-size:16px;font-weight:600;min-width:42px;text-align:center;color:var(--ink)}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main .cg .wsc[data-m]{border:2px solid #2b8f91!important;cursor:pointer}
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main .rhlv102 button[data-l]{min-width:0!important;padding-left:0!important;padding-right:0!important;flex:1 1 0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main #rhD153#rhD153{margin:0!important;width:auto!important;height:33px!important;min-height:33px!important;flex:0 0 auto!important;padding:0 11px!important;border-radius:999px!important;border:2px solid #4fbbbc!important;background:#fff!important;color:#1f6f72!important;-webkit-text-fill-color:#1f6f72!important;font-size:14px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap!important;box-shadow:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main #rhD153#rhD153.on{background:#6ea56d!important;border-color:#6ea56d!important;color:#10282a!important;-webkit-text-fill-color:#10282a!important}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
@@ -2890,9 +2894,9 @@ function safetyCard(){
     const d=lastSafeDays();if(d!=null&&d<7)return '';
     let sn=null;try{sn=localStorage.getItem('trn.bkSnooze')}catch(e){}if(sn&&sn>localToday())return '';
     const big=d!=null&&d>30;
-    return `<div class="banner bkb${big?'':' bk123'}" id="safeB"><span class="bt123">${d==null?'No backup yet':'No backup for '+d+' days'}</span><div class="mrow">${G.syncUrl?'<button id="safeSend">Send to sheet</button>':'<button id="safeSet">Back up</button>'}<button id="safeLater">Later</button></div></div>`}catch(e){return ''}}
+    return `<div class="banner bkb${big?'':' bk123'}" id="safeB"><span class="bt123">${d==null?'No backup yet':'No backup for '+d+' days'}</span><div class="mrow"><button id="${G.syncUrl?'safeSend':'safeSet'}">Back up</button><button id="safeLater">Later</button></div></div>`}catch(e){return ''}}
 function safetyWire(){
-  const a=document.getElementById('safeSend');if(a)a.onclick=async()=>{a.textContent='Sending...';await syncNow(true);renderHome()};
+  const a=document.getElementById('safeSend');if(a)a.onclick=async()=>{if(a.disabled)return;a.disabled=true;a.textContent='Saving...';await window.__save148();const n=document.getElementById('safeSend');if(!n||n!==a)return;a.disabled=false;a.textContent='Try again';const s=document.querySelector('#safeB .bt123');if(s)s.textContent=navigator.onLine===false?'No connection. Not saved.':'Not saved.'};
   const b=document.getElementById('safeSet');if(b)b.onclick=()=>window.__save148?__save148():$('btnSet').click();
   const c=document.getElementById('safeLater');if(c)c.onclick=()=>{try{const x=new Date();x.setDate(x.getDate()+3);localStorage.setItem('trn.bkSnooze',dsF(x.getFullYear(),x.getMonth(),x.getDate()))}catch(e){}renderHome()}}
 askPersist();setTimeout(autoRestore,50);
@@ -2909,7 +2913,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 152</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 153</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7537,7 +7541,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v152</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v153</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -9291,6 +9295,32 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.my132 button'))setTimeout(shut,0)},true);
  window.__t151={step,seg,W,undo,ST};
 }catch(e){console.error('v151',e)}})();
+</script><script>
+/* v153: rehab "Mark all done", on the Blocks line; only the blocks chosen; a second press takes the ticks off */
+(function(){try{const rh=()=>PLAN&&CUR&&/^rh/.test(PLAN.id);
+ const list=()=>{const s=curSess(),wi=S.week;return visibleEx(s,wi).filter(i=>i.t==='ex').map(i=>[wi+'|'+i.id,nSets(i,wi)])};
+ const full=()=>{const l=list();return l.length>0&&l.every(([k,n])=>(S.done[k]||[]).slice(0,n).filter(Boolean).length>=n)};
+ const put=()=>{try{if(!rh())return;const M=document.getElementById('main');const c=M.querySelector('.rhlv102');if(!c)return;let b=c.querySelector('#rhD153');if(!b){b=document.createElement('button');b.type='button';b.id='rhD153';b.onclick=e=>{e.stopPropagation();const f=full();list().forEach(([k,n])=>{if(f)delete S.done[k];else S.done[k]=Array(n).fill(1)});save();const y=scrollY;renderAll();scrollTo(0,y)};c.appendChild(b)}
+  const f=full(),x=f?'✓ All done':'Mark all done';b.classList.toggle('on',f);b.setAttribute('aria-pressed',f);if(b.textContent!==x)b.textContent=x}catch(e){}};
+ ['drawClock','renderMain','renderAll'].forEach(n=>{const f=window[n];window[n]=function(){const r=f.apply(this,arguments);put();return r}});
+}catch(e){console.error('v153 r',e)}})();
+</script><script>
+/* v153: the header changes size gradually */
+(function(){try{const D=190,E='cubic-bezier(.3,.7,.3,1)';let run=[];const _p=window.__pin127;
+ window.__pin127=function(f,on){const p=document.querySelector('.wrap>.pin');let ok=0;try{ok=p&&p.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('boot')}catch(e){}
+  if(!ok)return _p.apply(this,arguments);
+  run.forEach(a=>a.cancel());run=[];
+  const q=s=>p.querySelector(s),mid=e=>{const r=e.getBoundingClientRect();return r.top+r.height/2},B=q('.brand'),H=q('#btnHome'),G2=q('.side');
+  const h0=p.getBoundingClientRect().height,b0=B&&B.getBoundingClientRect().top,m0=H&&mid(H),s0=G2&&mid(G2);
+  const r=_p.apply(this,arguments);
+  try{const h1=p.getBoundingClientRect().height;const go=(e,k,o)=>{const a=e.animate(k,Object.assign({duration:D,easing:E},o||{}));run.push(a);return a};
+   go(p,[{bottom:(h1-h0-1)+'px'},{bottom:'-1px'}],{pseudoElement:'::before'});
+   if(B){const z=on?1/.72:.72,d=b0-B.getBoundingClientRect().top;go(B,[{transformOrigin:'0 0',translate:'0 '+d+'px',scale:String(z)},{transformOrigin:'0 0',translate:'0 0',scale:'1'}])}
+   if(H)go(H,[{translate:'0 '+(m0-mid(H))+'px'},{translate:'0 0'}]);
+   if(G2)go(G2,[{translate:'0 '+(s0-mid(G2))+'px'},{translate:'0 0'}]);
+   if(!on)p.querySelectorAll('.bt2,.side .mt').forEach(e=>go(e,[{opacity:0},{opacity:0,offset:.4},{opacity:1}]))}catch(e){console.error('v153 h',e)}
+  return r};
+}catch(e){console.error('v153',e)}})();
 </script><script>
 window.__ld=0;try{PLANC=null;renderAll()}catch(e){console.error('v139',e)}
 (function(){
