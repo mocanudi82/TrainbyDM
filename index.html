@@ -1755,6 +1755,13 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #setAct{display:flex!important;flex-direction:column!important;align-items:center!important;gap:34px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #setAct>#closeSet{order:0!important;width:100%!important;flex:none!important;margin:0!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #setAct>#wipe{order:1!important;width:auto!important;flex:none!important;margin:0!important;height:38px!important;min-height:0!important;padding:0 18px!important;font-size:14px!important;background:transparent!important;border:2px solid #cf4a2b!important;color:#cf4a2b!important;-webkit-text-fill-color:#cf4a2b!important;box-shadow:none!important}
+
+/* v150: mobility in the calendar like every other session: green dot + name */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .cd .dt{flex-wrap:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .cd .dt.n3 i{width:9px!important;height:9px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .cd .dt.n4{gap:1px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .cd .dt.n4 i{width:7px!important;height:7px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ckey126 .kd150 i{width:12px!important;height:12px!important;border-radius:50%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .cd .mk:empty{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8t3{grid-template-columns:repeat(3,1fr)!important;gap:4px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8t3 .s:not(.w){padding:0 2px!important;letter-spacing:0!important}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
@@ -2626,11 +2633,11 @@ function renderCal(){loadCal();const ev=calEvents();const today=localToday();if(
     const ms=calSummary(ev,dsF(CALY,m,1),dsF(CALY,m,nd));
     h+=`<div class="cnav"><button class="iconbtn" id="mP" aria-label="Previous month">‹</button><div><h3>${MN[m]} ${CALY}</h3><small>${ms.ses-ms.cardio} workouts · ${ms.cardio} cardio · ${calMins(ev,dsF(CALY,m,1),dsF(CALY,m,nd))} min · ${ms.mob} mobility · ${ms.tan} dance · ${ms.trip} trip days</small></div><button class="iconbtn" id="mN" aria-label="Next month">›</button></div><div class="cg">`+['M','T','W','T','F','S','S'].map(x=>`<div class="cw">${x}</div>`).join('')+'<div class="cw">wk</div>';
     for(let i=0;i<off;i++)h+='<div class="cd e"></div>';let wP=0,wD=0,wEnd='';
-    const scoreCell=()=>{if(wEnd){const q=window.__wk130(wEnd);wP=q[0];wD=q[1]}const past=wEnd&&wEnd<today;const c=wP?(past?(wD>=wP?'#3a9b5c':wD===0?'#d9482b':'#f39120'):'var(--muted)'):'transparent';return `<div class="wsc" style="color:${c}">${wP?wD+'/'+wP:''}</div>`};
+    const scoreCell=()=>{if(wEnd){const q=window.__wk130(wEnd);wP=q[0];wD=q[1]}const past=wEnd&&wEnd<today&&(wD>=wP||addD(wEnd,6)<=today);const c=wP?(past?(wD>=wP?'#3a9b5c':wD===0?'#d9482b':'#f39120'):'var(--muted)'):'transparent';return `<div class="wsc" style="color:${c}">${wP?wD+'/'+wP:''}</div>`};
     for(let d=1;d<=nd;d++){const ds=dsF(CALY,m,d),i=dayInfo(ds,ev),tr=tripsOn(ds);
-      const pend=(PL[ds]||[]).filter(x=>!x.done);const mk5=window.__mk135(ds,ev,PL);const dots=mk5.filter(x=>x.d).map(x=>x.p).map(p=>`<i style="background:${DC(p)}"></i>`).join('')+mk5.filter(x=>!x.d).map(x=>x.p).map(p=>`<i class="pl${addD(ds,6-((new Date(ds+'T12:00:00').getDay()+6)%7))<today?' x':''}" style="border-color:${DC(p)};--c:${DC(p)}"></i>`).join('');
+      const pend=(PL[ds]||[]).filter(x=>!x.done);const mk5=window.__mk135(ds,ev,PL);const dots=mk5.filter(x=>x.d).map(x=>x.p).map(p=>`<i style="background:${DC(p)}"></i>`).join('')+mk5.filter(x=>!x.d).map(x=>x.p).map(p=>`<i class="pl${addD(ds,7)<=today?' x':''}" style="border-color:${DC(p)};--c:${DC(p)}"></i>`).join('');
       const mk=(i.am?'☀':'')+(i.pm?'☾':'')+(i.tango?'♪':'');
-      const allP=(PL[ds]||[]);const mk6=mk5.filter(x=>!/^rh/.test(x.p));const cmp=(ds<today&&mk6.length)?(mk6.every(x=>x.d)?'cok':mk6.some(x=>x.d)?'cpa':'cmis'):'';wP+=allP.length;wD+=allP.filter(x=>x.done).length;wEnd=ds;
+      const allP=(PL[ds]||[]);const mk6=mk5.filter(x=>!/^rh/.test(x.p));const cmp=(ds<today&&mk6.length)?(mk6.every(x=>x.d)?'cok':addD(ds,7)>today?'':mk6.some(x=>x.d)?'cpa':'cmis'):'';wP+=allP.length;wD+=allP.filter(x=>x.done).length;wEnd=ds;
       h+=`<button class="cd ${cmp} ${ds===today?'td':''} ${tr.length?(tr[0].kind==='other'?'to':'ts'):''} ${tr.length&&tr[0].maybe?'tm':''}" data-d="${ds}">${d}${i.c.note?'<span class="cm">✎</span>':''}<div class="dt">${dots}</div><div class="mk">${mk}</div></button>`;if((off+d)%7===0){h+=scoreCell();wP=0;wD=0}}
     {const rem=(off+nd)%7;if(rem){for(let i=rem;i<7;i++)h+='<div class="cd e"></div>';h+=scoreCell()}}
     h+='</div>'}
@@ -2869,7 +2876,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 149</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 150</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -4538,7 +4545,7 @@ const _tp44=tmStop;tmStop=function(){try{if(SA)SA.pause()}catch(e){}return _tp44
 function saveOut(name,text,mime){const msg=document.getElementById('bkMsg');
  const fallback=()=>{const u=URL.createObjectURL(new Blob([text],{type:mime||'application/octet-stream'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);if(msg)msg.textContent='Saved '+name}
  try{const f=new File([text],name,{type:mime||'application/octet-stream'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(()=>{if(msg)msg.textContent='Saved '+name}).catch(e=>{if(e&&e.name!=='AbortError')fallback()});return}}catch(e){}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(()=>{if(msg)msg.textContent='Saved '+name}).catch(e=>{if(e&&e.name!=='AbortError')fallback()});return}}catch(e){}
  fallback()}
 
 (function(){const L={bkFile:'Backup to Drive',bkCsv:'Excel log (CSV)',bkExp:'Copy text',bkOpen:'From Drive / Files',bkImp:'From pasted text'};
@@ -5547,6 +5554,7 @@ const _pi118=planItems;planItems=function(){const o=_pi118.apply(this,arguments)
    Object.keys(wk).forEach(mon=>{const used=new Set();const plan=wk[mon].sort((u,v)=>u.d<v.d?-1:u.d>v.d?1:0);
     for(let n=0;n<7;n++){const dd=addD(mon,n);SK.forEach(q=>{const L=((st[q]||{}).days||{})[dd]||{};Object.keys(L).forEach(k=>{if(!(L[k]&&L[k].done>0))return;const own=plan.find(e=>e.x.p===q&&e.x.wi+'|'+e.x.sid===k);if(own)return;
       const t=plan.find(e=>!e.x.done&&!used.has(e)&&e.x.p!==q);if(t){used.add(t);t.x.done=true;t.x.credit=q}})})}})}
+  if(0){ // v150: nothing is moved by itself any more
   // 2) one workout per day: move unfinished planned strength sessions off days that already hold a finished workout
   const td=localToday(),busy=d=>logs(d).length>0||(o[d]||[]).some(x=>x.done||x.mv118),
    free=d=>d>=td&&!busy(d)&&!(o[d]||[]).length&&!tripsOn(d).some(t=>!['other','easyw','cardio'].includes(t.kind));
@@ -5560,7 +5568,7 @@ const _pi118=planItems;planItems=function(){const o=_pi118.apply(this,arguments)
   [1,0].forEach(ps=>Object.keys(o).sort().forEach(d=>{if(d>=td||monOf(d)!==mw)return;o[d].filter(x=>(FAM.includes(x.p)?1:0)===ps&&!x.done&&!x.opt&&!(CAL.moves||{})[x.key]).forEach(x=>{let to=null;const hard=true,lift=z=>(o[z]||[]).some(y=>FAM.includes(y.p)&&!y.opt);
     if(hard)for(let n=0;n<7&&!to;n++){const t=addD(td,n);if(t>addD(mw,6))break;const L=o[t]||[];if(L.length&&!busy(t)&&L.every(y=>y.opt&&!y.done&&PROGS[y.p]&&PROGS[y.p].single)){to=t;o[t]=[]}}
     for(let n=0;n<7&&!to;n++){const t=addD(td,n);if(t>addD(mw,6))break;if(free(t)&&!vac.has(t)&&!(hard&&lift(addD(t,1))))to=t}
-    if(to){o[d]=o[d].filter(y=>y!==x);x.mv118=1;x.rolled=1;(o[to]=o[to]||[]).push(x)}})}))}}}catch(e){console.error('v118',e)}
+    if(to){o[d]=o[d].filter(y=>y!==x);x.mv118=1;x.rolled=1;(o[to]=o[to]||[]).push(x)}})}))}}}}catch(e){console.error('v118',e)}
  return o};
 }catch(e){console.error('v118',e)}
 /* v121: one-time catch-up of Dani's week 16-22 Nov: Ski 5 Day 1 on Mon 16 and Day 2 on Thu 19 were trained but never ticked */
@@ -7496,7 +7504,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v149</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v150</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7725,7 +7733,7 @@ try{
  const _od94=openDay;openDay=function(d){_od94.apply(this,arguments);try{
   if(d>=localToday())return;const P=$('calPanel');const pl=planItems()[d]||[];
   P.querySelectorAll('.cev [data-o]').forEach(b=>{const x=pl[+b.dataset.o];const row=b.closest('.cev');if(!x||x.done||x.opt||!row||row.querySelector('.miss94'))return;
-   const lab=row.querySelector('span');if(lab){const m=document.createElement('small');m.className='miss94';m.textContent=' · missed';lab.appendChild(m)}
+   const lab=row.querySelector('span');if(lab){const m=document.createElement('small');m.className='miss94';m.textContent=addD(d,7)<=localToday()?' · missed':' · not done yet';lab.appendChild(m)}
    const nb=document.createElement('button');nb.type='button';nb.className='ctr nf94';nb.textContent='Next free day';
    nb.onclick=e=>{e.stopPropagation();const t=nextFree94(x);CAL.moves=CAL.moves||{};CAL.moves[x.key]=t;saveCal();PLANC=null;closeSheet('sheetCal');renderCal();try{const e2=document.createElement('div');e2.className='mvt';e2.textContent='Moved to '+new Date(t+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});document.body.appendChild(e2);setTimeout(()=>e2.remove(),2600)}catch(_){}};
    b.after(nb)})}catch(e){console.error('miss94',e)}};
@@ -8838,7 +8846,7 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
    ['ord','extra','notes','fin','hist','sdate','cmin','cq','mode','nodel94'].forEach(q=>{if(S[q])delete S[q][k]});['pain','morn','dur','t0'].forEach(q=>{if(S[q])delete S[q][pk]});if(S.done)delete S.done[k+'-ALL'];
    S.nodel94=S.nodel94||{};S.nodel94[k]=d;save();window.__keepLog=0;return true}catch(e){window.__keepLog=0;console.error('v133 fresh',e);return false}};
  const _op=openPlanned94;openPlanned94=function(x,d){if(x&&PROGS[x.p]&&!PROGS[x.p].single&&!x.done){useProg(x.p);fresh(x,d)}return _op.apply(this,arguments)};
- const _og=openProg;openProg=function(id){const r=_og.apply(this,arguments);try{if(CUR===id&&PROGS[id]&&!PROGS[id].single){const td=localToday(),o=planItems();for(const d of [td,addD(td,1)]){const x=(o[d]||[]).find(z=>z.p===id&&!z.done&&z.wi===S.week&&z.sid===S.sess);if(x){if(fresh(x,td)){renderAll();scrollTo(0,0)}break}}}}catch(e){}return r};
+ const _og=openProg;openProg=function(id){const r=_og.apply(this,arguments);try{if(CUR===id&&PROGS[id]&&!PROGS[id].single){const td=localToday(),o=planItems();for(const d of [td,1,-1,-2,-3,-4,-5,-6].map(n=>typeof n==='number'?addD(td,n):n)){const x=(o[d]||[]).find(z=>z.p===id&&!z.done&&z.wi===S.week&&z.sid===S.sess);if(x){if(fresh(x,td)){renderAll();scrollTo(0,0)}break}}}}catch(e){}return r};
  // once: weeks already set by hand get their missing sessions back
  loadCal();PLANC=null;if(CAL.wk&&!CAL.fx133){const m0=monOf(localToday());Object.keys(CAL.wk).forEach(m=>{if(m>m0&&CAL.wk[m].t!=='empty')['moves','skip','gone'].forEach(q=>Object.keys(CAL[q]||{}).forEach(k=>{if(k.indexOf(m+'|')===0&&k.indexOf('#a')<0)delete CAL[q][k]}))});CAL.fx133=1;saveCal();PLANC=null}
  window.__ld||renderAll();
@@ -8904,7 +8912,7 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  let mm=null,mk='';
  const nextMap=()=>{loadCal();const td=localToday(),k=td+JSON.stringify([CAL.blocks,CAL.trips,CAL.wk,CAL.moves,CAL.skip,CAL.adds,CAL.noPre,CAL.noPost])+Object.keys(PROGS).map(id=>{try{return Object.keys(getState(id).days||{}).length+'.'+Object.values(getState(id).hist||{}).reduce((a,h)=>a+(h&&h.done||0),0)}catch(e){return 0}}).join();
    if(mm&&mk===k)return mm;const o={},y=CALY,y0=+td.slice(0,4);try{for(const Y of [y0,y0+1]){CALY=Y;PLANC=null;const it=planItems();Object.keys(it).filter(d=>d>=td).sort().forEach(d=>it[d].forEach(x=>{if(!x.done&&!o[x.p])o[x.p]=x}))}}finally{CALY=y;PLANC=null}mm=o;mk=k;return o};
- const _ps=progStat;progStat=function(id){const r=_ps.apply(this,arguments);try{if(!/^(athletic|strength|ski|ski8|conditioning|cardio)$/.test(id))return r;const x=nextMap()[id];if(!x)return r;return withProg(id,()=>{const z=PLAN.sessions.find(s=>s.id===x.sid);if(!z)return r;
+ const _ps=progStat;progStat=function(id){const r=_ps.apply(this,arguments);try{if(!/^(athletic|strength|ski|ski8|conditioning|cardio)$/.test(id))return r;const x=(window.__late150&&__late150(id))||nextMap()[id];if(!x)return r;return withProg(id,()=>{const z=PLAN.sessions.find(s=>s.id===x.sid);if(!z)return r;
    const l=id==='athletic'?'Session '+z.id:(z.pre||('Day '+z.id.replace(/\D/g,'')+' · ')).replace(/\s*·\s*$/,'')+(id==='cardio'?' · '+z.heading:'');
    r.sub=(id==='athletic'?'Rotation '+(x.wi+1)+' of '+PLAN.weeks.length+' · ':PLAN.single?'':PLAN.weeks[x.wi].label+' of '+PLAN.weeks.length+' · ')+'next: '+l;return r})}catch(e){console.error('v136 next',e);return r}};
  window.__ld||renderAll();
@@ -9066,11 +9074,11 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
 </script><script>
 /* v148: backup made simple: one button to save, one to restore, 7 daily copies on the phone, undo */
 (function(){try{
- const VOL=['syncHash','syncAt','syncMsg','restored'],get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+ const VOL=['syncDays','syncHash','syncAt','syncMsg','restored'],get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
  const full=()=>{const lb=get('trn.lastBk');let s;try{s=exportAll()}finally{put('trn.lastBk',lb)}
-  try{const o=JSON.parse(s);if(o.ls){delete o.ls['trn.lastBk'];delete o.ls['trn.bkSnooze'];delete o.ls['trn.lastBkAt'];if(o.ls['trn.g']){const g=JSON.parse(o.ls['trn.g']);VOL.forEach(k=>delete g[k]);o.ls['trn.g']=JSON.stringify(g)}}s=JSON.stringify(o)}catch(e){}return s};
+  try{const o=JSON.parse(s);if(o.ls){delete o.ls['trn.lastBk'];delete o.ls['trn.bkSnooze'];delete o.ls['trn.lastBkAt'];delete o.ls['trn.bkWhere'];if(o.ls['trn.g']){const g=JSON.parse(o.ls['trn.g']);VOL.forEach(k=>delete g[k]);o.ls['trn.g']=JSON.stringify(g)}}s=JSON.stringify(o)}catch(e){}return s};
  window.__full148=full;
- window.__g148=()=>{try{const u=G.syncUrl;Object.assign(G,JSON.parse(get('trn.g')||'{}'));if(u)G.syncUrl=u;saveG()}catch(e){}};
+ window.__g148=()=>{try{const u=G.syncUrl;Object.assign(G,JSON.parse(get('trn.g')||'{}'));if(u)G.syncUrl=u;try{G.syncDays=info(full()).days}catch(e){}saveG()}catch(e){}};
  const info=txt=>{const j=JSON.parse(txt);if(!j||typeof j!=='object'||!(j.programs||j.cal||j.days||j.done))throw new Error('no');const d=new Set();const add=x=>{if(x&&x.days)Object.keys(x.days).forEach(k=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&Object.keys(x.days[k]||{}).length)d.add(k)})};
   if(j.programs)Object.values(j.programs).forEach(add);else add(j);const c=j.cal&&j.cal.days?Object.keys(j.cal.days).length:0,l=[...d].sort();
   return {days:l.length,last:l[l.length-1]||null,trips:j.cal&&Array.isArray(j.cal.trips)?j.cal.trips.length:0,n:l.length+c+(j.cal&&j.cal.trips?j.cal.trips.length:0),at:j.savedAt||null}};
@@ -9084,17 +9092,28 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  const dS=(x,o)=>new Date(x).toLocaleDateString('en-GB',o||{weekday:'short',day:'numeric',month:'short'}),hm=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
  const ago=()=>{const v=get('trn.lastBk');if(!v)return null;return Math.max(0,Math.round((new Date(localToday()+'T12:00:00')-new Date(v+'T12:00:00'))/864e5))};
  const nd=x=>Math.round((new Date(localToday()+'T12:00:00')-new Date(new Date(x).toLocaleDateString('sv-SE')+'T12:00:00'))/864e5),day=n=>n<=0?'today':n===1?'yesterday':n+' days ago',col=n=>n>30?'':n>7?'mid':'ok';
- const auto=()=>{if(!G.syncUrl)return {c:'off',t:'off'};const bad=/^(Could not|Offline)/.test(G.syncMsg||'');if(!G.syncAt)return {c:'mid',t:'on, nothing sent yet'};const n=nd(G.syncAt);return {c:bad?'mid':'ok',t:'Google Drive, '+day(n)+(n<2?' '+hm(G.syncAt):'')+(bad?', last try failed':''),n}};
- const hand=()=>{const a=ago();if(a==null)return {c:G.syncUrl?'off':'',t:'never'};const x=+get('trn.lastBkAt');return {c:G.syncUrl&&a>7?'off':col(a),t:day(a)+(a<2&&x&&nd(x)===a?' '+hm(x):''),n:a}};
+ const auto=()=>{if(!G.syncUrl)return {c:'off',t:'off'};const bad=/^(Could not|Offline|Not sent)/.test(G.syncMsg||'');if(!G.syncAt)return {c:'mid',t:'on, nothing sent yet'};const n=nd(G.syncAt);return {c:bad?'mid':'ok',t:'Google Drive, '+day(n)+(n<2?' '+hm(G.syncAt):'')+(bad?', last try failed':''),n}};
+ const hand=()=>{const a=ago();if(a==null)return {c:G.syncUrl?'off':'',t:'never'};const x=+get('trn.lastBkAt');return {c:G.syncUrl&&a>7?'off':col(a),t:(get('trn.bkWhere')||'')+day(a)+(a<2&&x&&nd(x)===a?' '+hm(x):''),n:a}};
  const sub=()=>{const v=[auto().n,hand().n].filter(x=>x!=null);return 'Last backup: '+(v.length?day(Math.min(...v)):'never')};
  const M={open:false,pick:null,msg:'',bad:false};
  const say=(m,bad)=>{M.msg=m||'';M.bad=!!bad;draw()};
- const saved=()=>{put('trn.lastBk',localToday());put('trn.lastBkAt',Date.now());put('trn.bkSnooze',null);const l=document.getElementById('lastBk');if(l)l.textContent=sub();say('Saved.');try{if(!CUR)renderHome()}catch(e){}};
+ const head=()=>{const x=sub();const l=document.getElementById('lastBk');if(l)l.textContent=x;const h=document.querySelector('#sheetSet .pin .sub');if(h)h.textContent=x};
+ const saved=w=>{put('trn.bkWhere',w===1?'Google Drive, ':'');put('trn.lastBk',localToday());put('trn.lastBkAt',Date.now());put('trn.bkSnooze',null);head();say(w===1?'Saved in Google Drive.':'Saved.');try{if(!CUR)renderHome()}catch(e){}};
  const stamp=()=>{let s=full();try{const o=JSON.parse(s);o.savedAt=new Date().toISOString();s=JSON.stringify(o)}catch(e){}return s};
  const save148=()=>{const s=stamp(),name='Training_backup_'+localToday()+'.json';
   const dl=()=>{const u=URL.createObjectURL(new Blob([s],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);saved()};
-  try{const f=new File([s],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(saved).catch(e=>{if(e&&e.name==='AbortError')say('Not saved.',true);else dl()});return}}catch(e){}dl()};
- window.__save148=save148;
+  try{const f=new File([s],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(saved).catch(e=>{if(e&&e.name==='AbortError')say('Not saved.',true);else dl()});return}}catch(e){}dl()};
+ let busy=false;
+ const direct=async()=>{if(busy)return;busy=true;say('Saving to Google Drive...');try{
+   if(navigator.onLine===false){say('No connection. Not saved.',true);return}
+   for(let i=0;i<40&&SYNC_BUSY;i++)await new Promise(r=>setTimeout(r,500));
+   {const n=info(full()).days;if(G.syncDays>=4&&n<G.syncDays/2){say('Not saved: the phone has '+n+' training days, the last copy has '+G.syncDays+'.',true);return}}
+   const p=syncPayload();p.backup=stamp();p.sessFin='m'+Date.now();SYNC_BUSY=true;let j=null;
+   try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),60000);try{j=await(await fetch(G.syncUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:c.signal})).json()}finally{clearTimeout(tm)}}finally{SYNC_BUSY=false}
+   if(!j||!j.ok||/^error/.test(j.drive||''))throw new Error((j&&(j.error||j.drive))||'no answer');
+   G.syncAt=Date.now();G.syncDays=info(full()).days;setSyncMsg('Sent '+dS(G.syncAt)+' '+hm(G.syncAt));saved(1)}
+  catch(e){say('Google Drive did not confirm. Not saved. Try again, or use Save as file.',true)}finally{busy=false}};
+ window.__save148=()=>G.syncUrl?direct():save148();
  const take=(txt,label)=>{let i;try{i=info(String(txt||'').trim())}catch(e){say('This is not a Training Suite backup.',true);return}M.pick={txt:String(txt).trim(),label,i};M.msg='';draw()};
  const replace=async()=>{const p=M.pick;if(!p)return;const before=full();try{if(info(before).n)await IDB.set('u148',{at:Date.now(),json:before})}catch(e){}
   const mine=p.undo?0:1;try{importAll(p.txt);window.__g148();try{await IDB.set('snap',{at:Date.now(),json:full()})}catch(e){}if(p.undo)await IDB.set('u148',null);M.pick=null;M.open=false;M.msg='Restored.';draw();setTimeout(()=>location.reload(),900)}catch(e){say('Could not restore this copy.',true)}};
@@ -9107,7 +9126,7 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
   const row2=(n,x)=>{const s=D('b8s');s.innerHTML='<i class="'+x.c+'"></i><b></b><span></span>';s.children[1].textContent=n;s.children[2].textContent=x.t;w.appendChild(s)};row2('Automatic',auto());row2('By hand',hand());
   if(M.pick){const p=M.pick,now=info(full()),r=D('b8r');r.appendChild(D('b8h',p.label));const g=D('b8t');const row=(k,i)=>{const b=document.createElement('b');b.textContent=k;const s=document.createElement('span');s.textContent=i.days?i.days+(i.days>1?' days':' day')+' · last '+dS(i.last+'T12:00:00',{day:'numeric',month:'short',year:'numeric'}):'no training days';g.append(b,s)};row('This copy',p.i);row('On the phone',now);r.appendChild(g);
    const q=D('b8g');q.append(E('p w','Replace what is on the phone',replace),E('s w','Cancel',()=>{M.pick=null;draw()}));r.appendChild(q);w.appendChild(r)}
-  else{const g=D('b8g');g.append(E('p w','Back up now',save148),E('w',M.open?'Close restore':'Restore',()=>{M.open=!M.open;M.msg='';draw()}));w.appendChild(g);
+  else{const g=D('b8g');g.append(E('p w','Back up now',()=>window.__save148()),E('w',M.open?'Close restore':'Restore',()=>{M.open=!M.open;M.msg='';draw()}));w.appendChild(g);
    if(M.open){const r=D('b8r');const q=D('b8g');q.append(E('','File',()=>{const f=document.createElement('input');f.type='file';f.style.display='none';document.body.appendChild(f);f.onchange=async()=>{const x=f.files&&f.files[0];f.remove();if(!x)return;try{take(await x.text(),x.name)}catch(e){say('Could not read that file.',true)}};f.click()}),
      E('','Copied text',async()=>{try{take(await navigator.clipboard.readText(),'Copied text')}catch(e){say('Nothing could be pasted.',true)}}));
     if(G.syncUrl)q.append(E('w','Google Sheet',async()=>{say('Reading the sheet...');try{const x=await(await fetch(G.syncUrl+(G.syncUrl.indexOf('?')<0?'?':'&')+'action=backup')).json();if(!x||!x.ok||!x.json)throw 0;take(x.json,'Google Sheet')}catch(e){say('The sheet could not be read.',true)}}));
@@ -9116,12 +9135,54 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
      if(undo)r.appendChild(E('b8d','<span>Before the last restore</span><small>'+dS(undo.at)+' '+hm(undo.at)+'</small>',()=>{take(undo.json,'Before the last restore');if(M.pick)M.pick.undo=1}));
      k.forEach(d=>{const x=days[d];r.appendChild(E('b8d','<span>'+(d===localToday()?'Today':dS(d+'T12:00:00'))+'</span><small>'+hm(x.at)+'</small>',()=>take(x.json,'Copy of '+dS(d+'T12:00:00')+' '+hm(x.at))))})}
     w.appendChild(r)}
-   const o=D('b8g');o.append(E('s w','Open in Google Drive',()=>{window.open('https://drive.google.com/drive/search?q='+encodeURIComponent('Training Suite Backup'),'_blank')}),E('s','Copy as text',async()=>{try{await navigator.clipboard.writeText(stamp());saved();say('Copied.')}catch(e){say('Could not copy.',true)}}),E('s','Excel log',()=>{const b=document.getElementById('bkCsv');if(b)b.click()}));w.appendChild(o)}
+   const o=D('b8g b8t3');o.append(E('s w','Open in Google Drive',()=>{window.open('https://drive.google.com/drive/search?q='+encodeURIComponent('Training Suite Backup'),'_blank')}),E('s','Save as file',save148),E('s','Copy as text',async()=>{try{await navigator.clipboard.writeText(stamp());saved();say('Copied.')}catch(e){say('Could not copy.',true)}}),E('s','Excel log',()=>{const b=document.getElementById('bkCsv');if(b)b.click()}));w.appendChild(o)}
   const m=D('b8m'+(M.bad?' bad':''),M.msg);w.appendChild(m)};
- const add=()=>{const d=document.getElementById('dataC');if(!d||document.getElementById('bk148'))return;const w=document.createElement('div');w.id='bk148';const h=d.querySelector(':scope>h2');h?h.after(w):d.prepend(w);M.open=false;M.pick=null;M.msg='';const lb=document.getElementById('lastBk');if(lb)lb.textContent=sub();
+ const add=()=>{const d=document.getElementById('dataC');if(!d||document.getElementById('bk148'))return;const w=document.createElement('div');w.id='bk148';const h=d.querySelector(':scope>h2');h?h.after(w):d.prepend(w);M.open=false;M.pick=null;M.msg='';head();
   [...d.querySelectorAll(':scope>.card')].forEach(c=>{c.classList.add('fold106');const t=c.querySelector(':scope>h2');if(t&&/^google sheet/i.test(t.textContent.trim()))t.firstChild.textContent=G.syncUrl?'Automatic backup: on':'Automatic backup: off'});draw();const hw=d.querySelector(':scope>.how111');if(hw)d.append(hw)};
  const sp=document.getElementById('setPanel');if(sp){new MutationObserver(()=>setTimeout(add,0)).observe(sp,{childList:true,subtree:true});add()}
 }catch(e){console.error('v148',e)}})();
+</script><script>
+/* v150: Morning and Evening mobility get the same dot and name as the other sessions */
+(function(){try{
+ const rgb=h=>{const d=document.createElement('i');d.style.background=h;return d.style.background},seen=(s,h)=>s.includes(h)||s.includes(rgb(h));
+ const go=()=>{const td=localToday(),use={},ev=calEvents(),pl=planItems();document.querySelectorAll('#main .cd[data-d]').forEach(c=>{const dt=c.querySelector('.dt'),mk=c.querySelector('.mk');if(!dt)return;
+  const rh=([...(ev[c.dataset.d]||[]),...(pl[c.dataset.d]||[])].find(x=>/^rh/.test(x.p))||{}).p;
+  let done=false;if(mk&&/[☀☾]/.test(mk.textContent)){done=true;mk.textContent=mk.textContent.replace(/[☀☾]\uFE0E?/g,'').trim()}
+  const m=[...dt.querySelectorAll('.mb140')];if(m.some(x=>!x.classList.contains('pl')))done=true;
+  if(done||m.length){m.forEach(x=>x.remove());const i=document.createElement('i'),g=DC('mobility');i.className='mb140';
+   if(done)i.style.background=g;else{const d=c.dataset.d,past=addD(d,7)<=td;i.classList.add('pl');if(past)i.classList.add('x');i.style.borderColor=g;i.style.setProperty('--c',g)}
+   const f=dt.querySelector('i.pl');done&&f?dt.insertBefore(i,f):dt.appendChild(i);
+   let w=c.querySelector('.wd135');if(!w){w=document.createElement('div');w.className='wd135';c.appendChild(w)}
+   if(![...w.children].some(x=>x.textContent==='Mob')){const q=document.createElement('div');q.textContent='Mob';w.appendChild(q)}}
+  // one name per day, then R for rehab and M for mobility
+  {const w=c.querySelector('.wd135');if(w){const a=[...w.children].map(x=>x.textContent),h=x=>a.includes(x),cs0=[...dt.children].map(i=>(i.style.getPropertyValue('--c')||i.style.background||'')).join(' ');
+    const main=a.filter(x=>!/^(Rehab|Mob)$/.test(x)).sort((x,y)=>(/^W\d/.test(x)?0:1)-(/^W\d/.test(y)?0:1))[0],sm=[h('Rehab')||rh?'R':'',h('Mob')?'M':''].filter(Boolean).join(' ');
+    w.textContent='';[main,sm].filter(Boolean).forEach(x=>{const q=document.createElement('div');q.textContent=x;w.appendChild(q)})}
+   if(dt.querySelector('.mb140'))use.mobility=1;const cs=[...dt.children].map(i=>(i.style.getPropertyValue('--c')||i.style.background||'')).join(' ');if(seen(cs,DC('cardio')))use.cardio=1;if(rh)use.rhsh=use.rhsh||rh}
+  const n=dt.children.length;dt.classList.toggle('n3',n===3);dt.classList.toggle('n4',n>3)});
+  {const s=document.querySelector('#main .cnav small');if(s&&/^1 workouts/.test(s.textContent))s.textContent=s.textContent.replace('1 workouts','1 workout')}
+  const K=[['cardio','Cardio'],['mobility','Mobility'],['rhsh','Rehab']].filter(x=>use[x[0]]);let k=document.querySelector('#main .ckey126');if(!K.length)return;
+  if(!k){const g=document.querySelector('#main .cg');if(!g)return;k=document.createElement('div');k.className='ckey126';g.after(k)}
+  k.querySelectorAll('.kd150').forEach(x=>x.remove());K.forEach(x=>{const s=document.createElement('span'),i=document.createElement('i');s.className='kd150';i.style.background=i.style.borderColor=DC(x[0]==='rhsh'?use.rhsh:x[0]);s.append(i,x[1]);k.appendChild(s)})};
+ // a planned workout opened from an earlier day is logged today, so it moves to today by itself
+ const _op=openPlanned94;openPlanned94=function(x,d){const t=localToday();if(x&&!x.done&&d<t){if(PROGS[x.p]&&PROGS[x.p].single&&x.mon&&x.mon!==monOf(t)){loadCal();CAL.late=(CAL.late||[]).filter(e=>e.key!==x.key&&e.d>addD(t,-90));CAL.late.push({key:x.key,p:x.p,k:x.wi+'|'+x.sid,d:t});saveCal()}d=t}return _op.call(this,x,d)};
+ // cardio of an earlier week done this week: it leaves its old day and does not use up this week's session
+ const _pi=planItems;planItems=function(){const o=_pi.apply(this,arguments);try{const L=(CAL&&CAL.late)||[];if(!L.length)return o;const has=(p,k,d)=>{const s=getState(p),x=((s.days||{})[d]||{})[k];return !!(x&&x.done>0)};
+   L.forEach(e=>{if(!has(e.p,e.k,e.d))return;Object.keys(o).forEach(d=>{if(o[d].some(x=>x.key===e.key))o[d]=o[d].filter(x=>x.key!==e.key)});
+    const mon=monOf(e.d);let other=false;for(let n=0;n<7;n++){const d=addD(mon,n);if(d!==e.d&&has(e.p,e.k,d))other=true}if(other)return;
+    const v=(PLANC&&PLANC.v)||{};Object.keys(v).forEach(d=>v[d].forEach(x=>{if(x.mon!==mon||x.p!==e.p||x.wi+'|'+x.sid!==e.k||x.key===e.key)return;const c=Object.assign({},x,{done:false});o[d]=(o[d]||[]).filter(y=>y.key!==x.key).concat([c])}))})}catch(e){console.error('v150 late',e)}return o};
+ // what is still open from earlier this week comes first when today has nothing of that program
+ const open6=f=>{const o=planItems(),t=localToday();for(let n=6;n>0;n--){const d=addD(t,-n);if(d<monOf(t))continue;const x=(o[d]||[]).find(z=>!z.done&&!z.opt&&f(z));if(x)return {x,d}}return null};
+ const late=id=>{const t=localToday(),a=(planItems()[t]||[]).filter(z=>z.p===id),ev=(calEvents()[t]||[]).some(z=>z.p===id);if(!a.length&&!ev&&PROGS[id]&&!PROGS[id].single){const m=open6(z=>z.p===id);if(m)return m.x}return null};
+ window.__late150=late;const _np=nextPlanned;nextPlanned=function(id){return late(id)||_np.apply(this,arguments)};
+ const FAM=['athletic','strength','ski','ski8','conditioning','nogym'];
+ const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{const t=localToday(),T=document.getElementById('todayC');if(T&&!T.querySelector('.late150')&&!(planItems()[t]||[]).some(x=>FAM.includes(x.p))&&!(calEvents()[t]||[]).some(x=>FAM.includes(x.p))){const m=open6(z=>FAM.includes(z.p));if(m){
+   const e=document.createElement('div');e.className='cev td98 late150';e.innerHTML='<span class="tdt98"><b></b><small></small></span><button class="ctr">Start</button>';e.querySelector('b').textContent=m.x.name;e.querySelector('small').textContent=new Date(m.d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long'})+' · '+m.x.label.replace(/ · .*/,'')+' · not done yet';e.querySelector('button').onclick=()=>openPlanned94(m.x,m.d);
+   const l=[...T.querySelectorAll('.cev')].pop(),c=T.querySelector('.ctog');l?l.after(e):c?c.before(e):T.appendChild(e)}}}catch(e){console.error('v150 home',e)}return r};
+ // never replace a good copy by an almost empty one
+ const _sn=syncNow;syncNow=async function(manual){let n=null;try{n=__info148(__full148()).days;if(!manual&&G.syncDays>=4&&n<G.syncDays/2){setSyncMsg('Not sent: the phone has '+n+' training days, the last copy has '+G.syncDays+'.');return}}catch(e){}const a=G.syncAt;const r=await _sn.apply(this,arguments);if(n!=null&&G.syncAt!==a){G.syncDays=n;saveG()}return r};
+ const _r=renderCal;renderCal=function(){const r=_r.apply(this,arguments);try{go()}catch(e){console.error('v150',e)}return r};
+}catch(e){console.error('v150',e)}})();
 </script><script>
 window.__ld=0;try{PLANC=null;renderAll()}catch(e){console.error('v139',e)}
 (function(){
