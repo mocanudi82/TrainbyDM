@@ -1722,6 +1722,27 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 /* v147: clear "Mark all done" button in mobility */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main #allDone#allDone{background:#fff!important;color:#1f6f72!important;-webkit-text-fill-color:#1f6f72!important;height:38px!important;min-height:38px!important;line-height:1!important;border:2px solid #fff!important;border-radius:999px!important;padding:0 16px!important;opacity:1!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main #allDone#allDone.on{background:#6ea56d!important;border-color:#6ea56d!important;color:#10282a!important;-webkit-text-fill-color:#10282a!important}
+
+/* v148: simple backup card */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>.bkcard{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148{display:block!important;order:-5!important;margin:0 0 12px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>.how111{order:9!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8s{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--ink);margin:2px 0 12px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8s i{width:12px;height:12px;border-radius:50%;background:#ec4624;flex:none}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8s i.ok{background:#4a9f5a}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8s i.mid{background:#f39120}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8g .w{grid-column:1/-1}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 button.b8{display:block;width:100%;height:48px;margin:0!important;padding:0 12px!important;border-radius:14px!important;border:2px solid #2b8f91!important;background:transparent!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;font-family:Oswald,sans-serif!important;font-size:16px!important;font-weight:600!important;letter-spacing:.5px;box-shadow:none!important;text-transform:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 button.b8.p{height:54px;font-size:18px!important;background:linear-gradient(90deg,#1f6f72,#2f9496)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:transparent!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 button.b8.s{height:40px;border:0!important;background:transparent!important;font-size:15px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8r{margin-top:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);display:grid;gap:8px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8h{font-size:14px;font-weight:600;color:var(--ink);opacity:.75;margin-top:4px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8d{display:flex!important;justify-content:space-between;align-items:center;height:44px!important;border-width:1px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8d small{font-size:14px;opacity:.8}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8t{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px;color:var(--ink);margin:2px 0 6px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8t b{font-weight:600}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8m{font-size:15px;font-weight:600;color:var(--ink);margin-top:10px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8m:empty{display:none}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #setPanel #dataC>#bk148 .b8m.bad{color:#e0532f}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
@@ -2771,7 +2792,7 @@ function syncPayload(){
       const cm=ca.reduce((a,z)=>a+z.min,0);
       days.push([d,WD[x.getDay()],tr.map(z=>z.name).join(' + '),tr.map(z=>z.wd).join(' + '),ca.map(z=>z.lab==='Swim'?'':z.lab).filter(Boolean).join(' + '),ca.map(z=>z.mode).filter(Boolean).join(' + '),cm||'',mo.join(' + '),c.tango?'Yes':'',trip[d]||'',c.r||'',en.reduce((a,z)=>a+z.min,0)||'',c.note||'']);x.setDate(x.getDate()+1)}}
   const trips=CAL.trips.map(t=>[t.name||'',t.from,t.to||t.from,t.kind,t.maybe?'Maybe':'']);
-  return {v:5,log,days,trips,profile:profileRows(),cardio:withProg('cardio',cardioRows)||[],backup:exportRaw()};
+  return {v:5,log,days,trips,profile:profileRows(),cardio:withProg('cardio',cardioRows)||[],backup:(window.__full148||exportRaw)()};
 }
 function setSyncMsg(m){G.syncMsg=m;saveG();const e=document.getElementById('syMsg');if(e)e.textContent=m}
 function syncSoon(){if(!G.syncUrl||SYNC_T)return;SYNC_T=setTimeout(()=>{SYNC_T=null;syncNow(false)},8000)}
@@ -2798,18 +2819,19 @@ const IDB={db(){return new Promise((res,rej)=>{try{const r=indexedDB.open('train
   async get(k){const d=await this.db();return new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
   async set(k,v){const d=await this.db();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}};
 let MIR_T=null;
-function mirrorSoon(){if(MIR_T)return;MIR_T=setTimeout(async()=>{MIR_T=null;try{await IDB.set('snap',{at:Date.now(),json:exportRaw()})}catch(e){}},10000)}
+function mirrorSoon(){if(MIR_T)return;MIR_T=setTimeout(async()=>{MIR_T=null;try{const j148=(window.__full148||exportRaw)();await IDB.set('snap',{at:Date.now(),json:j148});if(window.__day148)await __day148(j148)}catch(e){}},10000)}
 function hasLocalData(){try{const c=JSON.parse(localStorage.getItem('trn.cal')||'null');if(c&&((c.days&&Object.keys(c.days).length)||(c.trips&&c.trips.length)))return true;return PORDER.some(id=>{if(id==='protocol')return false;const x=JSON.parse(localStorage.getItem(keyFor(id))||'null');return !!(x&&['days','hist','kg','done'].some(f=>x[f]&&Object.keys(x[f]).length))})}catch(e){return true}}
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
 async function autoRestore(){
   try{if(hasLocalData())return;const sn=await IDB.get('snap');if(!sn||!sn.json)return;
-    importAll(sn.json);CAL=null;if(CUR)useProg(CUR);renderAll();
+    if(window.__info148&&!__info148(sn.json).n)return;
+    importAll(sn.json);if(window.__g148)__g148();CAL=null;if(CUR)useProg(CUR);renderAll();
     const d=new Date(sn.at);G.restored='Your data was restored from the safety copy on this phone ('+d.toLocaleDateString()+').';saveG();renderAll()}catch(e){}
 }
 async function sheetRestore(){
   const r=await fetch(G.syncUrl+(G.syncUrl.indexOf('?')<0?'?':'&')+'action=backup');const j=await r.json();
   if(!j||!j.ok||!j.json)throw new Error(j&&j.error||'The sheet has no backup yet');
-  importAll(j.json);CAL=null;if(CUR)useProg(CUR);renderAll();return j.at}
+  importAll(j.json);if(window.__g148)__g148();CAL=null;if(CUR)useProg(CUR);renderAll();return j.at}
 function lastSafeDays(){let best=null;try{const v=localStorage.getItem('trn.lastBk');if(v)best=new Date(v+'T12:00:00').getTime()}catch(e){}if(G.syncAt&&(!best||G.syncAt>best))best=G.syncAt;return best==null?null:Math.floor((Date.now()-best)/864e5)}
 function safetyCard(){
   try{loadCal();const used=Object.keys(CAL.days).length||PORDER.some(id=>{if(id==='protocol')return false;const x=getState(id);return Object.keys(x.days||{}).length||Object.keys(x.hist||{}).length});if(!used)return '';
@@ -2819,7 +2841,7 @@ function safetyCard(){
     return `<div class="banner bkb${big?'':' bk123'}" id="safeB"><span class="bt123">${d==null?'No backup yet':'No backup for '+d+' days'}</span><div class="mrow">${G.syncUrl?'<button id="safeSend">Send to sheet</button>':'<button id="safeSet">Back up</button>'}<button id="safeLater">Later</button></div></div>`}catch(e){return ''}}
 function safetyWire(){
   const a=document.getElementById('safeSend');if(a)a.onclick=async()=>{a.textContent='Sending...';await syncNow(true);renderHome()};
-  const b=document.getElementById('safeSet');if(b)b.onclick=()=>$('btnSet').click();
+  const b=document.getElementById('safeSet');if(b)b.onclick=()=>window.__save148?__save148():$('btnSet').click();
   const c=document.getElementById('safeLater');if(c)c.onclick=()=>{try{const x=new Date();x.setDate(x.getDate()+3);localStorage.setItem('trn.bkSnooze',dsF(x.getFullYear(),x.getMonth(),x.getDate()))}catch(e){}renderHome()}}
 askPersist();setTimeout(autoRestore,50);
 $('btnSet').onclick=()=>{
@@ -2835,7 +2857,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 147</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 148</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7462,7 +7484,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v147</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v148</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -7936,7 +7958,7 @@ const sp=document.getElementById('setPanel');if(sp){new MutationObserver(arr).ob
 
 /*v111b: plain-language explanations in Backup and sync*/
 (function(){const T={
- how:'Everything you log stays on this phone: sessions, weights, notes, calendar, profile and gyms.\nIf you delete the app or clear the phone\'s storage, it is lost unless you kept a copy.\n\nTwo ways to keep a copy, use one or both:\n1. Backup file: you save it yourself whenever you like.\n2. Google Sheet sync: the app copies your log to your sheet by itself after each workout.\n\nSimple routine: link your sheet once, then save a backup file about once a week.',
+ how:'Everything you log stays on this phone. If you delete the app, it is lost unless you kept a copy elsewhere.\n\nBack up now: saves one file with everything to Google Drive or Files.\nRestore: from that file, from copied text, from your sheet, or from one of the last 7 days kept on this phone. You see what is in the copy first, and you can undo it.\nAutomatic: link your Google Sheet once and every workout is copied by itself, with a daily file in your Drive.',
  bk:'Saves everything on this phone into one file.\n\nBackup to Drive: creates the file and lets you choose Google Drive or Files.\nCopy text: puts the same data on the clipboard, to paste into a note.\nExcel log (CSV): your sessions as a spreadsheet to read. It cannot be loaded back.\n\nTo restore: tap From Drive / Files and pick your backup file, or paste the text into the box and tap From pasted text. Do this on a new phone, or to go back to an older copy.',
  sy:'1. Paste the address of your sheet script below (it ends in /exec).\n2. From then on, every session, comment, dance day and trip is copied to your sheet after each workout, when you have a connection.\n\nSend now: copies everything right away.\nRestore from sheet: replaces this phone\'s data with the sheet copy (tap twice to confirm).\nTurn off: stops the copying.',
  io:'Input: your weights, exercises and year plan live in tabs of your sheet, so you can edit them on a computer.\nCreate input in sheet: writes the current programs into the sheet (press twice to replace tabs that already exist).\nLoad input from sheet: brings your changes into the app, which then reloads.\n\nOutput: when ON, an Excel workbook in Drive is updated after every workout.\nUpdate output now: does it immediately.\n\nBoth need the sheet address from Google Sheet sync.'};
@@ -9029,6 +9051,61 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
   const s=curSess(),wi=S.week;visibleEx(s,wi).forEach(i=>{if(i.t==='ex')delete S.done[wi+'|'+i.id]});save();renderAll()},true);
  window.__ld||renderAll();
 }catch(e){console.error('v147',e)}})();
+</script><script>
+/* v148: backup made simple: one button to save, one to restore, 7 daily copies on the phone, undo */
+(function(){try{
+ const VOL=['syncHash','syncAt','syncMsg','restored'],get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+ const full=()=>{const lb=get('trn.lastBk');let s;try{s=exportAll()}finally{put('trn.lastBk',lb)}
+  try{const o=JSON.parse(s);if(o.ls){delete o.ls['trn.lastBk'];delete o.ls['trn.bkSnooze'];if(o.ls['trn.g']){const g=JSON.parse(o.ls['trn.g']);VOL.forEach(k=>delete g[k]);o.ls['trn.g']=JSON.stringify(g)}}s=JSON.stringify(o)}catch(e){}return s};
+ window.__full148=full;
+ window.__g148=()=>{try{const u=G.syncUrl;Object.assign(G,JSON.parse(get('trn.g')||'{}'));if(u)G.syncUrl=u;saveG()}catch(e){}};
+ const info=txt=>{const j=JSON.parse(txt);if(!j||typeof j!=='object'||!(j.programs||j.cal||j.days||j.done))throw new Error('no');const d=new Set();const add=x=>{if(x&&x.days)Object.keys(x.days).forEach(k=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&Object.keys(x.days[k]||{}).length)d.add(k)})};
+  if(j.programs)Object.values(j.programs).forEach(add);else add(j);const c=j.cal&&j.cal.days?Object.keys(j.cal.days).length:0,l=[...d].sort();
+  return {days:l.length,last:l[l.length-1]||null,trips:j.cal&&Array.isArray(j.cal.trips)?j.cal.trips.length:0,n:l.length+c+(j.cal&&j.cal.trips?j.cal.trips.length:0),at:j.savedAt||null}};
+ window.__info148=info;
+ // one copy per day on the phone, the last 7 days
+ window.__day148=async(js)=>{try{if(!info(js).n)return;const m=(await IDB.get('d148'))||{};m[localToday()]={at:Date.now(),json:js};const k=Object.keys(m).filter(x=>x!=='undo').sort();while(k.length>7)delete m[k.shift()];await IDB.set('d148',m)}catch(e){}};
+ {const _s=IDB.set;IDB.set=async function(k,v){if(k==='snap'&&v===null){try{await _s.call(IDB,'d148',null)}catch(e){}}return _s.call(IDB,k,v)}}
+ // the phone lost the log but the safety copy is still there: bring it back by itself, once
+ setTimeout(async()=>{try{if(sessionStorage.getItem('ar148'))return;const f=info(full());if(f.days>2||(f.last&&f.last>'2026-11-19'))return;const sn=await IDB.get('snap');if(!sn||!sn.json)return;const i=info(sn.json);if(i.days<=f.days)return;
+  sessionStorage.setItem('ar148','1');importAll(sn.json);window.__g148();G.restored='Your log was restored from the copy on this phone ('+new Date(sn.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+').';saveG();setTimeout(()=>location.reload(),900)}catch(e){}},400);
+ const dS=(x,o)=>new Date(x).toLocaleDateString('en-GB',o||{weekday:'short',day:'numeric',month:'short'}),hm=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ const ago=()=>{const v=get('trn.lastBk');if(!v)return null;return Math.max(0,Math.round((new Date(localToday()+'T12:00:00')-new Date(v+'T12:00:00'))/864e5))};
+ const M={open:false,pick:null,msg:'',bad:false};
+ const say=(m,bad)=>{M.msg=m||'';M.bad=!!bad;draw()};
+ const saved=()=>{put('trn.lastBk',localToday());put('trn.bkSnooze',null);const l=document.getElementById('lastBk');if(l)l.textContent='Last backup: today';say('Saved.');try{if(!CUR)renderHome()}catch(e){}};
+ const stamp=()=>{let s=full();try{const o=JSON.parse(s);o.savedAt=new Date().toISOString();s=JSON.stringify(o)}catch(e){}return s};
+ const save148=()=>{const s=stamp(),name='Training_backup_'+localToday()+'.json';
+  const dl=()=>{const u=URL.createObjectURL(new Blob([s],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);saved()};
+  try{const f=new File([s],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(saved).catch(e=>{if(e&&e.name==='AbortError')say('Not saved.',true);else dl()});return}}catch(e){}dl()};
+ window.__save148=save148;
+ const take=(txt,label)=>{let i;try{i=info(String(txt||'').trim())}catch(e){say('This is not a Training Suite backup.',true);return}M.pick={txt:String(txt).trim(),label,i};M.msg='';draw()};
+ const replace=async()=>{const p=M.pick;if(!p)return;const before=full();try{if(info(before).n)await IDB.set('u148',{at:Date.now(),json:before})}catch(e){}
+  const mine=p.undo?0:1;try{importAll(p.txt);window.__g148();try{await IDB.set('snap',{at:Date.now(),json:full()})}catch(e){}if(p.undo)await IDB.set('u148',null);M.pick=null;M.open=false;M.msg='Restored.';draw();setTimeout(()=>location.reload(),900)}catch(e){say('Could not restore this copy.',true)}};
+ const E=(c,tx,fn)=>{const b=document.createElement('button');b.type='button';b.className='b8 '+c;b.innerHTML=tx;b.onclick=e=>{e.stopPropagation();fn()};return b};
+ const D=(c,tx)=>{const d=document.createElement('div');d.className=c;if(tx!=null)d.textContent=tx;return d};
+ let seq=0;
+ const draw=async()=>{const w=document.getElementById('bk148');if(!w)return;const me=++seq;
+  let days=null,undo=null;if(M.open&&!M.pick){try{days=await IDB.get('d148')}catch(e){}try{undo=await IDB.get('u148')}catch(e){}}
+  if(me!==seq)return;w.textContent='';
+  const a=ago(),st=D('b8s');st.innerHTML='<i class="'+(a==null||a>30?'':a>7?'mid':'ok')+'"></i>';st.append(a==null?'No backup yet':a===0?'Backed up today':a===1?'Backed up yesterday':'Backed up '+a+' days ago');w.appendChild(st);
+  if(M.pick){const p=M.pick,now=info(full()),r=D('b8r');r.appendChild(D('b8h',p.label));const g=D('b8t');const row=(k,i)=>{const b=document.createElement('b');b.textContent=k;const s=document.createElement('span');s.textContent=i.days?i.days+(i.days>1?' days':' day')+' · last '+dS(i.last+'T12:00:00',{day:'numeric',month:'short',year:'numeric'}):'no training days';g.append(b,s)};row('This copy',p.i);row('On the phone',now);r.appendChild(g);
+   const q=D('b8g');q.append(E('p w','Replace what is on the phone',replace),E('s w','Cancel',()=>{M.pick=null;draw()}));r.appendChild(q);w.appendChild(r)}
+  else{const g=D('b8g');g.append(E('p w','Back up now',save148),E('w',M.open?'Close restore':'Restore',()=>{M.open=!M.open;M.msg='';draw()}));w.appendChild(g);
+   if(M.open){const r=D('b8r');const q=D('b8g');q.append(E('','File',()=>{const f=document.createElement('input');f.type='file';f.style.display='none';document.body.appendChild(f);f.onchange=async()=>{const x=f.files&&f.files[0];f.remove();if(!x)return;try{take(await x.text(),x.name)}catch(e){say('Could not read that file.',true)}};f.click()}),
+     E('','Copied text',async()=>{try{take(await navigator.clipboard.readText(),'Copied text')}catch(e){say('Nothing could be pasted.',true)}}));
+    if(G.syncUrl)q.append(E('w','Google Sheet',async()=>{say('Reading the sheet...');try{const x=await(await fetch(G.syncUrl+(G.syncUrl.indexOf('?')<0?'?':'&')+'action=backup')).json();if(!x||!x.ok||!x.json)throw 0;take(x.json,'Google Sheet')}catch(e){say('The sheet could not be read.',true)}}));
+    r.appendChild(q);
+    const k=days?Object.keys(days).sort().reverse():[];if(k.length||undo){r.appendChild(D('b8h','Copies on this phone'));
+     if(undo)r.appendChild(E('b8d','<span>Before the last restore</span><small>'+dS(undo.at)+' '+hm(undo.at)+'</small>',()=>{take(undo.json,'Before the last restore');if(M.pick)M.pick.undo=1}));
+     k.forEach(d=>{const x=days[d];r.appendChild(E('b8d','<span>'+(d===localToday()?'Today':dS(d+'T12:00:00'))+'</span><small>'+hm(x.at)+'</small>',()=>take(x.json,'Copy of '+dS(d+'T12:00:00')+' '+hm(x.at))))})}
+    w.appendChild(r)}
+   const o=D('b8g');o.append(E('s','Copy as text',async()=>{try{await navigator.clipboard.writeText(stamp());saved();say('Copied.')}catch(e){say('Could not copy.',true)}}),E('s','Excel log',()=>{const b=document.getElementById('bkCsv');if(b)b.click()}));w.appendChild(o)}
+  const m=D('b8m'+(M.bad?' bad':''),M.msg);w.appendChild(m)};
+ const add=()=>{const d=document.getElementById('dataC');if(!d||document.getElementById('bk148'))return;const w=document.createElement('div');w.id='bk148';const h=d.querySelector(':scope>h2');h?h.after(w):d.prepend(w);M.open=false;M.pick=null;M.msg='';
+  [...d.querySelectorAll(':scope>.card')].forEach(c=>{c.classList.add('fold106');const t=c.querySelector(':scope>h2');if(t&&/^google sheet/i.test(t.textContent.trim()))t.firstChild.textContent=G.syncUrl?'Automatic backup: on':'Automatic backup: off'});draw();const hw=d.querySelector(':scope>.how111');if(hw)d.append(hw)};
+ const sp=document.getElementById('setPanel');if(sp){new MutationObserver(()=>setTimeout(add,0)).observe(sp,{childList:true,subtree:true});add()}
+}catch(e){console.error('v148',e)}})();
 </script><script>
 window.__ld=0;try{PLANC=null;renderAll()}catch(e){console.error('v139',e)}
 (function(){
