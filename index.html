@@ -2880,7 +2880,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 155</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 156</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7500,7 +7500,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v155</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v156</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -8652,7 +8652,7 @@ document.addEventListener('click',()=>{setTimeout(go,30);setTimeout(go,450)});go
  const next=key=>{try{const c=[...document.querySelectorAll('#main .ex[data-k]')],i=c.findIndex(x=>x.dataset.k===key);const n=c.slice(i+1).find(x=>!x.classList.contains('done'));if(!n)return '';const m=n.querySelector('.nm');return (m?[...m.childNodes].find(z=>z.nodeType===3&&z.nodeValue.trim())||m:{textContent:''}).textContent.trim().replace(/ — .*$/,'')}catch(e){return ''}};
  const _stop=tmStop;tmStop=function(){document.body.classList.remove('rest128');return _stop.apply(this,arguments)};
  const slim=()=>{if(TM&&TM.auto){document.body.classList.add('rest128');document.body.style.paddingBottom='110px';TM.lr=null;tmTick()}};
- const _ar=autoRest;autoRest=function(ex,wi,key){
+ window.__slim128=slim;const _ar=autoRest;autoRest=function(ex,wi,key){
   try{const n=nSets(ex,wi),a=S.done[key]||[];
    if(ex&&G.autoRest!==false&&a.slice(0,n).filter(Boolean).length>=n&&!(TM&&!TM.done&&!TM.auto)&&!tmTypeFor(ex,wi,S.swap[key])){
     const sec=restSecs(ex),nx=next(key);if(TM&&TM.auto)tmStop();
@@ -9314,6 +9314,18 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  ['renderMain','renderAll'].forEach(n=>{const f=window[n];window[n]=function(){const r=f.apply(this,arguments);safe();return r}});
  document.addEventListener('click',()=>{setTimeout(safe,0);setTimeout(safe,90)});
 }catch(e){console.error('v155',e)}})();
+</script><script>
+/* v156: rest between the exercises of a circuit, with the next exercise in the timer */
+(function(){try{const _a=autoRest;autoRest=function(ex,wi,key){try{
+ const e=[...document.querySelectorAll('#main .ex.ci137')].find(x=>x.dataset.k===key),g=e&&e.querySelector('.cgm');
+ if(ex&&g){const L=[...document.querySelectorAll('#main .ex.ci137')].filter(x=>{const c=x.querySelector('.cgm');return c&&c.dataset.cg===g.dataset.cg}),i=L.indexOf(e),n=L.findIndex(x=>x.classList.contains('now155'));
+  if(n>=0){if(TM&&TM.auto)tmStop();
+   if(!/\d+\s*(s|sec|min)\b/i.test(String(ex.rest||''))&&i<L.length-1)return;
+   if(G.autoRest===false||(TM&&!TM.done&&!TM.auto))return;
+   const s=restSecs(ex);if(s<10||s>300)return;
+   const nm=(L[n].querySelector('.nm')||{textContent:''}).textContent.trim(),q=n<=i&&/of \d+$/.test((document.querySelector('#main .rd137[data-cg="'+g.dataset.cg+'"]')||{textContent:''}).textContent)?'Round '+(+document.querySelector('#main .rd137[data-cg="'+g.dataset.cg+'"]').dataset.r+1)+' · ':'';
+   tmStart('Rest',[{l:'Next: '+q+nm,d:s,start:false,cue:[3,2,1]}]);TM.auto=true;__slim128();return}}
+ }catch(x){console.error('v156',x)}return _a.apply(this,arguments)}}catch(e){console.error('v156',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
