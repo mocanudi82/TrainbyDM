@@ -1718,6 +1718,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #calPanel .cev>span>.rl br{display:none!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #calPanel .cev>span>.rl{font-size:15px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #calPanel .cev>span>.rl>small{flex:1 0 100%!important;margin:0!important;font-size:14px!important}
+
+/* v147: clear "Mark all done" button in mobility */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main #allDone#allDone{background:#fff!important;color:#1f6f72!important;-webkit-text-fill-color:#1f6f72!important;height:38px!important;min-height:38px!important;line-height:1!important;border:2px solid #fff!important;border-radius:999px!important;padding:0 16px!important;opacity:1!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main #allDone#allDone.on{background:#6ea56d!important;border-color:#6ea56d!important;color:#10282a!important;-webkit-text-fill-color:#10282a!important}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
@@ -2166,7 +2170,7 @@ function renderMain(){
   let h=`<div class="sess-row"><div class="sess-title">${esc(PLAN.id==='mobility'?'':sess.pre||('Day '+sess.id.replace(/\D/g,'')+' · '))}${esc(sess.heading.replace(/^OPTIONAL:\s*/,''))}${sess.opt?'<span class="opt">optional</span>':''}</div>${PLAN.sessions.some(z=>z.items.some(it=>it.t==='ex'&&hasKg(it)))?readyRow():''}</div>`;
   if(vis.length===0&&PLAN.id!=='custom')return $('main').innerHTML=h+`<div class="card muted">No ${esc(sess.id)} session in ${esc(w.label)}.</div>`;
   if(PLAN.info)h+=infoCards(PLAN.info);
-  if(PLAN.id==='mobility')h+=`<div style="margin:8px 0"><button class="btn" id="allDone">✓ Whole routine done</button></div>`;
+  if(PLAN.id==='mobility')h+=`<div style="margin:8px 0"><button class="btn" id="allDone">Mark all done</button></div>`;
   h+=`<div class="sclk" id="sclk"></div>`;
   G.fold=G.fold||{};const FK=t=>PLAN.id+'|'+sess.id+'|'+secTitle(t);
   if(PLAN.id==='cardio'){S.mode=S.mode||{};const mk=wi+'|'+sess.id,cur=S.mode[mk]||(sess.tab==='Swim'?'Swim':'');
@@ -2831,7 +2835,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 146</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 147</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7458,7 +7462,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v146</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v147</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -9014,6 +9018,17 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  try{LIBC=null}catch(e){}
  window.__ld||renderAll();
 }catch(e){console.error('v145',e)}})();
+</script><script>
+/* v147: mobility "Mark all done" shows its state; a second press takes the ticks off */
+(function(){try{
+ const full=()=>{const s=curSess(),wi=S.week,a=visibleEx(s,wi).filter(i=>i.t==='ex');return a.length>0&&a.every(i=>(S.done[wi+'|'+i.id]||[]).slice(0,nSets(i,wi)).filter(Boolean).length>=nSets(i,wi))};
+ const upd=()=>{try{const b=document.getElementById('allDone');if(!b||!PLAN||PLAN.id!=='mobility')return;const f=full();b.classList.toggle('on',f);b.setAttribute('aria-pressed',f);const x=f?'✓ All done':'Mark all done';if(b.textContent!==x)b.textContent=x}catch(e){}};
+ ['renderMain','renderTabs'].forEach(n=>{const f=window[n];window[n]=function(){const r=f.apply(this,arguments);upd();return r}});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#allDone');if(!b){if(PLAN&&PLAN.id==='mobility')setTimeout(upd,0);return}
+  if(PLAN.id!=='mobility'||!full())return;e.stopImmediatePropagation();e.preventDefault();
+  const s=curSess(),wi=S.week;visibleEx(s,wi).forEach(i=>{if(i.t==='ex')delete S.done[wi+'|'+i.id]});save();renderAll()},true);
+ window.__ld||renderAll();
+}catch(e){console.error('v147',e)}})();
 </script><script>
 window.__ld=0;try{PLANC=null;renderAll()}catch(e){console.error('v139',e)}
 (function(){
