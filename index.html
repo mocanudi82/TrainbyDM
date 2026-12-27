@@ -1873,6 +1873,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ckey126 .kd150 i[style*="6fa86f"],html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ckey126 .kd150 i[style*="111, 168, 111"]{border-radius:2px!important;transform:rotate(45deg) scale(.8)!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ckey126 .kd150 i[style*="c94a6b"],html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ckey126 .kd150 i[style*="201, 74, 107"]{border-radius:0!important;border:0!important;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%);background:#c94a6b!important;transform:scale(1.12)!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ckey126 .kd150 i.pl[style*="c94a6b"],html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ckey126 .kd150 i.pl[style*="201, 74, 107"]{opacity:.5!important}
+
+@media (max-width:350px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main .pcard .pmid>b{white-space:normal!important;font-size:18px!important;line-height:1.2!important}}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
@@ -2918,7 +2920,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 158</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 159</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7538,7 +7540,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v158</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v159</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -9375,7 +9377,7 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  const step=n=>/weighted (pull|chin)/i.test(n)?[1.25,1.25]:/sandbag/i.test(n)?[5,5]:/med(icine)? ?ball|wall ball/i.test(n)?[1,2]:/incline dumbbell press|dumbbell bench|floor press|bulgarian|rear-foot|reverse lunge — slow|farmer carry/i.test(n)?[4,4]:/dumbbell|\bdb\b|kettlebell|goblet|get-up|renegade|scotty|spectacular|carry|snatch — hang|single.leg r|lateral|y-balance|crawl|pass through/i.test(n)?[2,2]:/back squat|front squat|deadlift|bench press|bent over row|hip thrust|power clean|overhead squat|barbell/i.test(n)&&!/landmine/i.test(n)?[2.5,20]:/cable|curl|face pull|pallof|raise|fly|crunch/i.test(n)?[1,2]:[2.5,2.5];
  const scale=(v,x,F)=>{if(!F)return 'find';const f=F[cat(x)],k=+v;if(!(k>0))return v;if(/weighted (pull|chin)/i.test(x.name)&&f<.95)return 'BW';const [s,m]=step(x.name);let r=Math.max(m,Math.round(k*f/s)*s);if(f<=1)r=Math.min(r,k);return typeof v==='number'?r:String(r)};
  if(NU){const seen=new WeakSet(),F=NU.f||null;Object.keys(PROGS).forEach(p=>(PROGS[p].sessions||[]).forEach(s=>[s._all,s.items].forEach(L=>(L||[]).forEach(x=>{if(!x||x.t!=='ex'||!x.w)return;x.w.forEach(w=>{if(!w||seen.has(w))return;seen.add(w);if(typeof w.kg==='number'||/^\d+(\.\d+)?$/.test(String(w.kg)))w.kg=scale(w.kg,x,F)})}))));try{LIBC=null}catch(e){}
-  const _ec=exCard;exCard=function(ex,wi){let h=_ec.apply(this,arguments);try{h=h.replace(/<div class="kgu2 muted"[^>]*>Suggested · [^<]*<\/div>/g,'');const w=ex&&ex.w&&ex.w[wi],ok=w&&/^\d+(\.\d+)?$/.test(String(w.kg));const sw=S.swap&&S.swap[wi+'|'+(ex||{}).id];if(!sw)h=h.replace(/(class="kg"[^>]*placeholder=")(\d[^"]*)(")/g,(m,a,b,c)=>/data-sn/.test(a)?m:a+(ok?w.kg:'kg')+c)}catch(e){console.error('v157 k',e)}return h};
+  const _ec=exCard;exCard=function(ex,wi){let h=_ec.apply(this,arguments);try{h=h.replace(/<div class="kgu2 muted"[^>]*>Suggested · [^<]*<\/div>/g,'');const w=ex&&ex.w&&ex.w[wi],ok=w&&/^\d+(\.\d+)?$/.test(String(w.kg));const sw=S.swap&&S.swap[wi+'|'+(ex||{}).id];if(!sw)h=h.replace(/(class="kg"[^>]*placeholder=")(\d[^"]*)(")/g,(m,a,b,c)=>/data-sn|data-f4/.test(a)?m:a+(ok?w.kg:'kg')+c)}catch(e){console.error('v157 k',e)}return h};
   const _h=renderHome;renderHome=function(){const r=_h.apply(this,arguments);try{const b=document.getElementById('safeB');if(b&&!localStorage.getItem('trn.lastBk')&&!__info148(__full148()).days)b.remove()}catch(e){}return r}}
  window.__k157={cat,scale};
  const _im=importAll;importAll=function(){const r=_im.apply(this,arguments);if(window.__new157){window.__new157=0;try{localStorage.removeItem('trn.new157')}catch(e){}PLANC=null;const o=document.getElementById('st157');if(o)o.remove();document.documentElement.classList.remove('st157')}return r};
@@ -9415,6 +9417,28 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  const c=window.renderCal;window.renderCal=function(){const r=c.apply(this,arguments);try{const d=document.getElementById('planD');if(d)d.open=!shut}catch(e){}return r};
  document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('#planD>summary');if(!s||e.target.closest('button'))return;setTimeout(()=>{const d=document.getElementById('planD');if(d)shut=d.open?0:1},0)});
 }catch(e){console.error('v158',e)}})();
+</script><script>
+/* v159: a new person never reads somebody else's weights */
+(function(){try{loadCal();const NU=CAL.nu;if(!NU)return;const F=NU.f||null,A=F?Object.values(F).reduce((a,b)=>a+b,0)/5:0;
+ const KW=[[/deadlift|rdl|swing|carry|sandbag/ig,'dl'],[/squat|\bfs\b|clean|sled|lunge|thruster/ig,'sq'],[/bench|incline|push|floor press|wall ball|med ball|slam|plate/ig,'be'],[/row|pull-up/ig,'ro'],[/raise|overhead|press\b|get-up/ig,'oh']];
+ const fac=s=>{s=s.slice(Math.max(s.lastIndexOf('|'),s.lastIndexOf('/ '),s.lastIndexOf('. '))+1);let p=-1,c=null;KW.forEach(([r,k])=>{let m;r.lastIndex=0;while(m=r.exec(s))if(m.index>=p){p=m.index;c=k}});return c?F[c]:A};
+ const adj=(s,light)=>{if(typeof s!=='string'||!/kg|\blb\b/.test(s))return s;
+  s=s.replace(/\s*\([^()]*\blb\b[^()]*\)/g,'').replace(/\s*\(max \d+\)/g,'')
+   .replace(/\s*Sandbags come in 10, 20 and 30 kg, so progress with reps or tempo between loads\./g,' Progress with reps or tempo.')
+   .replace(/with a 10 or 20 kg bag/g,'with a sandbag').replace(/with the 30 kg bag/g,'with a heavy bag').replace(/(sandbag[^.()]*)\s*\((?:\d+|[\d, ]+ or \d+) kg\)/gi,'$1')
+   .replace(/Sandbag: 10 kg to start\./,'Start with a light sandbag.').replace(/Start at 40 kg total on the sled \(kg incl\. the sled itself\), raise by 10 kg only/,'The kg include the sled itself. Raise by 10 kg only')
+   .replace(/Your kettlebells go 24 kg then 32 kg:[^.]*\./,'Add reps first, then take the next kettlebell.').replace(/The bar gets heavier with each round:[^.]*\./,'The bar gets heavier with each round.')
+   .replace(/30 kg is the bar with plates, total\./,'The kg are the bar with plates, total.').replace(/ 20 kg bar\./,' Light bar.').replace(/ — 20 kg$/,'').replace(/\b11 kg ball/,'ball');
+  if(light)return s.replace(/\b(?:about )?\d+(?:\.\d+)? kg\b/g,'a light weight').replace(/(^|\. )a light/g,'$1A light');
+  return s.replace(/(\+\s*)?(?<![\d.])(\d+(?:\.\d+)?)(?:(\s*[-–]\s*)(\d+(?:\.\d+)?))?\s*kg\b(\s*\((\d[^()]*%[^()]*)\))?(\s*steps?)?/g,(m,plus,a,dash,b,par,pct,st,i,all)=>{
+   const pre=all.slice(Math.max(0,i-70),i);if(st||(!plus&&/\b(in|by|drop|about|every|up)\s*$/i.test(pre))||(plus&&/about\s*$/.test(pre)))return m;
+   if(!F)return pct?pct:(plus?'+ ':/[x×]\s*$/i.test(pre)?' ':'')+'(own weight)';
+   const f=fac(pre.replace(/^.*Load:/,'')),bar=!/\b(DB|KB|dumbbell|kettlebell|ball|plate)\b[^|]*$/i.test(pre.slice(-26)),q=bar?2.5:/ball|plate/i.test(pre.slice(-14))?1:2,r=v=>Math.max(q===2.5?5:2,Math.round(v*f/q)*q);
+   if(plus&&f<.95)return 'bodyweight';const x=r(+a),y=b?r(+b):0;return (plus||'')+x+(b&&y>x?dash+y:'')+' kg'+(par||'')})};
+ const seen=new WeakSet();Object.keys(PROGS).forEach(p=>{const light=/^(rh|mobility)/.test(p);(PROGS[p].sessions||[]).forEach(s=>[s._all,s.items].forEach(L=>(L||[]).forEach(x=>{if(!x||seen.has(x))return;seen.add(x);if(x.note)x.note=adj(x.note,light);if(x.unit)x.unit=adj(x.unit,light);if(x.t==='sec'&&x.text)x.text=adj(x.text,light)})))});
+ const _e=exCard;exCard=function(ex,wi){let h=_e.apply(this,arguments);try{h=h.replace(/(<div class="nm"[^>]*>[^<]*?) — 20 kg(?=\s*<)/,'$1');h=h.replace(/>([^<>]*\d\s*kg[^<>]*)</g,(m,s)=>/Load:|\blb\b|\(max \d+\)|Sandbags come/.test(s)&&!(ex&&ex.note&&ex.note.indexOf(s.slice(0,40).replace(/&amp;/g,'&'))>=0)?'>'+adj(s,/^RH/.test(ex&&ex.id||''))+'<':m)}catch(e){console.error('v159 k',e)}return h};
+ window.__adj159=adj;
+}catch(e){console.error('v159',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
