@@ -1967,6 +1967,9 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ws171 .wf button{flex:1;min-height:48px;border-radius:14px;border:2px solid #2b8f91;background:#f8fbfa;color:var(--ink)!important;font:inherit;font-size:17px}
 html[data-theme="dark"]:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ws171 .wf button{background:#203638}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ws171 .wf button.ok{background:#2b8f91!important;color:#fff!important}
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main .vb127 u{position:relative}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #main .vb127 u s{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--ink);opacity:.75;text-decoration:none}
 </style></head><body>
 <div class="wrap">
   <div class="pin"><button class="iconbtn" id="btnHome" aria-label="Back to all programs" title="Back">‹</button><div class="brand"><h1 aria-label="Ski Training"><span class="ski" id="appTitle">Ski Training</span></h1><div class="bt2"><span class="sub" id="tg1">5 weeks</span></div></div>
@@ -3012,7 +3015,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 172</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 173</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -3407,7 +3410,7 @@ function ring(v,t,col,name){const r=26,c=2*Math.PI*r,p=Math.max(0,Math.min(1,t?v
 function chipCol(days){if(days==null)return['var(--sg-chip,#dcefef)','never'];if(days<=1)return['#ffb4a2',days===0?'today':'yesterday'];if(days===2)return['#ffd08a','2 days'];if(days<=4)return['#a9e3df',days+' days'];return['#d8f0ef',days+' days']}
 function recStore(){try{return JSON.parse(localStorage.getItem('trn.pr')||'{}')}catch(e){return{}}}
 function recSave(o){try{localStorage.setItem('trn.pr',JSON.stringify(o))}catch(e){}}
-const CT0={'Chest':10,'Shoulders':10,'Back':14,'Arms':10,'Core':10,'Quads':12,'Hams & glutes':14,'Calves':8};
+const CT0={'Chest':15,'Shoulders':15,'Back':15,'Arms':15,'Core':15,'Quads':15,'Hams & glutes':15,'Calves':15};
 /* v172: old targets were made for the old way of counting: start once from the new ones */
 try{if(G&&!G.v172){if(G.chipT)delete G.chipT;G.v172=1;saveG()}}catch(e){console.error('v172',e)}
 /* v172: warm-up and power sets are not hard sets */
@@ -7645,7 +7648,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v172</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v173</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -8768,12 +8771,12 @@ document.addEventListener('click',()=>{setTimeout(go,30);setTimeout(go,450)});go
   if(bm){const on=bm.querySelector('.seg button.on'),mode=on?on.dataset.bm:'week';bm.classList.toggle('rec127',mode==='rec');
    const ro=bm.querySelector('#bmro');if(ro){const x=ro.textContent.trim();
     if(/^Still recovering · /.test(x)&&!ro.querySelector('.rl127')){const L=x.replace('Still recovering · ','').split(' · ');ro.innerHTML='Still recovering<div class="rl127">'+L.map(s=>{const k=/^(.*?) ([\d.]+) days?$/.exec(s);return k?'<span>'+esc(k[1])+'<i>'+(k[2]==='1'?'1 day':k[2]+' days')+'</i></span>':'<span>'+esc(s)+'</span>'}).join('')+'</div>'}
-    else if(/^\d+ sets · (week|day)$/.test(x)&&mode==='week'&&/this week/i.test((bm.querySelector('.bmnav span')||{}).textContent||'')){const C=[...m.querySelectorAll('.wks90 .chp')].map(c=>[c.querySelector('b').textContent,parseFloat(c.querySelector('em').textContent),parseFloat((/\/(\d+)/.exec(c.textContent)||[])[1])]).filter(c=>c[1]<c[2]);
-     const s=C.length?'Below target: '+C.map(c=>c[0]+' '+c[1]+' of '+c[2]).join(' · '):'All muscle groups at target';if(ro.textContent!==s)ro.textContent=s}
+    else if(/^\d+ sets · (week|day)$/.test(x)&&mode==='week'&&/this week/i.test((bm.querySelector('.bmnav span')||{}).textContent||'')){const C=[...m.querySelectorAll('.wks90 .chp')].map(c=>[c.querySelector('b').textContent,parseFloat(c.querySelector('em').textContent),parseFloat((/\/(\d+)/.exec(c.textContent)||[])[1])]).filter(c=>c[1]<Math.min(10,c[2]));
+     const s=C.length?'Below the minimum: '+C.map(c=>c[0]+' '+c[1]+' of '+Math.min(10,c[2])).join(' · '):'All muscle groups above the minimum';if(ro.textContent!==s)ro.textContent=s}
     else if(!x&&mode==='day')ro.textContent='No sets logged on this day'}}
   const w=m.querySelector('.wks90');
   if(w){const ch=w.querySelector('.chips');if(ch&&!w.querySelector('.vb127')){const v=document.createElement('div');v.className='vb127';
-    v.innerHTML=[...ch.querySelectorAll('.chp')].map(c=>{const n=c.querySelector('b').textContent,d=parseFloat(c.querySelector('em').textContent)||0,g=parseFloat((/\/(\d+)/.exec(c.querySelector('em').textContent)||[])[1])||10;return '<div class="'+(d>=g?'ok':'')+'"><b>'+esc(n)+'</b><u><i style="width:'+Math.min(100,d/g*100)+'%"></i></u><em>'+d+'<small> / '+g+'</small></em></div>'}).join('');ch.after(v)}
+    v.innerHTML=[...ch.querySelectorAll('.chp')].map(c=>{const n=c.querySelector('b').textContent,d=parseFloat(c.querySelector('em').textContent)||0,g=parseFloat((/\/(\d+)/.exec(c.querySelector('em').textContent)||[])[1])||10;return '<div class="'+(d>=Math.min(10,g)?'ok':'')+'"><b>'+esc(n)+'</b><u><i style="width:'+Math.min(100,d/g*100)+'%"></i>'+(g>10?'<s style="left:'+(10/g*100)+'%"></s>':'')+'</u><em>'+d+'<small> / '+g+'</small></em></div>'}).join('');ch.after(v)}
    w.querySelectorAll('.rg').forEach(r=>{if(r.dataset.v127)return;const k=/(\d+)\s*\/\s*(\d+)\s*sets/.exec(r.textContent);if(!k)return;const all=[...r.querySelectorAll('*')].filter(e=>!e.children.length);const p=all.find(e=>/^\d+%$/.test(e.textContent.trim())),s=all.find(e=>/sets$/.test(e.textContent.trim()));if(p&&s){p.textContent=k[1];s.textContent='of '+k[2]+' sets';r.dataset.v127=1}});
    const sm=w.querySelector('h2 small');if(sm&&/\d+\/\d+/.test(sm.textContent))sm.textContent=[...w.querySelectorAll('.rg')].map(r=>{const k=/(Push|Pull|Legs|Core)/i.exec(r.textContent),n=/\d+/.exec(r.textContent);return k&&n?k[1][0].toUpperCase()+k[1].slice(1).toLowerCase()+' '+n[0]:''}).filter(Boolean).join(' · ')+' sets';
    const cl=[...w.querySelectorAll('.small.muted')].find(e=>/^\d+ of 150 min/.test(e.textContent.trim()));if(cl){const n=cl.firstChild;if(n&&n.nodeType===3)n.nodeValue='Cardio '+n.nodeValue.trim().replace(/ ·$/,'')+'  '}}
@@ -9850,7 +9853,7 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
   const old=document.querySelector('.ws171');if(old)old.remove();const cm0=numv(PROF.cardioMin)||150,had=PROF.cardioMin;
   const R=rows.map(r=>Object.assign({s:1,min:1,max:60,u:'sets'},r,{o:r.v}));R.push({n:'Cardio',d:cardioWeek(monOf(localToday())).t,v:cm0,o:cm0,s:10,min:10,max:900,u:'min',c:1});let reset=false;
   const w=document.createElement('div');w.className='ws171';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Weekly targets');
-  w.innerHTML='<div class="wsb"><h2>Weekly targets</h2><p>Hard sets per week, without warm-up and power</p>'+R.map((r,i)=>'<div class="wr'+(r.n===hit?' on':'')+'"><span>'+esc(r.n)+'<small>'+r.d+' '+r.u+' done</small></span><button type="button" data-i="'+i+'" data-k="-1" aria-label="'+esc(r.n)+' less">−</button><b>'+r.v+'</b><button type="button" data-i="'+i+'" data-k="1" aria-label="'+esc(r.n)+' more">+</button></div>').join('')+'<div class="wf"><button type="button" class="rs">Standard</button><button type="button" class="ok">Save</button></div></div>';
+  w.innerHTML='<div class="wsb"><h2>Weekly targets</h2><p>Hard sets per week · 10 minimum, 15–20 ideal</p>'+R.map((r,i)=>'<div class="wr'+(r.n===hit?' on':'')+'"><span>'+esc(r.n)+'<small>'+r.d+' '+r.u+' done</small></span><button type="button" data-i="'+i+'" data-k="-1" aria-label="'+esc(r.n)+' less">−</button><b>'+r.v+'</b><button type="button" data-i="'+i+'" data-k="1" aria-label="'+esc(r.n)+' more">+</button></div>').join('')+'<div class="wf"><button type="button" class="rs">Standard</button><button type="button" class="ok">Save</button></div></div>';
   document.body.appendChild(w);const B=w.querySelectorAll('.wr b');const lock=document.body.style.overflow;document.body.style.overflow='hidden';
   const shut=()=>{document.body.style.overflow=lock;document.removeEventListener('keydown',ek);w.remove()},ek=e=>{if(e.key==='Escape')shut()};document.addEventListener('keydown',ek);
   w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const r=R[+b.dataset.i];r.v=Math.max(r.min,Math.min(r.max,r.v+(+b.dataset.k)*r.s));r.t=1;B[+b.dataset.i].textContent=r.v});
