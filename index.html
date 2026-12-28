@@ -2935,7 +2935,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 164</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 165</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -9515,6 +9515,32 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  each('nogym',x=>{if(x.id==='N-C11'){x.name='EMOM 8 min — odd minute: 30 s mountain climbers, even minute: 30 s high knees';x.note='Work 30 s at the start of each minute, then rest until the next one. Stop early if the form breaks.'}});
  try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
 }catch(e){console.error('v164',e)}})();
+</script><script>
+/* v165: Power & Stability under 80 min (no band walk in B, C, F); notes and headings that did not match the plan */
+(function(){try{
+ const P=PROGS.athletic,seen=new Set(),miss=[];
+ const each=(p,f)=>{const Q=PROGS[p];if(Q)Q.sessions.forEach((s,i)=>[s.items,s._all,(Q.__o||[])[i]].forEach(L=>{if(Array.isArray(L))L.forEach(x=>{if(x&&!seen.has(x)){seen.add(x);f(x,s)}})}))};
+ const sw=(x,k,a,b)=>{const t=String(x[k]||'');if(t.indexOf(a)<0)miss.push((x.id||'sec')+' '+a.slice(0,30));x[k]=t.replace(a,b)};
+ each('athletic',x=>{switch(x.id){
+  case 'A-14':sw(x,'note','raise by 10 kg only when','raise by 5 kg only when');break;
+  case 'A-17':sw(x,'note',', 6 reps in every rotation (the load rises about 2.5% per rotation instead of dropping the reps)',': 6 to 8 reps, and the load rises a little each rotation');break;
+  case 'A-25':case 'D-94':sw(x,'note',' Starts from the load on Athletic Knee-Safe.','');break;
+  case 'A-28':sw(x,'note','do not let the band turn you','do not let the cable turn you');break;
+  case 'C-60':sw(x,'note',' Paired with the bench.','');break;
+  case 'C-hpc':sw(x,'note','In rounds 1 and 2','In rotations 1 and 2 (weeks 1-4)');sw(x,'note','Bumper plates, no collars needed if you drop it behind.','Bumper plates and collars. If you miss a rep, let the bar drop in front of you and step back.');break;
+  case 'F-139':sw(x,'note','20 cm box, side-on','20 to 30 cm box, side-on');break;
+  case 'D-fin1':x.name='Sandbag Shouldering';break}});
+ const B=P.sessions.find(s=>s.id==='B');sw(B,'heading','pull-up · arms, rear delts, calves','pull-up · back, rear delts, calves');
+ each('strength',x=>{if(x.t==='ex'&&x.rest==='180s')x.rest='120s'});
+ each('ski',x=>{if(x.t!=='sec')return;
+  if(/^TOTAL-BODY CIRCUIT/.test(x.text||''))sw(x,'text','5 rounds in W1-2, 4 in W3, 3 in W4, none in W5','5 rounds in W1-2, 4 in W3-4, none in W5');
+  if(/^HAMSTRING CIRCUIT/.test(x.text||''))sw(x,'text','Pigeon Stretch (W1-3) or Toe Touch Complex (W4+)','Pigeon Stretch (W1-2) or Toe Touch Complex (W3+)')});
+ // a band walk already ticked stays in that week
+ const _v=visibleEx;visibleEx=function(sess,wi){const r=_v.apply(this,arguments);
+  try{if(PLAN!==P)return r;return r.filter(x=>!(/^(B-34|C-57|F-126)$/.test(x.id||'')&&!(S.done[wi+'|'+x.id]||[]).some(Boolean)&&!(S.swap&&S.swap[wi+'|'+x.id])))}catch(e){return r}};
+ if(miss.length)console.error('v165 text',miss.join(' ; '));
+ try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
+}catch(e){console.error('v165',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
