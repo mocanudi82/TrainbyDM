@@ -3012,7 +3012,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 171</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 172</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -3332,8 +3332,11 @@ const SKIP=/stretch|mobility|cars\b|foam|rock\b|cat.cow|windmill|dislocate|wall 
 // [regex, not-regex, group, {muscle:weight}]
 const KW=[
  [/squat|leg blaster|wall sit|step-up|step-over|lunge|thruster|sled|pistol/,null,'legs',{quads:1,glutes:.6,adductors:.3,hams:.2}],
- [/deadlift|rdl|good[- ]morning|hip thrust|glute bridge|hip hinge|swing|clean|snatch|nordic|leg curl|hamstring|founder|man maker/,null,'legs',{hams:1,glutes:.8,lback:.4,traps:.2}],
- [/calf|pogo|jump|hop|bound|skater|skip|burpee|sprint|run\b|bike|tall jump/,null,'legs',{calves:.6,quads:.5,glutes:.3}],
+ [/deadlift|rdl|good[- ]morning|hip hinge|swing|clean|snatch|founder|man maker/,null,'legs',{hams:1,glutes:.8,lback:.4,traps:.2}],
+ [/leg curl|hamstring|nordic/,/deadlift/,'legs',{hams:1}],
+ [/hip thrust|glute bridge/,null,'legs',{glutes:1,hams:.5}],
+ [/calf raise|calf \+ tib/,null,'legs',{calves:1}],
+ [/calf|pogo|jump|hop|bound|skater|skip|burpee|sprint|run\b|bike|tall jump/,/calf raise|calf \+ tib/,'legs',{calves:.6,quads:.5,glutes:.3}],
  [/copenhagen|adduct|lateral lunge|cossack/,null,'legs',{adductors:1,quads:.2}],
  [/tibialis|shin/,null,'legs',{shin:1}],
  [/bench|push-up|push up|dip\b|floor press|fly\b|chest pass|pec\b|devils press/,null,'push',{chest:1,delt_f:.5,triceps:.6}],
@@ -3357,7 +3360,7 @@ function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'
 function parseD(s){return new Date(s+'T12:00:00')}
 function mondayOf(d){const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x}
 // gather: [{date,muscles:{},groups:{}}]
-function gather(){const out=[];MPROGS.forEach(id=>{let st;try{st=getState(id)}catch(e){return}Object.values(st.hist||{}).forEach(h=>{if(!h||!h.date||!h.items)return;h.items.forEach(i=>{if(!(i.done>0))return;const k=contrib(String(i.n||'').replace(/ \(added\)$/,''));if(!k)return;const e={date:h.date,m:{},g:{}};const f=i.done/k.length;k.forEach(x=>{e.g[x[2]]=(e.g[x[2]]||0)+f;for(const m in x[3])e.m[m]=(e.m[m]||0)+f*x[3][m]});out.push(e)})})});return out}
+function gather(){const out=[];MPROGS.forEach(id=>{let st;try{st=getState(id)}catch(e){return}Object.values(st.hist||{}).forEach(h=>{if(!h||!h.date||!h.items)return;h.items.forEach(i=>{if(!(i.done>0))return;const k=contrib(String(i.n||'').replace(/ \(added\)$/,''));if(!k)return;const e={date:h.date,m:{},g:{},hd:hard172(id,i.n)};const f=i.done/k.length;k.forEach(x=>{e.g[x[2]]=(e.g[x[2]]||0)+f;for(const m in x[3])e.m[m]=(e.m[m]||0)+f*x[3][m]});out.push(e)})})});return out}
 function agg(from,to){const m={},g={};gather().forEach(e=>{if(e.date<from||e.date>to)return;for(const k in e.m)m[k]=(m[k]||0)+e.m[k];for(const k in e.g)g[k]=(g[k]||0)+e.g[k]});return{m,g}}
 const RBASE={chest:2.5,delt_f:2,delt_r:2,biceps:2,triceps:2,forearm:1.5,abs:1.5,obliques:1.5,quads:3,adductors:2.5,calves:1.5,shin:1.5,traps:2,lats:2.5,uback:2.5,lback:3,hams:3,glutes:3};
 const RDK={chest:'chest',deltoids:'delt_f','front-deltoids':'delt_f','back-deltoids':'delt_r',biceps:'biceps',triceps:'triceps',forearm:'forearm',abs:'abs',obliques:'obliques',quadriceps:'quads',adductors:'adductors',adductor:'adductors',abductors:'adductors',calves:'calves','left-soleus':'calves','right-soleus':'calves',tibialis:'shin',trapezius:'traps',neck:'traps','upper-back':'lats','lower-back':'lback',gluteal:'glutes',hamstring:'hams'};
@@ -3404,13 +3407,22 @@ function ring(v,t,col,name){const r=26,c=2*Math.PI*r,p=Math.max(0,Math.min(1,t?v
 function chipCol(days){if(days==null)return['var(--sg-chip,#dcefef)','never'];if(days<=1)return['#ffb4a2',days===0?'today':'yesterday'];if(days===2)return['#ffd08a','2 days'];if(days<=4)return['#a9e3df',days+' days'];return['#d8f0ef',days+' days']}
 function recStore(){try{return JSON.parse(localStorage.getItem('trn.pr')||'{}')}catch(e){return{}}}
 function recSave(o){try{localStorage.setItem('trn.pr',JSON.stringify(o))}catch(e){}}
-const CT0={'Chest':10,'Shoulders':10,'Back':14,'Arms':10,'Core':10,'Quads':10,'Hams & glutes':10,'Calves':6};
+const CT0={'Chest':10,'Shoulders':10,'Back':14,'Arms':10,'Core':10,'Quads':12,'Hams & glutes':14,'Calves':8};
+/* v172: old targets were made for the old way of counting: start once from the new ones */
+try{if(G&&!G.v172){if(G.chipT)delete G.chipT;G.v172=1;saveG()}}catch(e){console.error('v172',e)}
+/* v172: warm-up and power sets are not hard sets */
+const POW172=/jump|\bhops?\b|pogo|\bbound|skater|throw|chest pass|scoop|shot-put|\bswing|snatch|power clean|\bsled|\bslam|tjt|drop landing|overcoming isometric/i,MIX172=/amrap|emom|omem|\d ?min|rounds|superset|contrast|\d-\d+-\d/i;
+const nm172=s=>String(s||'').replace(/ \(added\)$/,'').split(/ — | \(/)[0].trim().toLowerCase();let WU172=null;
+const hard172=(id,n)=>{if(!WU172){WU172={};MPROGS.forEach(p=>{const w=new Set(),o=new Set(),P=PROGS[p];if(!P)return;P.sessions.forEach((s,i)=>{let wu=true;(s._all||s.items).forEach(x=>{if(x.t==='sec')wu=/warm-?up/i.test(x.text||'');else if(x.t==='ex')(wu?w:o).add(nm172(x.name))})});o.forEach(k=>w.delete(k));WU172[p]=w})}
+ const k=nm172(n);if(WU172[id]&&WU172[id].has(k))return false;return !(POW172.test(k)&&!MIX172.test(String(n)))};
 const chipT=n=>{const v=G&&G.chipT&&G.chipT[n];return v>0?v:(isSkiWk()?Math.max(4,Math.round(CT0[n]*.8)):CT0[n])};
 window.__ct171=chipT;
-function chipSets(ms){const mon=ymd(mondayOf(new Date())),sun=ymd(new Date(mondayOf(new Date()).getTime()+6*864e5));let wk=0;const byD={};gather().forEach(e=>{let v=0;ms.forEach(m=>{v+=e.m[m]||0});if(v<=0)return;byD[e.date]=(byD[e.date]||0)+v;if(e.date>=mon&&e.date<=sun)wk+=v});const ds=Object.keys(byD).sort();const last=ds.length?Math.round(byD[ds[ds.length-1]]):0;return{wk:Math.round(wk),last}}
+let GC172=null;
+function chipSets(ms){const mon=ymd(mondayOf(new Date())),sun=ymd(new Date(mondayOf(new Date()).getTime()+6*864e5));const W={},D={};if(!GC172){GC172=gather().filter(e=>e.hd);queueMicrotask(()=>{GC172=null})}GC172.forEach(e=>{ms.forEach(m=>{const v=e.m[m]||0;if(!(v>0))return;const d=D[e.date]=D[e.date]||{};d[m]=(d[m]||0)+v;if(e.date>=mon&&e.date<=sun)W[m]=(W[m]||0)+v})});const top=o=>Math.round(Math.max(0,...Object.values(o||{})));const ds=Object.keys(D).sort();return{wk:top(W),last:ds.length?top(D[ds[ds.length-1]]):0}}
 /* v89: ring targets and counts come from the muscle tiles, so both always agree (Arms split half Push / half Pull) */
 const RGM={push:[['chest','delt_f','delt_r','triceps'],c=>chipT('Chest')+chipT('Shoulders')+chipT('Arms')/2],pull:[['lats','uback','traps','lback','biceps','forearm'],c=>chipT('Back')+chipT('Arms')/2],legs:[['quads','adductors','hams','glutes','calves','shin'],c=>chipT('Quads')+chipT('Hams & glutes')+chipT('Calves')],core:[['abs','obliques'],c=>chipT('Core')]};
-function RG(k){const r=RGM[k];return{done:chipSets(r[0]).wk,tg:Math.max(1,Math.round(r[1]()))}}
+const RD172={push:[['Chest',1],['Shoulders',1],['Arms',.5]],pull:[['Back',1],['Arms',.5]],legs:[['Quads',1],['Hams & glutes',1],['Calves',1]],core:[['Core',1]]};
+function RG(k){const r=RGM[k];return{done:Math.round(RD172[k].reduce((q,z)=>q+z[1]*chipSets(CHIPS.find(c=>c[0]===z[0])[1]).wk,0)),tg:Math.max(1,Math.round(r[1]()))}}
 function html(){const R=range(),A=agg(R.from,R.to),W=agg(ymd(mondayOf(new Date())),ymd(new Date(mondayOf(new Date()).getTime()+6*864e5)));
  const tg=TG(),cols={push:'#f39120',pull:'#2b8f91',legs:'#ec4624',core:'#8a6fb3'};
  const LD=lastDates(),today=ymd(new Date());const since=LD.any?Math.round((parseD(today)-parseD(LD.any))/864e5):null;
@@ -7633,7 +7645,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v171</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v172</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -9838,7 +9850,7 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
   const old=document.querySelector('.ws171');if(old)old.remove();const cm0=numv(PROF.cardioMin)||150,had=PROF.cardioMin;
   const R=rows.map(r=>Object.assign({s:1,min:1,max:60,u:'sets'},r,{o:r.v}));R.push({n:'Cardio',d:cardioWeek(monOf(localToday())).t,v:cm0,o:cm0,s:10,min:10,max:900,u:'min',c:1});let reset=false;
   const w=document.createElement('div');w.className='ws171';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Weekly targets');
-  w.innerHTML='<div class="wsb"><h2>Weekly targets</h2><p>Sets per week for each muscle</p>'+R.map((r,i)=>'<div class="wr'+(r.n===hit?' on':'')+'"><span>'+esc(r.n)+'<small>'+r.d+' '+r.u+' done</small></span><button type="button" data-i="'+i+'" data-k="-1" aria-label="'+esc(r.n)+' less">−</button><b>'+r.v+'</b><button type="button" data-i="'+i+'" data-k="1" aria-label="'+esc(r.n)+' more">+</button></div>').join('')+'<div class="wf"><button type="button" class="rs">Standard</button><button type="button" class="ok">Save</button></div></div>';
+  w.innerHTML='<div class="wsb"><h2>Weekly targets</h2><p>Hard sets per week, without warm-up and power</p>'+R.map((r,i)=>'<div class="wr'+(r.n===hit?' on':'')+'"><span>'+esc(r.n)+'<small>'+r.d+' '+r.u+' done</small></span><button type="button" data-i="'+i+'" data-k="-1" aria-label="'+esc(r.n)+' less">−</button><b>'+r.v+'</b><button type="button" data-i="'+i+'" data-k="1" aria-label="'+esc(r.n)+' more">+</button></div>').join('')+'<div class="wf"><button type="button" class="rs">Standard</button><button type="button" class="ok">Save</button></div></div>';
   document.body.appendChild(w);const B=w.querySelectorAll('.wr b');const lock=document.body.style.overflow;document.body.style.overflow='hidden';
   const shut=()=>{document.body.style.overflow=lock;document.removeEventListener('keydown',ek);w.remove()},ek=e=>{if(e.key==='Escape')shut()};document.addEventListener('keydown',ek);
   w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const r=R[+b.dataset.i];r.v=Math.max(r.min,Math.min(r.max,r.v+(+b.dataset.k)*r.s));r.t=1;B[+b.dataset.i].textContent=r.v});
