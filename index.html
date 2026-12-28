@@ -2935,7 +2935,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 162</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 163</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -8943,7 +8943,7 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
 </script><script>
 /* v136: readable exercise cards, kg next to the box, one button style, next session from the calendar */
 (function(){try{
- const lab=u=>{u=u.trim();let m;if(!u)return 'kg';if(m=/both (?:dumbbells|kettlebells) together \(([\d.,]+) each\)/i.exec(u))return 'kg · '+m[1]+' each hand';if(/both (?:dumbbells|kettlebells) together/i.test(u))return 'kg · both together';if(/one (?:dumbbell|kettlebell).*both hands|held in both/i.test(u))return 'kg · both hands';if(/one hand/i.test(u))return 'kg · one hand';if(/each hand/i.test(u))return 'kg · each hand';return null};
+ const lab=u=>{u=u.trim();let m;if(!u)return 'kg';if(/plates only|\(plates\)|plates on the bar/i.test(u))return 'kg · plates only';if(m=/both (?:dumbbells|kettlebells) together \(([\d.,]+) each\)/i.exec(u))return 'kg · '+m[1]+' each hand';if(/both (?:dumbbells|kettlebells) together/i.test(u))return 'kg · both together';if(/one (?:dumbbell|kettlebell).*both hands|held in both/i.test(u))return 'kg · both hands';if(/one hand/i.test(u))return 'kg · one hand';if(/each hand/i.test(u))return 'kg · each hand';return null};
  const _ec=exCard;exCard=function(ex,wi){let h=_ec.apply(this,arguments);try{
    h=h.replace(/(<span class="muted">)\s*·\s*/,'$1');
    const i=h.indexOf('<div class="kgr">');if(i<0)return h;const ph=(/placeholder="([^"]*)"/.exec(h.slice(i))||[])[1]||'',va=(/ value="([^"]*)"/.exec(h.slice(i))||[])[1]||'';if(!/^[\d.,\s–-]*$/.test(ph)||(!ph&&!va&&!/\bkg\b/.test(h.slice(0,i))))return h;
@@ -9484,6 +9484,26 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
    let s=r.querySelector('.st151');if(!s){s=document.createElement('div');s.className='st151 only162';r.style.position='relative';row.classList.add('o162');r.appendChild(s)}else row.classList.add('w162');s.appendChild(b)})};
  const c=window.renderCal;window.renderCal=function(){const r=c.apply(this,arguments);try{go()}catch(e){console.error('v162',e)}return r};
 }catch(e){console.error('v162',e)}})();
+</script><script>
+/* v163: landmine kg = plates only; Session A without the landmine press; no second dumbbell row on a gym without a landmine */
+(function(){try{
+ const P=PROGS.athletic,seen=new WeakSet();if(!P)return;
+ const T='Kg is the plates on the bar end only, the bar is not counted.';
+ const lists=p=>p.sessions.reduce((a,s,i)=>a.concat([s.items,s._all,(p.__o||[])[i]].filter(Array.isArray)),[]);
+ lists(P).forEach(L=>L.forEach(x=>{if(!x||x.t!=='ex'||seen.has(x)||!/landmine/i.test(x.name||''))return;seen.add(x);
+  if(!/plates only/.test(x.unit||''))x.unit=(x.unit?x.unit+' · ':'')+(x.id==='E-112'?'one hand at a time · ':'')+'kg plates only';
+  let n=String(x.note||'').replace('Load is the plates on the bar end, in kg. ','').replace('Load is the bar end with plates (kg on the plate side). ','').replace(' About 10% lighter than the standing press.','').replace('Barbell in the landmine corner, plate on the bar.','Barbell in the landmine corner.');
+  x.note=T+' '+n}));
+ lists(P).forEach(L=>{if(L.some(x=>x.id==='A-21'))L.forEach(x=>{if(x.t==='sec'&&/^BLOCK 3/.test(x.text||''))x.text=x.text.replace('(10 min)','(7 min)')})});
+ // a set already ticked, or an exercise he swapped in himself, stays where it is
+ const kept=k=>(S.done[k]||[]).some(Boolean)||!!(S.swap&&S.swap[k]);
+ const row=x=>!!x&&/^Single Arm DB Row/.test(x.name||'');
+ const _v=visibleEx;visibleEx=function(sess,wi){const r=_v.apply(this,arguments);
+  try{if(PLAN!==P||!sess||sess.id!=='A')return r;
+   const lr=r.find(x=>x.id==='A-22'),twice=!!lr&&!(S.swap&&S.swap[wi+'|A-22'])&&row(window.__gymSub(lr,wi));
+   return r.filter(x=>!(x.id==='A-21'&&!kept(wi+'|A-21'))&&!(x.id==='A-fin1'&&twice&&!kept(wi+'|A-fin1')))}catch(e){console.error('v163 vis',e);return r}};
+ try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
+}catch(e){console.error('v163',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
