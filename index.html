@@ -2935,7 +2935,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 165</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 166</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7555,7 +7555,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v162</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v166</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -9541,6 +9541,37 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  if(miss.length)console.error('v165 text',miss.join(' ; '));
  try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
 }catch(e){console.error('v165',e)}})();
+</script><script>
+/* v166: circuits by equipment: same exercises, sets, rest and kg, only grouped so that one station is used at a time */
+(function(){try{const P=PROGS.athletic;if(!P)return;
+ // never more than one fixed station (machine, bench, bar, cable, landmine) in a circuit; what you can carry goes next to it
+ const PLAN166={
+  A:[['LANDMINE CIRCUIT',['A-21','A-22','A-fin2']],['BENCH + AB WHEEL CIRCUIT',['A-20','A-27','A-fin1']],['LEG CURL + BALANCE CIRCUIT',['A-24','A-25']],['CABLE',['A-28']]],
+  B:[['CABLE CIRCUIT',['B-43','B-44']],['BALANCE + KETTLEBELL CIRCUIT',['B-47','B-tgu']],['BAR + MED BALL CIRCUIT',['B-core1','B-core2']],['LANDMINE + CALF CIRCUIT',['B-core4','B-45']]],
+  C:[['CABLE CIRCUIT',['C-67','C-74']],['CHIN-UP + DUMBBELL CIRCUIT',['C-68','C-70']],['LEG CURL + CARRY CIRCUIT',['C-71','C-73']]],
+  D:[['DUMBBELL CIRCUIT',['D-89','D-90','D-93']],['LEG CURL + FLOOR CIRCUIT',['D-94','D-96']],['CABLE + CARRY CIRCUIT',['D-91','D-97','D-fin1']]],
+  E:[['LANDMINE + DUMBBELL CIRCUIT',['E-112','E-113']],['BALANCE + KETTLEBELL CIRCUIT',['E-116','E-tgu']],['BENCH + FLOOR CIRCUIT',['E-114','E-119']],['BAR + CARRY CIRCUIT',['E-120','E-fin1']]],
+  F:[['LANDMINE + FLOOR CIRCUIT',['F-135','F-136','F-137']],['BOX + DUMBBELL CIRCUIT',['F-139','F-140']],['CABLE + FLOOR CIRCUIT',['F-143','F-142','F-fin1']]]};
+ const num=s=>parseFloat(s)||0,HID=/^A-(21|fin1)$/;
+ const cost=x=>{const s=String((x.w&&x.w[0]&&x.w[0].s)||''),m=/^(\d+)\s*×\s*(\d+)/.exec(s);if(!m)return 1;const sets=+m[1],q=+m[2],side=/side|dir/.test(s)||/per side/.test(x.unit||'')?2:1,work=/^\d+\s*×\s*\d+\s*s/.test(s)&&!/^\d+\s*×\s*\d+\s*si/.test(s)?q*side:/\d+\s*m\b/.test(s)?q*side*1.1:q*side*3.5;return sets*(work+num(x.rest)+10)};
+ P.sessions.forEach((s,i)=>{const G=PLAN166[s.id];if(!G)return;const lists=[s.items,s._all,(P.__o||[])[i]].filter((L,j,a)=>Array.isArray(L)&&a.indexOf(L)===j);let secs=null;
+  lists.forEach(L=>{const a=L.findIndex(x=>x.t==='sec'&&/^BLOCK 3/.test(x.text||''));if(a<0)return;const tail=L.slice(a),ex=new Map(tail.filter(x=>x.t==='ex').map(x=>[x.id,x])),want=G.flatMap(g=>g[1]);
+   if([...ex.keys()].some(k=>!want.includes(k))){console.error('v166 not grouped',s.id,[...ex.keys()].filter(k=>!want.includes(k)).join());return}
+   if(!secs){const mins={};let cur=null,m=0;const bl=[];tail.forEach(x=>{if(x.t==='sec'){m=+((/\((\d+) min\)/.exec(x.text)||[])[1]||0);cur={m,x:[]};bl.push(cur)}else if(x.t==='ex'&&!HID.test(x.id))cur.x.push(x)});bl.forEach(b=>{const T=b.x.reduce((q,x)=>q+cost(x),0)||1;b.x.forEach(x=>mins[x.id]=b.m*cost(x)/T)});
+    let run=0,done=0;secs=G.map((g,j)=>{const xs=g[1].map(k=>ex.get(k)).filter(x=>x&&!HID.test(x.id)),n=Math.max(...xs.map(x=>+String(x.w[0].s).split('×')[0]||1)),r=[...new Set(xs.map(x=>num(x.rest)))].sort((p,q)=>p-q);run+=xs.reduce((q,x)=>q+mins[x.id],0);const mm=Math.round(run)-done;done=Math.round(run);
+     if(g[1].length<2)return {t:'sec',n166:g[0],text:'BLOCK '+(j+3)+' — '+g[0]+' ('+mm+' min) — '+n+' sets, '+r[0]+' s rest'};return {t:'sec',circ:1,n166:g[0],text:'BLOCK '+(j+3)+' — '+g[0]+' ('+mm+' min) — one set of each exercise in turn, '+(r.length>1?r[0]+'-'+r[r.length-1]:r[0])+' s rest between exercises, '+n+' rounds'}})}
+   const out=[];G.forEach((g,j)=>{const xs=g[1].map(k=>ex.get(k)).filter(Boolean);if(xs.length)out.push(secs[j],...xs)});L.splice(a,L.length-a,...out)})});
+ // heavier: trap bar deadlift 120 to 140, farmer carry 32 to 38 in each hand (kg = both together)
+ const KG={'B-40':[120,122.5,125,130,132.5,135,137.5,140],'D-97':[64,64,68,68,72,72,76,76]};
+ P.sessions.forEach((s,i)=>new Set([s.items,s._all,(P.__o||[])[i]].filter(Array.isArray).flat()).forEach(x=>{const k=x&&KG[x.id];if(k)k.forEach((v,w)=>{if(x.w[w])x.w[w].kg=v})}));
+ // where the gym switch replaces the equipment, the block name follows
+ const WK={A3:'DUMBBELL CIRCUIT',A5:'BENCH + BALANCE CIRCUIT',A6:'BAND',B3:'BAND CIRCUIT',B5:'BENCH + DUMBBELL CIRCUIT',B6:'KETTLEBELL + CALF CIRCUIT',C3:'DUMBBELL + KETTLEBELL CIRCUIT',C4:'SMITH MACHINE + DUMBBELL CIRCUIT',C5:'BAND + CARRY CIRCUIT',D4:'BENCH + FLOOR CIRCUIT',D5:'BAND + CARRY CIRCUIT',E3:'DUMBBELL CIRCUIT',E6:'BENCH + CARRY CIRCUIT',F3:'DUMBBELL + FLOOR CIRCUIT',F5:'KETTLEBELL + BAND CIRCUIT'};
+ const names=()=>P.sessions.forEach(s=>{let sec=null,sub=false;const end=()=>{if(sec&&sec.n166){const j=+sec.text.match(/^BLOCK (\d)/)[1];sec.text=sec.text.replace(/ — .*? \(/,' — '+(sub&&WK[s.id+j]||sec.n166)+' (')}};
+  s.items.forEach(x=>{if(x.t==='sec'){end();sec=x;sub=false}else if(sec&&sec.n166&&!HID.test(x.id)&&window.__gymSub){const q=window.__gymSub(x,S.week);if(q&&!q._noteOnly)sub=true}});end()});
+ // an exercise order he dragged in the old blocks does not fit the new ones: start again from the plan order, once
+ const _rm=renderMain;renderMain=function(){try{if(PLAN===P&&!S.o166){Object.keys(S.ord||{}).forEach(k=>{if(/^\d+\|[A-F]$/.test(k))delete S.ord[k]});S.o166=1}if(PLAN===P)names()}catch(e){console.error('v166 ord',e)}return _rm.apply(this,arguments)};
+ try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
+}catch(e){console.error('v166',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
