@@ -3026,7 +3026,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 178</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 179</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -3377,19 +3377,23 @@ function mondayOf(d){const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.ge
 // gather: [{date,muscles:{},groups:{}}]
 function gather(){const out=[];MPROGS.forEach(id=>{let st;try{st=getState(id)}catch(e){return}Object.values(st.hist||{}).forEach(h=>{if(!h||!h.date||!h.items)return;h.items.forEach(i=>{if(!(i.done>0))return;const k=contrib(String(i.n||'').replace(/ \(added\)$/,''));if(!k)return;const e={date:h.date,m:{},g:{},hd:hard172(id,i.n)};const f=i.done/k.length;k.forEach(x=>{e.g[x[2]]=(e.g[x[2]]||0)+f;for(const m in x[3])e.m[m]=(e.m[m]||0)+f*x[3][m]});out.push(e)})})});return out}
 function agg(from,to){const m={},g={};gather().forEach(e=>{if(e.date<from||e.date>to)return;for(const k in e.m)m[k]=(m[k]||0)+e.m[k];for(const k in e.g)g[k]=(g[k]||0)+e.g[k]});return{m,g}}
-const RBASE={chest:2.5,delt_f:2,delt_r:2,biceps:2,triceps:2,forearm:1.5,abs:1.5,obliques:1.5,quads:3,adductors:2.5,calves:1.5,shin:1.5,traps:2,lats:2.5,uback:2.5,lback:3,hams:3,glutes:3};
+// v179: recovery from hard sets (legs 3 days at most, upper body 2.5) and from hard cardio; an estimate, days
+const RBASE={chest:2,delt_f:1.5,delt_r:1.5,biceps:1.5,triceps:1.5,forearm:1,abs:1,obliques:1,quads:2,adductors:2,calves:1,shin:1,traps:1.5,lats:2,uback:2,lback:2,hams:2,glutes:2},LEG179=/^(quads|adductors|lback|hams|glutes)$/;
+const CAR179={run:{TH:{quads:1,hams:1,glutes:1,calves:1},VO2:{quads:1.5,hams:2,glutes:1.5,calves:2},LG:{quads:2,hams:1.5,glutes:1.5,calves:2}},cyc:{TH:{quads:1},VO2:{quads:1.5,glutes:1}},walk:{TH:{glutes:1,calves:1},VO2:{quads:1,glutes:1.5,calves:1.5}},row:{TH:{quads:.5,lats:.5},VO2:{quads:1,hams:1,lats:1,uback:1}},swim:{TH:{lats:.5,delt_f:.5},VO2:{lats:1,delt_f:1}}};
+function car179(){const out=[],add=(d,k,x,sm)=>{if(!d||!x||!(x.done>0))return;const s=String(k).split('|')[1],K={TH:'TH',VO2:'VO2',I:'VO2',T:'TH',L:'LG'}[s];if(!K)return;const m=String(x.mode||sm||'Run'),f=/bike|ellip/i.test(m)?'cyc':/row/i.test(m)?'row':/swim/i.test(m)?'swim':/walk/i.test(m)?'walk':'run',L=(CAR179[f]||{})[K];if(L)out.push({date:d,L,n:{TH:'Threshold',VO2:'VO₂',LG:'a long run'}[K]})};
+ ['cardio','semi'].forEach(id=>{let st;try{st=getState(id)}catch(e){return}if(!st)return;const sm=st.mode||{},seen={};Object.keys(st.days||{}).forEach(d=>Object.keys(st.days[d]||{}).forEach(k=>{seen[d+k]=1;add(d,k,st.days[d][k],'')}));Object.keys(st.hist||{}).forEach(k=>{const h=st.hist[k];if(h&&!seen[h.date+k])add(h.date,k,h,sm[k])})});return out}
 const RDK={chest:'chest',deltoids:'delt_f','front-deltoids':'delt_f','back-deltoids':'delt_r',biceps:'biceps',triceps:'triceps',forearm:'forearm',abs:'abs',obliques:'obliques',quadriceps:'quads',adductors:'adductors',adductor:'adductors',abductors:'adductors',calves:'calves','left-soleus':'calves','right-soleus':'calves',tibialis:'shin',trapezius:'traps',neck:'traps','upper-back':'lats','lower-back':'lback',gluteal:'glutes',hamstring:'hams'};
-function recCalc(){const ev=gather(),today=ymd(new Date()),by={};
- ev.forEach(e=>{for(const k in e.m){if(!(e.m[k]>0))continue;const o=by[k]=by[k]||{};o[e.date]=(o[e.date]||0)+e.m[k]}});
- const out={};for(const k in RBASE){const o=by[k];if(!o)continue;const ds=Object.keys(o).filter(d=>o[d]>=.4).sort();if(!ds.length)continue;const last=ds[ds.length-1],v=o[last];
-  const need=Math.round(RBASE[k]*Math.min(1.5,Math.max(.7,.6+.1*v))*2)/2;const el=Math.max(0,(parseD(today)-parseD(last))/864e5);
-  out[k]={last,v:Math.round(v*10)/10,need,left:Math.max(0,Math.ceil((need-el)*2)/2),frac:Math.min(1,el/need)}}
+function recCalc(){const today=ymd(new Date()),by={},out={};
+ gather().forEach(e=>{if(!e.hd)return;for(const k in e.m){if(!(e.m[k]>0))continue;const o=by[k]=by[k]||{};o[e.date]=(o[e.date]||0)+e.m[k]}});
+ const put=(k,d,need,v,why)=>{const el=Math.max(0,Math.round((parseD(today)-parseD(d))/864e5)),left=Math.max(0,need-el),o=out[k];if(!o||left>o.left||(left===o.left&&d>o.last))out[k]={last:d,v,need,left,frac:Math.min(1,el/need),why}};
+ for(const k in RBASE)for(const d in by[k]||{}){const v=by[k][d];if(v<.4)continue;const need=Math.min(LEG179.test(k)?3:2.5,Math.round(RBASE[k]*Math.min(1.5,Math.max(.7,.6+.1*v))*2)/2);put(k,d,need,Math.round(v*10)/10,'')}
+ car179().forEach(c=>{for(const k in c.L)put(k,c.date,c.L[k],0,c.n)});
  return out}
 function recMap(){const c=recCalc(),m={};for(const k in c)m[k]=c[k].frac>=1?0:Math.max(1.2,8*(1-c[k].frac));return m}
 const fmtRD=d=>(d%1?d.toFixed(1):String(d))+(d===1?' day':' days');
 function recSummary(){const c=recCalc();const rows=CHIPS.map(g=>{let l=0;g[1].forEach(k=>{if(c[k]&&c[k].left>l)l=c[k].left});return[g[0],l]}).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
  return rows.length?'Still recovering · '+rows.map(r=>r[0]+' '+fmtRD(r[1])).join(' · '):'All muscle groups are recovered'}
-function recTip(dk,n){const r=recCalc()[RDK[dk]];return '<b>'+n+'</b> · '+(!r?'no sets logged':r.left>0?'ready in '+fmtRD(r.left)+' · needs about '+fmtRD(r.need)+' after '+r.v+' sets':'recovered · needs about '+fmtRD(r.need)+' after '+r.v+' sets')}
+function recTip(dk,n){const r=recCalc()[RDK[dk]];return '<b>'+n+'</b> · '+(!r?'nothing hard logged':r.left>0?'ready in '+fmtRD(r.left)+' · needs about '+fmtRD(r.need)+' after '+(r.why||r.v+(r.v===1?' set':' sets')):'recovered · needs about '+fmtRD(r.need)+' after '+(r.why||r.v+(r.v===1?' set':' sets')))}
 function lastDates(){const l={};let any='';gather().forEach(e=>{if(e.date>any)any=e.date;for(const k in e.m)if(e.m[k]>=.4&&(!l[k]||e.date>l[k]))l[k]=e.date});return{l,any}}
 // ---- body svg
 const RAMP=['#cfe9e8','#7fcfcb','#f6c06a','#f39120','#ec4624'];
@@ -7660,7 +7664,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v178</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v179</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
