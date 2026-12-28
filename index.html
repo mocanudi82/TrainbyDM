@@ -2935,7 +2935,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 166</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 167</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7555,7 +7555,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v166</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v167</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -9572,6 +9572,17 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  const _rm=renderMain;renderMain=function(){try{if(PLAN===P&&!S.o166){Object.keys(S.ord||{}).forEach(k=>{if(/^\d+\|[A-F]$/.test(k))delete S.ord[k]});S.o166=1}if(PLAN===P)names()}catch(e){console.error('v166 ord',e)}return _rm.apply(this,arguments)};
  try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
 }catch(e){console.error('v166',e)}})();
+</script><script>
+/* v167: reps after the literature check: heavier main lifts late in the plan, power work at 24 reps or less, fewer hops, Copenhagen up to 12 */
+(function(){try{const P=PROGS.athletic;if(!P)return;const H=['4×6–8','4×6–8','4×6–8','4×6–8','4×4–6','4×4–6','4×4–6','4×4–6'],miss=[],all=v=>Array(8).fill(v);
+ const R={'A-17':H,'C-63':H,'B-41':H,'E-110':H,'A-13':{6:'5×4',7:'5×4'},'D-82':all('4×6'),'E-106':all('3×5/side'),'E-119':['2×6/side','2×6/side','2×8/side','2×8/side','2×10/side','2×10/side','2×12/side','2×12/side']},K={'D-82':[24,24,24,32,32,32,32,32],'C-63':[62.5,65,65,67.5,70,70,72.5,75]};
+ const N={'A-17':[': 6 to 8 reps, and the load rises a little each rotation',': 6 to 8 reps in rotations 1 to 4, then 4 to 6 with more weight'],'A-13':['Kettlebell Swing 4×8','Kettlebell Swing 4×6'],'D-82':['up to R5 the load stays at 24 and the reps go up, from R6 you swing the 32 with fewer reps and build them back.','24 up to R3, 32 from R4. Always 6 fast reps: stop the set if the bell slows down.']};
+ const seen=new Set();P.sessions.forEach((s,i)=>[s.items,s._all,(P.__o||[])[i]].forEach(L=>{if(Array.isArray(L))L.forEach(x=>{if(!x||x.t!=='ex'||seen.has(x))return;seen.add(x);const r=R[x.id];if(!r)return;
+  (x.w||[]).forEach((w,j)=>{if(!w)return;if(r[j])w.s=r[j];if(K[x.id])w.kg=K[x.id][j]});
+  const n=N[x.id];if(n){if(String(x.note).indexOf(n[0])<0)miss.push(x.id);x.note=String(x.note).replace(n[0],n[1])}})}));
+ if(miss.length)console.error('v167 text',miss.join());
+ try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
+}catch(e){console.error('v167',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
