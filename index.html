@@ -2935,7 +2935,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 163</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 164</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -9485,7 +9485,7 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  const c=window.renderCal;window.renderCal=function(){const r=c.apply(this,arguments);try{go()}catch(e){console.error('v162',e)}return r};
 }catch(e){console.error('v162',e)}})();
 </script><script>
-/* v163: landmine kg = plates only; Session A without the landmine press; no second dumbbell row on a gym without a landmine */
+/* v163: landmine kg = plates only; Session A without the landmine press and without a second one-arm row */
 (function(){try{
  const P=PROGS.athletic,seen=new WeakSet();if(!P)return;
  const T='Kg is the plates on the bar end only, the bar is not counted.';
@@ -9497,13 +9497,24 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  lists(P).forEach(L=>{if(L.some(x=>x.id==='A-21'))L.forEach(x=>{if(x.t==='sec'&&/^BLOCK 3/.test(x.text||''))x.text=x.text.replace('(10 min)','(7 min)')})});
  // a set already ticked, or an exercise he swapped in himself, stays where it is
  const kept=k=>(S.done[k]||[]).some(Boolean)||!!(S.swap&&S.swap[k]);
- const row=x=>!!x&&/^Single Arm DB Row/.test(x.name||'');
  const _v=visibleEx;visibleEx=function(sess,wi){const r=_v.apply(this,arguments);
   try{if(PLAN!==P||!sess||sess.id!=='A')return r;
-   const lr=r.find(x=>x.id==='A-22'),twice=!!lr&&!(S.swap&&S.swap[wi+'|A-22'])&&row(window.__gymSub(lr,wi));
-   return r.filter(x=>!(x.id==='A-21'&&!kept(wi+'|A-21'))&&!(x.id==='A-fin1'&&twice&&!kept(wi+'|A-fin1')))}catch(e){console.error('v163 vis',e);return r}};
+   return r.filter(x=>!(/^A-(21|fin1)$/.test(x.id||'')&&!kept(wi+'|'+x.id)))}catch(e){console.error('v163 vis',e);return r}};
  try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
 }catch(e){console.error('v163',e)}})();
+</script><script>
+/* v164: ab exercises from 10 reps up; face pulls once in Session F; No-Gym C finisher without a second round of squat jumps and push-ups */
+(function(){try{
+ const each=(p,f)=>{const P=PROGS[p],seen=new Set();if(P)P.sessions.forEach((s,i)=>[s.items,s._all,(P.__o||[])[i]].forEach(L=>{if(Array.isArray(L))L.forEach(x=>{if(x&&!seen.has(x)){seen.add(x);f(x,s)}})}))};
+ const up=t=>String(t).replace(/^(\d+\s*×\s*)?(\d+)(?:(\s*[-–]\s*)(\d+))?/,(m,a,lo,d,hi)=>+lo>=10?m:(a||'')+'10'+(hi&&+hi>10?d+hi:''));
+ const AB={athletic:['A-27','F-142'],strength:['A-25'],ski:['D4-203'],ski8:['D4-203'],nogym:['N-A12','N-B12'],mobility:['AM-15','SWP-7','PST-9']};
+ Object.keys(AB).forEach(p=>each(p,x=>{if(x.t==='ex'&&AB[p].includes(x.id))(x.w||[]).forEach(w=>{if(w&&w.s&&w.s!=='—')w.s=up(w.s)})}));
+ each('athletic',(x,s)=>{
+  if(x.id==='F-124'){x.name='Band Pull-Aparts';x.note='Arms straight, pull the band apart at chest height, shoulder blades together, slow on the way back.';x.w.forEach(w=>{if(w)w.s=String(w.s).replace(/\s*\+\s*15$/,'')})}
+  if(s.id==='A'&&x.t==='sec'&&/^BLOCK 5/.test(x.text||''))x.text=x.text.replace('(14 min)','(11 min)')});
+ each('nogym',x=>{if(x.id==='N-C11'){x.name='EMOM 8 min — odd minute: 30 s mountain climbers, even minute: 30 s high knees';x.note='Work 30 s at the start of each minute, then rest until the next one. Stop early if the form breaks.'}});
+ try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
+}catch(e){console.error('v164',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
