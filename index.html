@@ -3015,7 +3015,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 174</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 175</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7649,7 +7649,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v174</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v175</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -9891,6 +9891,24 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
    return o?r.map(x=>{const q=was.get(x);return q?Object.assign({},x,{text:x.text.replace(/\(\d+ min\)/,q.min).replace('3 rounds',q.c&&x.text.indexOf('CHIN-UP')<0?'2 rounds':'3 rounds')}):x}):r}catch(e){console.error('v174 vis',e);return _v.apply(this,arguments)}};
  try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
 }catch(e){console.error('v174',e)}})();
+</script><script>
+/* v175: circuits only for the main work, the rest are normal sets; Session C at 80 min: chest pass 2 sets, 60 s rest after the leg curl */
+(function(){try{const P=PROGS.athletic,ix=P.sessions.findIndex(s=>s.id==='C'),s=P.sessions[ix];let cp=null,b1=null;
+ new Set([s.items,s._all,(P.__o||[])[ix]].filter(Array.isArray).flat()).forEach(x=>{if(!x)return;
+  if(x.id==='C-60'){cp=x;x.w.forEach(w=>{if(w&&w.s)w.s=String(w.s).replace(/^3×/,'2×')})}
+  if(x.id==='C-71')x.rest='60s';
+  if(x.t==='sec'&&/^BLOCK 1/.test(x.text||''))x.text=x.text.replace('(18 min)','(17 min)');
+  if(x.t==='sec'&&/^BLOCK 5/.test(x.text||''))x.text=x.text.replace('(11 min)','(10 min)').replace('60-75 s rest between','60 s rest between')});
+ // circuits only for the main work: the last blocks become one block of normal sets, same exercises, order, sets and kg
+ const G={A:[5,'HAMSTRINGS, BALANCE + DIPS'],B:[4,'STABILITY, CORE + CALVES'],C:[5,'HAMSTRINGS + CARRY'],D:[4,'HAMSTRINGS, CORE + CARRY'],E:[4,'STABILITY, CORE + CARRY'],F:[4,'LEGS, CORE + REAR DELTS']};
+ P.sessions.forEach((z,q)=>{const g=G[z.id];if(!g)return;let H=null;[z.items,z._all,(P.__o||[])[q]].filter((L,j,a)=>Array.isArray(L)&&a.indexOf(L)===j).forEach(L=>{
+  const no=x=>x.t==='sec'?+((/^BLOCK (\d)/.exec(x.text||'')||[])[1]||0):0,rm=L.filter(x=>no(x)>=g[0]&&x.n166!=='CABLE');if(!rm.length)return;
+  if(!H)H={t:'sec',text:'BLOCK '+g[0]+' — '+g[1]+' ('+rm.reduce((m,x)=>m+ +(/\((\d+) min\)/.exec(x.text)||[0,0])[1],0)+' min)'};
+  L[L.indexOf(rm[0])]=H;rm.slice(1).forEach(x=>L.splice(L.indexOf(x),1))})});
+ // a third set already ticked stays
+ const _v=visibleEx;visibleEx=function(z,wi){try{if(PLAN===P&&z&&z.id==='C'&&cp.w[wi])cp.w[wi].s=cp.w[wi].s.replace(/^\d+/,(S.done[wi+'|C-60']||[])[2]?3:2)}catch(e){console.error('v175 vis',e)}const r=_v.apply(this,arguments);return PLAN===P&&z&&z.id==='A'&&r.some(x=>x.id==='A-28')?r.map(x=>x.t==='sec'&&/BALANCE \+ DIPS/.test(x.text||'')?Object.assign({},x,{text:'BLOCK 5 — HAMSTRINGS + BALANCE (11 min)'}):x):r};
+ try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
+}catch(e){console.error('v175',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
