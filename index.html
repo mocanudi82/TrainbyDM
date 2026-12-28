@@ -3015,7 +3015,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 175</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 176</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7649,7 +7649,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v175</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v176</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -9909,6 +9909,16 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  const _v=visibleEx;visibleEx=function(z,wi){try{if(PLAN===P&&z&&z.id==='C'&&cp.w[wi])cp.w[wi].s=cp.w[wi].s.replace(/^\d+/,(S.done[wi+'|C-60']||[])[2]?3:2)}catch(e){console.error('v175 vis',e)}const r=_v.apply(this,arguments);return PLAN===P&&z&&z.id==='A'&&r.some(x=>x.id==='A-28')?r.map(x=>x.t==='sec'&&/BALANCE \+ DIPS/.test(x.text||'')?Object.assign({},x,{text:'BLOCK 5 — HAMSTRINGS + BALANCE (11 min)'}):x):r};
  try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
 }catch(e){console.error('v175',e)}})();
+</script><script>
+/* v176: core work in the D, E, F week equal to the A, B, C week: hollow hold and hanging leg raise 3 sets */
+(function(){try{const P=PROGS.athletic,Q={D:'D-96',E:'E-120'},exs={},M={D:[20,21],E:[28,29]},seen=new Set();
+ P.sessions.forEach((z,q)=>{if(!Q[z.id])return;[z.items,z._all,(P.__o||[])[q]].filter(Array.isArray).flat().forEach(x=>{if(!x||seen.has(x))return;seen.add(x);
+  if(x.id===Q[z.id]){exs[z.id]=x;x.rest='45s';x.w.forEach(w=>{if(w&&w.s)w.s=String(w.s).replace(/^2×/,'3×')})}
+  if(x.t==='sec'&&/^BLOCK 4/.test(x.text||''))x.text=x.text.replace('('+M[z.id][0]+' min)','('+M[z.id][1]+' min)')})});
+ // a session done before this version keeps its 2 sets
+ const _v=visibleEx;visibleEx=function(z,wi){try{if(PLAN===P&&z&&exs[z.id]){const k=wi+'|'+z.id,h=(S.hist||{})[k],d=(S.sdate||{})[k]||(h&&h.date),o=!!(h&&h.done>0&&d&&d<='2026-12-28'),w=exs[z.id].w[wi];if(w&&w.s)w.s=w.s.replace(/^\d+/,o?2:3)}}catch(e){console.error('v176 vis',e)}return _v.apply(this,arguments)};
+ try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
+}catch(e){console.error('v176',e)}})();
 </script><script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
