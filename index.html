@@ -3034,7 +3034,7 @@ $('btnSet').onclick=()=>{
   <div class="card"><h2>Theme</h2><button class="btn alt" data-th="">System</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
   <div class="card"><h2>Install on your phone</h2><div class="small muted">iPhone: Safari, Share, Add to Home Screen. Android: Chrome menu, Install app.</div></div>
   <div class="card"><h2>Start over</h2><div class="small muted">Clears every tick, weight, pain score and test result in all programs.</div><button class="btn bad" id="wipe">Clear everything</button></div>
-  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 180</div>`;
+  <button class="btn" id="closeSet">Close</button><div class="small muted ver143" style="text-align:center;padding:14px 0 4px">Version 181</div>`;
   $('closeSet').onclick=()=>closeSheet('sheetSet');
   $('syU').onchange=()=>{const v=$('syU').value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){setSyncMsg('That does not look like a script.google.com address.');return}G.syncUrl=v;G.syncHash='';saveG();setSyncMsg(v?'Saved. Sending...':'Not linked.');if(v)syncNow(true)};
   $('syNow').onclick=()=>{if(!G.syncUrl){setSyncMsg('Paste the web address first.');return}setSyncMsg('Sending...');syncNow(true)};
@@ -7696,7 +7696,7 @@ renderAll=function(){window.__errs=(window.__pend||[]).splice(0);try{_ra84.apply
   const leak=prog&&(m.querySelector('#todayC,.pcard[data-p]'));
   if(leak){m.innerHTML='';window.__errs.push('home cards were drawn over a program')}
   if(window.__errs.length){const d=document.createElement('div');d.className='card';d.style.cssText='border:2px solid #e30613;margin:12px 0;padding:14px;font-size:14px;line-height:1.4';
-   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v180</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
+   d.innerHTML='<b style="font-family:var(--fh);letter-spacing:1px">DISPLAY ERROR · v181</b><div style="margin:6px 0;word-break:break-word">'+window.__errs.map(x=>String(x).replace(/</g,'&lt;')).join('<br>')+'</div><button type="button" id="errH84" style="padding:8px 16px;border-radius:999px;border:1.5px solid #e30613;background:transparent;color:inherit;font:inherit">Back to home</button>';
    m.insertBefore(d,m.firstChild);const h=d.querySelector('#errH84');h.onclick=()=>{CUR=null;renderAll();window.scrollTo(0,0)}}
  }catch(e){}};
 }catch(e){console.error('v84',e)}
@@ -10040,6 +10040,17 @@ window.__wk130=function(end){const m=monOf(end),z=addD(m,6),it=planItems();let e
  try{LIBC=null;PLANC=null}catch(e){}window.__ld||renderAll();
 }catch(e){console.error('v180',e)}})();
 </script><script>
+/* v181: Finish day and a completed timer log the cardio session; the plan is read again when the log changes */
+(function(){try{
+ const open=()=>{try{if(!PLAN||PLAN.id!=='cardio')return null;const s=curSess(),k=S.week+'|'+s.id+'-ALL';if(((S.done||{})[k]||[])[0])return null;const c=document.querySelector('.cnew');return c&&c.dataset.cn===S.week+'|'+s.id?c.querySelector('[data-cdone]'):null}catch(e){return null}};
+ const mark=()=>{const b=open();if(b){b.click();return 1}};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#finBtn');if(!b)return;try{if(PLAN&&PLAN.id==='cardio'&&!(S.fin||{})[S.week+'|'+curSess().id])mark()}catch(x){console.error('v181 fin',x)}},true);
+ const _tk=tmTick;tmTick=function(){const r=_tk.apply(this,arguments);try{if(TM&&TM.done&&TM.log181&&!TM.l181){TM.l181=1;if(PLAN&&PLAN.id==='cardio'&&S.week+'|'+curSess().id===TM.log181)mark()}}catch(e){console.error('v181 tm',e)}return r};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vt168]');if(b)try{if(TM)TM.log181=S.week+'|'+curSess().id}catch(x){}});
+ const sig={};const _sv=save;save=function(){const r=_sv.apply(this,arguments);try{const id=PLAN.id,n=JSON.stringify([S.days,Object.keys(S.hist||{}).map(k=>[k,(S.hist[k]||{}).done,(S.hist[k]||{}).date])]);if(n!==sig[id]){sig[id]=n;PLANC=null}}catch(e){PLANC=null}return r};
+}catch(e){console.error('v181',e)}})();
+</script>
+<script>
 /* v154: inside one draw the saved data is read once */
 (function(){['renderAll','renderHome','renderMain','renderCal'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){if(!RD154.n++)RD154.m.clear();try{return f.apply(this,arguments)}finally{if(!--RD154.n)RD154.m.clear()}}})})();
 </script><script>
